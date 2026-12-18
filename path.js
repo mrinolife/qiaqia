@@ -226,16 +226,16 @@ function renderFocusedPath() {
   const next = rec?.reason || "Luyện một nhóm từ trong đề thi HSK 3 (2.0).";
   const title = rec?.kind === "review" ? "Ôn tập hôm nay" : rec?.kind === "placement" ? "Kiểm tra trình độ" : rec?.node_title || current?.unitRef?.title || "Bài tiếp theo của bạn";
   const mascot = mascotSVG("usagi", 82);
-  const card = el(`<div class="vi-focus-page" lang="vi"><section class="vi-focus-hero card wob">
+  const card = el(`<div class="vi-focus-page" lang="vi"><section class="card vi-focus-progress" lang="vi">
+    <div class="vi-progress-title"><b>Tiến độ của ${esc(activeProfileName())}</b><span>${learned}/${courseWordTotal()} mục từ đã gặp</span></div>
+    <progress class="vi-progress-bar" value="${learned}" max="${courseWordTotal()}" aria-label="Tiến độ từ vựng"></progress>
+    <div><b>Hôm nay</b><span>${due} thẻ đến hạn</span></div>
+    <div><b>Mục tiêu</b><span>HSK 3 (2.0)</span></div>
+  </section><section class="vi-focus-hero card wob">
     <div class="vi-focus-mascot">${mascot}</div>
     <div class="muted small">HSK 3 (2.0) · Qia Qia</div>
     <h2>${esc(title)}</h2><p>${esc(next)}</p>
     <button class="btn big pink" id="viNextAction">${rec?.kind === "review" ? "Ôn ngay" : rec?.kind === "placement" ? "Kiểm tra cùng Usagi" : "Bắt đầu bài học"}</button>
-  </section>
-  <section class="card vi-focus-progress" lang="vi">
-    <div><b>Tiến độ</b><span>${learned}/${courseWordTotal()} mục từ</span></div>
-    <div><b>Hôm nay</b><span>${due} thẻ đến hạn</span></div>
-    <div><b>Mục tiêu</b><span>HSK ${esc(data.learner?.target_level || 3)} (2.0)</span></div>
   </section>
   <button class="btn small ghost vi-full-path" id="viFullPath">Mở toàn bộ lộ trình</button>
   ${PRIVATE_MODE?'<a class="vi-usagi-link" href="/?study=1">Hỏi Usagi</a>':''}</div>`);
@@ -868,42 +868,72 @@ function renderFoodGallery() {
 }
 
 /* ---------- profile (friends, snacks, stats, settings) ---------- */
+function backupProgressCard() {
+  const backup = el(`<div class="card wob">
+      <h3>${icon("upload", 17)} ${ql("Backup & progress code", "Sao lưu tiến độ")}</h3>
+      <div class="muted">${ql("Progress is stored in this browser. Copy the code to back up or move the learner’s progress.", "Sao lưu tiến độ trên trình duyệt này hoặc chuyển sang thiết bị khác bằng mã.")}</div>
+      <div class="cardrow" style="justify-content:flex-start;flex-wrap:wrap">
+        <button class="btn small blue" id="bkGet">${ql("get progress code", "Lấy mã tiến độ")}</button>
+        <button class="btn small mint" id="bkShow">${ql("restore from a code", "Khôi phục từ mã")}</button>
+      </div>
+      <textarea id="bkArea" readonly rows="3" style="display:none;width:100%;margin-top:8px;font-size:.72rem;padding:8px;border:2px solid var(--ink);border-radius:10px;background:var(--paper2)"></textarea>
+      <div id="bkMsg" class="muted" style="margin-top:6px"></div>
+    </div>`);
+  backup.querySelector("#bkGet").onclick = () => {
+    const code = btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+    const ta = backup.querySelector("#bkArea");
+    ta.value = code; ta.style.display = "block"; ta.select();
+    navigator.clipboard?.writeText(code).then(
+      () => { backup.querySelector("#bkMsg").textContent = "✅ copied to clipboard — paste it anywhere to save it (text, notes, email to yourself)"; },
+      () => { backup.querySelector("#bkMsg").textContent = "selected below — copy it manually (clipboard blocked here)"; }
+    );
+  };
+  backup.querySelector("#bkShow").onclick = () => {
+    const ta = backup.querySelector("#bkArea");
+    ta.readOnly = false; ta.value = ""; ta.placeholder = "paste a progress code here, then tap restore";
+    ta.style.display = "block"; ta.focus();
+    const btn = el(`<button class="btn small pink" style="margin-top:6px">${ql("restore this code", "Khôi phục mã này")}</button>`);
+    btn.onclick = () => {
+      try {
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(ta.value.trim()))));
+        parsed._v = (S._v || 0) + 1000; // an explicit restore always wins the freshness check
+        for (const k of Object.keys(S)) delete S[k];
+        Object.assign(S, blankState(), parsed);
+        if (HSK3_FOCUSED) S.course = "hsk20";
+        save();
+        backup.querySelector("#bkMsg").textContent = "✅ restored! reloading…";
+        setTimeout(() => location.reload(), 900);
+      } catch { backup.querySelector("#bkMsg").textContent = "❌ that code didn't look right — check you copied the whole thing"; }
+    };
+    backup.append(btn);
+  };
+  return backup;
+}
 function renderFocusedProfile() {
   view.innerHTML = "";
   const data = window.QQLearning?.summary || {};
   const learner = data.learner || {};
   const card = el(`<section class="card vi-study-settings" lang="vi">
-    <h2>Cài đặt học tập</h2>
+    <h2>${esc(activeProfileName())} · Hồ sơ học tập</h2>
     <div class="vi-setting"><b>Cấp độ</b><span>${esc(learner.level ? "HSK " + learner.level : learner.suggested_level ? "Gợi ý HSK " + learner.suggested_level : "Chưa xác định")}</span></div>
     <div class="vi-setting"><b>Mục tiêu</b><span>HSK ${esc(learner.target_level || 3)} (2.0)</span></div>
     <div class="vi-setting"><b>Trọng tâm</b><span>${esc((learner.focus||[]).map(item=>viFocusLabels[item]||item).join(", ")||"Tùy bài")}</span></div>
-    <a class="btn small blue" href="${window.QQ_PRIVATE_MODE ? "/?study=1" : "https://fvs-watch.tail065eca.ts.net:8443/?study=1"}">Đổi mục tiêu trong Usagi</a>
+    <a class="btn small blue" href="${window.QQ_PRIVATE_MODE ? "/?study=1" : "https://fvs-watch.tail065eca.ts.net:8443/?study=1"}">Điều chỉnh nội dung luyện trong Usagi</a>
   </section>`);
   view.append(card);
-  const course = el(`<details class="card vi-course-settings" lang="vi"><summary>Khóa học khác</summary>
-    <p class="muted">Giữ nguyên tiến độ cũ; chỉ đổi khi bạn muốn.</p>
-    <div class="course-choices">
-      ${HSK20_VOCAB.length ? `<button class="btn small ${isExamCourse() ? "blue" : "ghost"}" data-course="hsk20">HSK 3 (2.0)</button>` : ""}
-      ${MAINLAND.length ? `<button class="btn small ${isMainlandCourse() ? "blue" : "ghost"}" data-course="mainland">HSK 2 (3.0)</button>` : ""}
-      <button class="btn small ${!isExamCourse() && !isMainlandCourse() ? "blue" : "ghost"}" data-course="legacy">Kho lưu trữ</button>
-    </div>
-  </details>`);
-  view.append(course);
-  course.querySelectorAll("[data-course]").forEach(button => button.onclick = () => { if(button.dataset.course==="hsk20") mapLegacyProgressToExam(activeCourseVocab()); S.course = button.dataset.course; save(); go("home"); });
   const tools = el(`<details class="card vi-extra-settings" lang="vi"><summary>Công cụ khác</summary>
-    <div class="cardrow"><button class="btn small ghost" id="viVoice">Kiểm tra âm thanh & giọng nói</button>
-      <button class="btn small ghost" id="viAllSettings">Tất cả cài đặt</button></div></details>`);
+    <div class="cardrow"><button class="btn small ghost" id="viVoice">Kiểm tra âm thanh & giọng nói</button></div></details>`);
   view.append(tools);
   tools.querySelector("#viVoice").onclick = () => voiceCheck();
-  tools.querySelector("#viAllSettings").onclick = () => renderProfile(true);
+  if (!window.QQ_PRIVATE_MODE) tools.append(backupProgressCard());
   if (!window.QQ_PRIVATE_MODE) {
     const connect = el(`<section class="card learning-connect" lang="vi"><h3>Kết nối Usagi</h3><p class="muted">Chia sẻ tiến độ học để Usagi chọn bài tiếp theo.</p><button class="btn small blue" id="connectUsagiLearning">Kết nối tiến độ</button></section>`);
     connect.querySelector("button").onclick = () => window.QQLearning?.connect();
     view.append(connect);
   }
 }
-function renderProfile(showAll = false) {
-  if (window.QQ_VIETNAMESE && isExamCourse() && showAll !== true) return renderFocusedProfile();
+function renderProfile() {
+  if (HSK3_FOCUSED && isExamCourse()) return renderFocusedProfile();
   view.innerHTML = "";
   const learned = learnedWordCount();
   const mainland = isMainlandCourse();
@@ -920,7 +950,7 @@ function renderProfile(showAll = false) {
     view.querySelectorAll("[data-switch]").forEach(b => b.onclick = () => switchProfile(b.dataset.switch));
   }
   view.append(el(`<h2 class="page-title" style="display:flex;align-items:center;gap:8px">${icon("bloom", 22)} ${esc(activeProfileName())}'s page</h2>`));
-  if (MAINLAND.length || HSK20_VOCAB.length) {
+  if (!HSK3_FOCUSED && (MAINLAND.length || HSK20_VOCAB.length)) {
     const course = el(`<div class="card wob"><h3>Course · ${exam20 ? "HSK 3 (2.0) exam" : mainland ? "HSK 2 (3.0)" : "Previous archive"}</h3>
       <div class="course-choices" role="group" aria-label="Choose course">
         ${HSK20_VOCAB.length ? `<button class="btn small ${exam20 ? "blue" : "ghost"}" data-course="hsk20">HSK 3 (2.0)</button>` : ""}
@@ -1043,46 +1073,7 @@ function renderProfile(showAll = false) {
       <button class="btn small ${S.speakingOn === false ? "pink" : "mint"}" id="spkToggle" style="margin-top:8px">${S.speakingOn === false ? "off — turn it back on" : "on — turn it off"}</button></div>`);
   spk.querySelector("#spkToggle").onclick = () => { S.speakingOn = S.speakingOn === false ? true : false; save(); renderProfile(); };
   view.append(spk);
-  const backup = el(`<div class="card wob">
-      <h3>${icon("upload", 17)} Backup &amp; progress code</h3>
-      <div class="muted">Her progress lives only on this device's browser. Tap "get code" any time to
-        back it up or move it to another device/browser — and it's the easiest way to show someone
-        exactly what she's done.</div>
-      <div class="cardrow" style="justify-content:flex-start;flex-wrap:wrap">
-        <button class="btn small blue" id="bkGet">get progress code</button>
-        <button class="btn small mint" id="bkShow">restore from a code</button>
-      </div>
-      <textarea id="bkArea" readonly rows="3" style="display:none;width:100%;margin-top:8px;font-size:.72rem;padding:8px;border:2px solid var(--ink);border-radius:10px;background:var(--paper2)"></textarea>
-      <div id="bkMsg" class="muted" style="margin-top:6px"></div>
-    </div>`);
-  backup.querySelector("#bkGet").onclick = () => {
-    const code = btoa(unescape(encodeURIComponent(JSON.stringify(S))));
-    const ta = backup.querySelector("#bkArea");
-    ta.value = code; ta.style.display = "block"; ta.select();
-    navigator.clipboard?.writeText(code).then(
-      () => { backup.querySelector("#bkMsg").textContent = "✅ copied to clipboard — paste it anywhere to save it (text, notes, email to yourself)"; },
-      () => { backup.querySelector("#bkMsg").textContent = "selected below — copy it manually (clipboard blocked here)"; }
-    );
-  };
-  backup.querySelector("#bkShow").onclick = () => {
-    const ta = backup.querySelector("#bkArea");
-    ta.readOnly = false; ta.value = ""; ta.placeholder = "paste a progress code here, then tap restore";
-    ta.style.display = "block"; ta.focus();
-    const btn = el(`<button class="btn small pink" style="margin-top:6px">restore this code</button>`);
-    btn.onclick = () => {
-      try {
-        const parsed = JSON.parse(decodeURIComponent(escape(atob(ta.value.trim()))));
-        parsed._v = (S._v || 0) + 1000; // an explicit restore always wins the freshness check
-        for (const k of Object.keys(S)) delete S[k];
-        Object.assign(S, blankState(), parsed);
-        save();
-        backup.querySelector("#bkMsg").textContent = "✅ restored! reloading…";
-        setTimeout(() => location.reload(), 900);
-      } catch { backup.querySelector("#bkMsg").textContent = "❌ that code didn't look right — check you copied the whole thing"; }
-    };
-    backup.append(btn);
-  };
-  if (!window.QQ_PRIVATE_MODE) view.append(backup);
+  if (!window.QQ_PRIVATE_MODE) view.append(backupProgressCard());
   const statsView = el(`<div class="card wob">
       <h3>${icon("chart", 17)} What she's done — plain numbers</h3>
       <div class="muted" style="font-size:.82rem;line-height:1.7">
@@ -1134,7 +1125,7 @@ if (!D.vocab.length) {
     const labels = {home:"Lộ trình",cards:"Ôn tập",quiz:"Luyện tập",phrases:"Câu mẫu",talk:"Hội thoại"};
     if (window.QQ_VIETNAMESE) document.querySelectorAll("#tabs [data-tab], #sideNav [data-tab]").forEach(button => { if (labels[button.dataset.tab]) button.lastChild.textContent = labels[button.dataset.tab]; });
     window.addEventListener("qq-learning-summary", () => {
-      const edition=window.QQLearning.summary?.learner?.exam_version;
+      const edition=HSK3_FOCUSED ? "2.0" : window.QQLearning.summary?.learner?.exam_version;
       if (edition && S.exam_version_synced !== edition) {
         S.exam_version_synced=edition;
         S.course=edition === "2.0" ? "hsk20" : "mainland";

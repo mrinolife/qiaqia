@@ -8,6 +8,7 @@
 /* ================= state ================= */
 const QQ_BUILD = "b13-chibi-voices";
 const PRIVATE_MODE = Boolean(document.documentElement.dataset.usagiUser);
+const HSK3_FOCUSED = window.QQ_VIETNAMESE === true;
 // The Usagi route is profile-scoped. Keep each signed-in numeric identity in a
 // separate local record so a reused browser never exposes another learner's Qia
 // progress after an account switch.
@@ -25,7 +26,7 @@ const JZN_SEED = { name: "jzn", fullAccess: true, hsk2Open: true };
 
 function stateKey(name) { return LS_KEY + "::" + name; }
 function loadProfiles() {
-  if (PRIVATE_MODE) return { names: ["Usagi"], active: "Usagi" };
+  if (PRIVATE_MODE) { const name = document.documentElement.dataset.usagiName || "Usagi"; return { names: [name], active: name }; }
   let idx;
   try { idx = JSON.parse(localStorage.getItem(PROFILES_KEY)); } catch { idx = null; }
   if (idx && idx.names && idx.names.length) return idx;
@@ -51,14 +52,14 @@ function loadState() {
   if (PRIVATE_MODE) {
     try {
       const loaded = Object.assign(blankState(), JSON.parse(localStorage.getItem(PRIVATE_STORAGE_KEY) || "{}"));
-      if (!loaded.course) loaded.course = "hsk20";
+      if (HSK3_FOCUSED || !loaded.course) loaded.course = "hsk20";
       return loaded;
     }
     catch { return blankState(); }
   }
   try {
     const loaded = Object.assign(blankState(), JSON.parse(localStorage.getItem(stateKey(activeProfileName())) || "{}"));
-    if (!loaded.course) loaded.course = window.YAHA_HSK20_UNITS?.length ? "hsk20" : "mainland";
+    if (HSK3_FOCUSED || !loaded.course) loaded.course = window.YAHA_HSK20_UNITS?.length ? "hsk20" : "mainland";
     return loaded;
   }
   catch { return blankState(); }
@@ -79,6 +80,7 @@ function isMainlandCourse() { return MAINLAND.length > 0 && S.course === "mainla
 function activeCourseVocab() { return isExamCourse() ? HSK20_VOCAB : isMainlandCourse() ? MAINLAND_VOCAB : (S.course === "legacy" ? D.vocab.concat(window.YAHA_HSK2 || []) : D.vocab); }
 S.tripDate = "2026-08-25"; // set in stone — the date picker is gone, this can no longer drift
 function save(sync = true) {
+  if (HSK3_FOCUSED) S.course = "hsk20";
   S._v = (S._v || 0) + 1;
   localStorage.setItem(PRIVATE_MODE ? PRIVATE_STORAGE_KEY : stateKey(activeProfileName()), JSON.stringify(S));
   if (sync && window.QQLearning) window.QQLearning.queue(S);
@@ -97,6 +99,7 @@ function resyncFromStorage() {
   if ((fresh._v || 0) <= (S._v || 0)) return;
   for (const k of Object.keys(S)) delete S[k];
   Object.assign(S, blankState(), fresh);
+  if (HSK3_FOCUSED) S.course = "hsk20";
   if (typeof go === "function") {
     const active = document.querySelector("#tabs .tab.active, #sideNav .tab.active");
     go(active ? active.dataset.tab : "home");
@@ -655,11 +658,25 @@ function mascotSVG(kind, size) {
   return "";
 }
 document.getElementById("brandMascot").innerHTML = mascotSVG(S.theme === "doraemon" ? "hachiware" : "usagi", 38);
+// The standalone profiles remain independent; the connected view follows the authenticated account.
+const brandName = document.querySelector("#brand .brand-name");
+if (PRIVATE_MODE) {
+  brandName.textContent = activeProfileName();
+} else {
+  const picker = document.createElement("select");
+  picker.id = "activeProfilePicker";
+  picker.setAttribute("aria-label", QQ_VI ? "Chọn hồ sơ" : "Choose profile");
+  allProfileNames().forEach(name => { const option = document.createElement("option"); option.value = name; option.textContent = name; option.selected = name === activeProfileName(); picker.append(option); });
+  picker.onchange = () => switchProfile(picker.value);
+  brandName.replaceChildren(picker);
+}
+
 
 /* ================= router ================= */
 const tabs = document.querySelectorAll("#tabs .tab, #sideNav .tab");
 tabs.forEach(b => b.addEventListener("click", () => go(b.dataset.tab)));
 function go(tab) {
+  if (HSK3_FOCUSED && (tab === "talk" || tab === "phrases")) tab = "home";
   if (PRIVATE_MODE && window.QQLearning?.summary?.error === "access_ended") return;
   tabs.forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   // kill any in-flight lesson so its pending auto-advance can't fire into a

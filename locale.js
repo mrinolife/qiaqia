@@ -16,8 +16,8 @@
     root.dataset.learningLocale = "vi";
     root.classList.add("vi-focused");
     root.lang = "vi";
-    // Phrases and Talk are one conversation destination in focused mode.
-    document.querySelectorAll('[data-tab="phrases"]').forEach(button => { button.hidden = true; });
+    // The exam learner uses Usagi for conversation practice.
+    document.querySelectorAll('[data-tab="phrases"], [data-tab="talk"]').forEach(button => { button.hidden = true; });
     const labels = { home: "Lộ trình", cards: "Ôn tập", quiz: "Luyện tập", phrases: "Câu mẫu", talk: "Hội thoại" };
     document.querySelectorAll("[data-tab]").forEach(button => { if (labels[button.dataset.tab]) button.lastChild.textContent = labels[button.dataset.tab]; });
     document.querySelectorAll('[data-tab="talk"]').forEach(button => { button.lastChild.textContent = "Hội thoại"; });

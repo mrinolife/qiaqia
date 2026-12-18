@@ -1,7 +1,7 @@
 /* yaha sw — stale-while-revalidate: instant load from cache offline.
    Silently refetches in the background so the next open gets updates.
    No version bumps or reinstalls needed when files change on the server. */
-const CACHE = "yaha-v27";
+const CACHE = "yaha-v28";
 importScripts("mainland.js", "hsk20-exam.js");
 /* Opportunistically-fetched media (1300+ audio clips, character art, show GIFs)
    lives in its OWN unversioned cache. It used to share the versioned shell
