@@ -1,6 +1,8 @@
 /* Legacy HSK 2.0 levels 1–3, 600 syllabus entries. Word list/readings and English source glosses derived from the CC BY 4.0 HSK Vocabulary Dataset (https://github.com/marpalo/hsk-vocabulary-dataset). Vietnamese glosses and topic grouping authored for QiaQia. */
 (() => {
-  const vietnamese = typeof document !== "undefined" && Boolean(document.documentElement.dataset.usagiUser);
+  const vietnamese = typeof window !== "undefined" && typeof window.QQ_VIETNAMESE !== "undefined"
+    ? window.QQ_VIETNAMESE === true
+    : typeof document !== "undefined" && Boolean(document.documentElement.dataset.usagiUser);
   const entries = [
   {
     "id": "cn-hsk20-word-988",
@@ -6799,7 +6801,9 @@
 })();
 
 (() => {
-  const vietnamese = typeof document !== "undefined" && Boolean(document.documentElement.dataset.usagiUser);
+  const vietnamese = typeof window !== "undefined" && typeof window.QQ_VIETNAMESE !== "undefined"
+    ? window.QQ_VIETNAMESE === true
+    : typeof document !== "undefined" && Boolean(document.documentElement.dataset.usagiUser);
   const writing = [
   {
     "words": [

@@ -2,7 +2,14 @@
    Task types: intro, mc (meaning/pinyin/reverse/listen), pairs, tone,
    build (word-bank sentence), pintro/plisten/speak (phrases), story line-outs.
    Wrong answers requeue once; first-try accuracy → 1-3 stars.
-   Plain script, shares globals with app.js (must load after it). */
+   Plain script, shares globals with app.js (must load after it).
+   Vietnamese UI follows QQ_VIETNAMESE; Mandarin characters/pinyin stay intact. */
+const sessionText = (en, vi) => typeof ql === "function" ? ql(en, vi) : en;
+function vietnameseHint(hanzi) {
+  if (typeof QQ_VI === "undefined" || !QQ_VI) return "";
+  const hints = { 学习: "Hán Việt: học tập", 历史: "Hán Việt: lịch sử", 文化: "Hán Việt: văn hóa", 注意: "Hán Việt: chú ý", 关系: "Hán Việt: quan hệ", 结束: "Hán Việt: kết thúc", 决定: "Hán Việt: quyết định", 准备: "Hán Việt: chuẩn bị", 参加: "Hán Việt: tham gia", 解决: "Hán Việt: giải quyết", 介绍: "Hán Việt: giới thiệu", 银行: "Hán Việt: ngân hàng", 经理: "Gợi nhớ: kinh lý → quản lý", 重要: "Hán Việt: trọng yếu", 主要: "Hán Việt: chủ yếu", 简单: "Hán Việt: giản đơn", 特别: "Hán Việt: đặc biệt", 希望: "Hán Việt: hy vọng", 习惯: "Hán Việt: tập quán → thói quen", 运动: "Hán Việt: vận động", 新闻: "Hán Việt: tân văn → tin tức", 问题: "Hán Việt: vấn đề", 同意: "Hán Việt: đồng ý", 要求: "Hán Việt: yêu cầu", 机会: "Hán Việt: cơ hội", 成绩: "Hán Việt: thành tích", 国家: "Hán Việt: quốc gia", 世界: "Hán Việt: thế giới", 提高: "Gợi nhớ: đề cao → nâng cao", 水平: "Gợi nhớ: thủy bình → trình độ", 考试: "Hán Việt: khảo thí → thi", 练习: "Hán Việt: luyện tập", 复习: "Hán Việt: phục tập → ôn tập", 选择: "Hán Việt: lựa chọn", 比较: "Hán Việt: bỉ giảo → so sánh", 时间: "Hán Việt: thời gian", 地方: "Hán Việt: địa phương → nơi/chỗ", 认真: "Gợi nhớ: nhận chân → nghiêm túc", 结婚: "Hán Việt: kết hôn", 电影: "Hán Việt: điện ảnh → phim", 电视: "Hán Việt: điện thị → TV", 故事: "Hán Việt: cố sự", 方便: "Cẩn thận: 方便 là thuận tiện, không phải ‘phương tiện’", 环境: "Cẩn thận: 环境 là môi trường, không luôn là ‘hoàn cảnh’" };
+  return hints[hanzi] || "";
+}
 
 /* ---------- tiny sfx (WebAudio, no assets) ---------- */
 const SFX = (() => {
@@ -238,14 +245,14 @@ function runSession(opts) {
     foot.innerHTML = "";
     const mood = right ? (combo >= 4 ? "cheer" : "happy") : "sad";
     buddyMood(mood, right);
-    const lines = right
+    const lines = QQ_VI ? (right ? ["Đúng rồi!", "Tốt lắm!", "Chính xác!"] : ["Thử lại nhé!", "Xem đáp án nhé."]) : right
       ? (combo >= 4 ? ["ワァ!! " + combo + " in a row!!", "太棒了!! on fire!!", "呀哈!! unstoppable!!"] : ["对了! 🌸", "太好了!", "没错!", "哇, nice!"])
       : ["呜呜… almost!", "うぅ… not quite!", "没关系, look:"];
     const f = el(`<div class="sess-react ${right ? "good" : "bad"}">
         <span class="react-mascot ${right ? "bounce" : "droop"}">${art(host, mood, 56)}</span>
         <div class="react-text"><b>${lines[Math.floor(Math.random() * lines.length)]}</b>
         ${right ? "" : `<div class="react-fix">${correctHtml}</div>`}</div>
-        ${right ? "" : `<button class="btn small pink" id="sGo">continue →</button>`}</div>`);
+        ${right ? "" : `<button class="btn small pink" id="sGo">${sessionText("continue →", "tiếp tục →")}</button>`}</div>`);
     foot.appendChild(f);
     const safeThen = () => { if (alive) then(); };
     if (right) setTimeout(safeThen, 850);
@@ -290,9 +297,9 @@ function runSession(opts) {
       if (opts.onDone) opts.onDone(stars, acc);
     } else SFX.wrong();
     const mood = pass ? "cheer" : "sad";
-    const msg = speaking ? "Speaking practice finished" : opts.kind === "exam"
-      ? (pass ? "討伐完了!! unit cleared!! ⚔️🎀" : "the exam got away… 加油, try again!")
-      : "lesson clear! ✨";
+    const msg = speaking ? sessionText("Speaking practice finished", "Đã luyện nói xong") : opts.kind === "exam"
+      ? (pass ? sessionText("Unit cleared!", "Hoàn thành bài luyện!") : sessionText("Keep trying!", "Cố lên, luyện lại nhé!"))
+      : sessionText("lesson clear! ✨", "Xong bài rồi! ✨");
     view.innerHTML = "";
     // success clips: usual usagi/celebrate rotation carries ~70% of the weight;
     // spice in ramen/market/group scene-callbacks the other ~30% for variety
@@ -305,11 +312,11 @@ function runSession(opts) {
         <div class="done-mascot ${pass ? "bounce" : "droop"}" ${clip ? 'style="display:none"' : ""}>${art(host, mood, 110)}</div>
         <div class="done-stars">${[1, 2, 3].map(n => `<span class="star ${n <= stars ? "on" : ""}" style="animation-delay:${n * 0.18}s">★</span>`).join("")}</div>
         <h2>${msg}</h2>
-        <div class="done-statline">${speaking ? firstTryRight + "/" + total0 + " lines practiced" : Math.round(acc * 100) + "% · best combo " + bestCombo} · +${(pass ? (opts.kind === "exam" ? 20 : 10) : 0) + firstTryRight} ✨xp</div>
-        ${pass && stars === 3 ? `<div class="done-snack">3 stars — snack time! 🍙</div>` : ""}
+        <div class="done-statline">${speaking ? firstTryRight + "/" + total0 + " " + sessionText("lines practiced", "câu đã luyện") : Math.round(acc * 100) + "% · " + sessionText("best combo ", "combo tốt nhất ") + bestCombo} · +${(pass ? (opts.kind === "exam" ? 20 : 10) : 0) + firstTryRight} ✨xp</div>
+        ${pass && stars === 3 ? `<div class="done-snack">${sessionText("3 stars — snack time! 🍙", "Đạt 3 sao! 🍙")}</div>` : ""}
         <div class="cardrow" style="justify-content:center">
-          ${!pass || stars < 3 ? `<button class="btn pink" id="dAgain">${pass ? "try for ★★★" : "retry"}</button>` : ""}
-          <button class="btn yellow" id="dOn">${pass ? "continue →" : "back"}</button>
+          ${!pass || stars < 3 ? `<button class="btn pink" id="dAgain">${pass ? sessionText("try for ★★★", "cố đạt ★★★") : sessionText("retry", "làm lại")}</button>` : ""}
+          <button class="btn yellow" id="dOn">${pass ? sessionText("continue →", "tiếp tục →") : sessionText("back", "quay lại")}</button>
         </div></div>`));
     const ag = document.getElementById("dAgain");
     if (ag) ag.onclick = () => runSession(opts);
@@ -327,15 +334,15 @@ const TASK_UI = {
     const w = task.w;
     const ex = task.example;
     document.getElementById("sBody").append(el(`<div class="task">
-      <div class="task-ask">new word ✨</div>
+      <div class="task-ask">${sessionText("new word ✨", "từ mới ✨")}</div>
       <div class="introcard wob">
         <div class="hanzi-xl tappable" id="iHz">${esc(w.hanzi)}</div>${tradChip(w.hanzi)}
         <div class="pinyin big">${esc(w.pinyin)}</div>
-        <div class="en">${esc(w.en)}</div>
+        <div class="en">${esc(w.en)}</div>${vietnameseHint(w.hanzi) ? `<div class="muted" style="margin-top:5px">${esc(vietnameseHint(w.hanzi))}</div>` : ""}
         <div class="cardrow" style="justify-content:center"><button class="iconbtn" id="iS" title="play">${icon("play", 26)}</button><button class="iconbtn" id="iSl" title="play slowly">${icon("turtle", 26)}</button></div>
         ${ex ? `<div class="intro-ex">${esc(ex.hanzi)}<br><span class="muted">${esc(ex.pinyin)} · ${esc(ex.en)}</span></div>` : ""}
       </div>
-      <button class="btn big yellow" id="iGo">got it! →</button></div>`));
+      <button class="btn big yellow" id="iGo">${sessionText("got it! →", "đã hiểu →")}</button></div>`));
     speakWord(w);
     document.getElementById("iHz").onclick = () => speakWord(w);
     document.getElementById("iS").onclick = () => speakWord(w);
@@ -353,7 +360,7 @@ const TASK_UI = {
       if (v.hanzi !== w.hanzi && labelOf(v) !== labelOf(w) && !others.some(o => labelOf(o) === labelOf(v))) others.push(v);
     }
     const opts = shuffle([w, ...others]);
-    const ask = { meaning: "what does it mean?", pinyin: "how is it read?", reverse: "which one is “" + w.en + "”?", listen: "what do you hear? 👂" }[sub];
+    const ask = { meaning: sessionText("what does it mean?", "nghĩa là gì?"), pinyin: sessionText("how is it read?", "đọc thế nào?"), reverse: sessionText("which one is “" + w.en + "”?", "từ nào nghĩa là “" + w.en + "”?"), listen: sessionText("what do you hear? 👂", "bạn nghe thấy gì? 👂") }[sub];
     const big = sub === "listen"
       ? `<div class="listenbtns"><button class="iconbtn xl" id="qS" title="play">${icon("play", 36)}</button><button class="iconbtn" id="qSl" title="play slowly">${icon("turtle", 26)}</button></div>`
       : sub === "reverse" ? `<div class="task-en">${esc(w.en)}</div>`
@@ -382,9 +389,9 @@ const TASK_UI = {
   tone(task, s) {
     const w = task.w, answer = toneNumOf(w.pinyin);
     document.getElementById("sBody").append(el(`<div class="task">
-      <div class="task-ask">which tone do you hear? 🎵</div>
+      <div class="task-ask">${sessionText("which tone do you hear? 🎵", "bạn nghe thanh mấy? 🎵")}</div>
       <div class="listenbtns"><button class="iconbtn xl" id="tS" title="play">${icon("play", 36)}</button></div>
-      <div class="choices">${[["1 ā high & flat", 1], ["2 á rising", 2], ["3 ǎ dip down-up", 3], ["4 à falling", 4]]
+      <div class="choices">${[[sessionText("1 ā high & flat", "1 ā cao và ngang"), 1], [sessionText("2 á rising", "2 á đi lên"), 2], [sessionText("3 ǎ dip down-up", "3 ǎ hạ rồi lên"), 3], [sessionText("4 à falling", "4 à rơi mạnh"), 4]]
         .map(([txt, n]) => `<button class="choice" data-n="${n}">${txt}</button>`).join("")}</div></div>`));
     document.getElementById("tS").onclick = () => speakWord(w, 0.55);
     speakWord(w, 0.55);
@@ -393,7 +400,7 @@ const TASK_UI = {
       b.classList.add(right ? "right" : "wrong");
       if (!right) document.querySelector(`#sBody .choice[data-n="${answer}"]`).classList.add("right");
       document.querySelectorAll("#sBody .choice").forEach(x => x.disabled = true);
-      right ? s.hit(w) : s.miss(`${esc(w.hanzi)} (${esc(w.pinyin)}) is tone <b>${answer}</b>`);
+      right ? s.hit(w) : s.miss(`${esc(w.hanzi)} (${esc(w.pinyin)}) ${sessionText("is tone", "là thanh")} <b>${answer}</b>`);
     });
   },
 
@@ -402,7 +409,7 @@ const TASK_UI = {
     const left = shuffle(words), right = shuffle(words);
     let sel = null, matched = 0, misses = 0;
     document.getElementById("sBody").append(el(`<div class="task">
-      <div class="task-ask">match the pairs!</div>
+      <div class="task-ask">${sessionText("match the pairs!", "Ghép cặp!")}</div>
       <div class="pairs">
         <div class="paircol">${left.map(w => `<button class="pairbtn hzp" data-h="${esc(w.hanzi)}">${esc(w.hanzi)}</button>`).join("")}</div>
         <div class="paircol">${right.map(w => `<button class="pairbtn" data-h="${esc(w.hanzi)}">${esc(w.en)}</button>`).join("")}</div>
@@ -420,7 +427,7 @@ const TASK_UI = {
         [sel, b].forEach(x => { x.classList.remove("sel"); x.classList.add("gone"); });
         matched++; SFX.right();
         if (matched === words.length) {
-          misses === 0 ? s.hit(null) : s.feedback(misses <= 1, misses <= 1 ? "" : "all matched — a bit wobbly, let's see them again", null, s.next);
+          misses === 0 ? s.hit(null) : s.feedback(misses <= 1, misses <= 1 ? "" : sessionText("All matched — let’s try again.", "Đã ghép xong. Luyện lại nhé."), null, s.next);
         }
       } else {
         misses++; SFX.wrong();
@@ -433,7 +440,7 @@ const TASK_UI = {
   pintro(task, s) {
     const p = task.p;
     document.getElementById("sBody").append(el(`<div class="task">
-      <div class="task-ask">new phrase 💬</div>
+      <div class="task-ask">${sessionText("new phrase 💬", "câu mới 💬")}</div>
       <div class="introcard wob">
         <div class="hanzi-lg tappable" id="pHz">${esc(p.hanzi)}</div>${tradChip(p.hanzi)}
         <div class="pinyin big">${esc(p.pinyin)}</div>
@@ -441,7 +448,7 @@ const TASK_UI = {
         ${p.note ? `<div class="note">${icon("bulb", 15)} ${esc(p.note)}</div>` : ""}
         <div class="cardrow" style="justify-content:center"><button class="iconbtn" id="pS" title="play">${icon("play", 26)}</button><button class="iconbtn" id="pSl" title="play slowly">${icon("turtle", 26)}</button></div>
       </div>
-      <button class="btn big yellow" id="pGo">got it! →</button></div>`));
+      <button class="btn big yellow" id="pGo">${sessionText("got it! →", "đã hiểu →")}</button></div>`));
     speak(p.hanzi);
     document.getElementById("pHz").onclick = () => speak(p.hanzi);
     document.getElementById("pS").onclick = () => speak(p.hanzi);
@@ -455,7 +462,7 @@ const TASK_UI = {
     const others = shuffle(pool.length >= 3 ? pool : pool.concat(D.phrases.filter(x => x.hanzi !== p.hanzi))).slice(0, 3);
     const opts = shuffle([p, ...others]);
     document.getElementById("sBody").append(el(`<div class="task">
-      <div class="task-ask">listen — what does it mean? 👂</div>
+      <div class="task-ask">${sessionText("listen — what does it mean? 👂", "nghe — nghĩa là gì? 👂")}</div>
       <div class="listenbtns"><button class="iconbtn xl" id="plS" title="play">${icon("play", 36)}</button><button class="iconbtn" id="plSl" title="play slowly">${icon("turtle", 26)}</button></div>
       <div class="choices">${opts.map((o, i) => `<button class="choice" data-i="${i}">${esc(o.en)}</button>`).join("")}</div></div>`));
     document.getElementById("plS").onclick = () => speak(p.hanzi);
@@ -474,7 +481,7 @@ const TASK_UI = {
     const { line, prompt, answer, distractors } = task;
     const choices = shuffle([answer, ...distractors]);
     const card = el(`<div class="task">
-      <div class="task-ask">Dialogue comprehension</div>
+      <div class="task-ask">${sessionText("Dialogue comprehension", "Hiểu hội thoại")}</div>
       <div class="task-en">${esc(prompt)}</div>
       <div class="listenbtns">
         <button class="iconbtn xl" data-play title="Play dialogue line">${icon("play", 36)}</button>
@@ -502,20 +509,20 @@ const TASK_UI = {
   build(task, s) {
     const p = task.p;
     const toks = tokenize(p.hanzi);
-    const distract = shuffle(D.vocab.filter(v => v.hanzi.length <= 2 && !toks.includes(v.hanzi))).slice(0, Math.min(3, 2 + (toks.length > 4 ? 1 : 0))).map(v => v.hanzi);
+    const distract = shuffle(activeCourseVocab().filter(v => v.hanzi.length <= 2 && !toks.includes(v.hanzi))).slice(0, Math.min(3, 2 + (toks.length > 4 ? 1 : 0))).map(v => v.hanzi);
     const bank = shuffle(toks.concat(distract));
     const chosen = [];
     document.getElementById("sBody").append(el(`<div class="task">
-      <div class="task-ask">build the sentence! 🧩</div>
+      <div class="task-ask">${sessionText("build the sentence! 🧩", "xếp thành câu! 🧩")}</div>
       <div class="task-en">“${esc(p.en)}”</div>
       <div class="listenbtns"><button class="iconbtn" id="bS" title="play">${icon("play", 26)}</button></div>
-      <div class="buildline wob" id="bLine"><span class="build-hint">tap the tiles ↓</span></div>
+      <div class="buildline wob" id="bLine"><span class="build-hint">${sessionText("tap the tiles ↓", "Chạm vào các từ ↓")}</span></div>
       <div class="bank" id="bBank">${bank.map((t, i) => `<button class="tile" data-i="${i}">${esc(t)}</button>`).join("")}</div>
-      <button class="btn big blue" id="bCheck" disabled>check ✓</button></div>`));
+      <button class="btn big blue" id="bCheck" disabled>${sessionText("check ✓", "Kiểm tra ✓")}</button></div>`));
     document.getElementById("bS").onclick = () => speak(p.hanzi, 0.75);
     const line = document.getElementById("bLine"), check = document.getElementById("bCheck");
     const redraw = () => {
-      line.innerHTML = chosen.length ? chosen.map((c, i) => `<button class="tile picked" data-p="${i}">${esc(c.t)}</button>`).join("") : `<span class="build-hint">tap the tiles ↓</span>`;
+      line.innerHTML = chosen.length ? chosen.map((c, i) => `<button class="tile picked" data-p="${i}">${esc(c.t)}</button>`).join("") : `<span class="build-hint">${sessionText("tap the tiles ↓", "Chạm vào các từ ↓")}</span>`;
       check.disabled = !chosen.length;
       line.querySelectorAll(".tile").forEach(b => b.onclick = () => {
         SFX.tap();
@@ -543,7 +550,7 @@ const TASK_UI = {
   speak(task, s) {
     const p = task.p;
     document.getElementById("sBody").append(el(`<div class="task">
-      <div class="task-ask">your turn — say it! 🎤</div>
+      <div class="task-ask">${sessionText("your turn — say it! 🎤", "đến lượt bạn — nói nhé! 🎤")}</div>
       ${task.cue ? `<button class="gex" id="skCue">${icon("play", 17)} ${esc(task.cue.hanzi)}<br>
         <span class="muted">${esc(task.cue.en)}</span></button>` : ""}
       <div class="introcard wob">
@@ -553,7 +560,7 @@ const TASK_UI = {
         <div class="cardrow" style="justify-content:center"><button class="iconbtn" id="skS" title="play">${icon("play", 26)}</button><button class="iconbtn" id="skSl" title="play slowly">${icon("turtle", 26)}</button></div>
       </div>
       <div id="skZone" class="center"></div>
-      <button class="btn small ghost" id="skSkip">skip this one</button></div>`));
+      <button class="btn small ghost" id="skSkip">${sessionText("skip this one", "Bỏ qua câu này")}</button></div>`));
     speak(p.hanzi, 0.8);
     const cue = document.getElementById("skCue");
     if (cue) cue.onclick = () => speak(task.cue.hanzi);
@@ -563,8 +570,8 @@ const TASK_UI = {
     document.getElementById("skSkip").onclick = () => s.next();
     const zone = document.getElementById("skZone");
     if (SR && window.isSecureContext && S.speakingOn !== false) {
-      zone.append(el(`<div class="miczone"><button class="mic" id="skMic" title="speak">${icon("mic", 32)}</button><div class="heard" id="skHeard"></div>
-        <button class="btn small ghost" id="skNoSpeak" style="margin-top:8px">${icon("micOff", 17)} not right now — skip speaking</button></div>`));
+      zone.append(el(`<div class="miczone"><p class="muted">${sessionText("Speech recognition checks the approximate text, not pronunciation or tones.", "Nhận diện giọng nói chỉ đối chiếu sơ bộ chữ nghe được; không chấm thanh điệu hoặc phát âm.")}</p><button class="mic" id="skMic" title="speak">${icon("mic", 32)}</button><div class="heard" id="skHeard"></div>
+        <button class="btn small ghost" id="skNoSpeak" style="margin-top:8px">${icon("micOff", 17)} ${sessionText("not right now — skip speaking", "Bỏ qua luyện nói lúc này")}</button></div>`));
       const mic = document.getElementById("skMic"), heard = document.getElementById("skHeard");
       document.getElementById("skNoSpeak").onclick = () => { S.speakingOn = false; save(); shadowFallback(); };
       mic.onclick = async () => {
@@ -572,7 +579,7 @@ const TASK_UI = {
         catch { toast("🎤 mic is blocked — you can still speak along"); shadowFallback(); return; }
         const r = new SR(); r.lang = "zh-CN"; r.maxAlternatives = 3;
         let got = false;
-        SFX.tap(); mic.classList.add("listening"); heard.textContent = "listening — say it now!";
+        SFX.tap(); mic.classList.add("listening"); heard.textContent = sessionText("listening — say it now!", "đang nghe — nói nhé!");
         const missCue = msg => {
           SFX.wrong();
           mic.classList.remove("listening"); mic.classList.add("shake");
@@ -619,8 +626,8 @@ const TASK_UI = {
     function shadowFallback() {
       if (document.getElementById("skSaid")) return;
       zone.innerHTML = "";
-      zone.append(el(`<div class="miczone"><div class="muted" style="margin:6px 0">no mic check here — play it slowly, repeat out loud 2×${S.speakingOn === false ? "<br>(speaking practice is off — switch it back on any time from your profile)" : ""}</div>
-        <button class="btn pink" id="skSaid">said it!</button></div>`));
+      zone.append(el(`<div class="miczone"><div class="muted" style="margin:6px 0">${sessionText("No mic check here — play slowly and repeat aloud twice.", "Nghe chậm rồi đọc thành tiếng hai lần.")}${S.speakingOn === false ? sessionText("<br>(Speaking practice is off; enable it in settings.)", "<br>(Luyện nói đang tắt; có thể bật lại trong cài đặt.)") : ""}</div>
+        <button class="btn pink" id="skSaid">${sessionText("said it!", "Đã nói!")}</button></div>`));
       document.getElementById("skSaid").onclick = () => { S.stats.spoken++; save(); s.hit(null); };
     }
   },
@@ -628,7 +635,7 @@ const TASK_UI = {
   gintro(task, s) {
     const g = task.g;
     document.getElementById("sBody").append(el(`<div class="task">
-      <div class="task-ask">grammar point 🧩</div>
+      <div class="task-ask">${sessionText("grammar point 🧩", "Ngữ pháp 🧩")}</div>
       <div class="introcard wob" style="text-align:left">
         <h3 style="margin:0 0 4px">${esc(g.title)}</h3>
         <div class="gpattern">${esc(g.pattern)}</div>
@@ -637,7 +644,7 @@ const TASK_UI = {
           <span class="hz">${esc(x.hanzi)}</span> <span class="pinyin">${esc(x.pinyin)}</span><br>
           <span class="muted">${esc(x.en)}</span></button>`).join("")}
       </div>
-      <button class="btn big yellow" id="gGo">got it! →</button></div>`));
+      <button class="btn big yellow" id="gGo">${sessionText("got it! →", "Đã hiểu →")}</button></div>`));
     document.querySelectorAll("#sBody .gex").forEach(b => b.onclick = () => speak(g.examples[+b.dataset.i].hanzi, 0.8));
     speak(g.examples[0].hanzi, 0.85);
     document.getElementById("gGo").onclick = () => { SFX.tap(); s.next(); };
@@ -645,18 +652,18 @@ const TASK_UI = {
 
   gbuild(task, s) {
     const x = task.x; // {words, answer, en}
-    const distract = shuffle(D.vocab.filter(v => v.hanzi.length <= 2 && !x.words.includes(v.hanzi))).slice(0, 2).map(v => v.hanzi);
+    const distract = isExamCourse() ? [] : shuffle(activeCourseVocab().filter(v => v.hanzi.length <= 2 && !x.words.includes(v.hanzi))).slice(0, 2).map(v => v.hanzi);
     const bank = shuffle(x.words.concat(distract));
     const chosen = [];
     document.getElementById("sBody").append(el(`<div class="task">
-      <div class="task-ask">${task.hint ? esc(task.hint) + " · " : ""}build it! 🧩</div>
+      <div class="task-ask">${task.hint ? esc(task.hint) + " · " : ""}${sessionText("build it! 🧩", "Sắp xếp câu 🧩")}</div>
       <div class="task-en">“${esc(x.en)}”</div>
-      <div class="buildline wob" id="gLine"><span class="build-hint">tap the tiles ↓</span></div>
+      <div class="buildline wob" id="gLine"><span class="build-hint">${sessionText("tap the tiles ↓", "Chạm vào các từ ↓")}</span></div>
       <div class="bank" id="gBank">${bank.map((t, i) => `<button class="tile" data-i="${i}">${esc(t)}</button>`).join("")}</div>
-      <button class="btn big blue" id="gCheck" disabled>check ✓</button></div>`));
+      <button class="btn big blue" id="gCheck" disabled>${sessionText("check ✓", "Kiểm tra ✓")}</button></div>`));
     const line = document.getElementById("gLine"), check = document.getElementById("gCheck");
     const redraw = () => {
-      line.innerHTML = chosen.length ? chosen.map((c, i) => `<button class="tile picked" data-p="${i}">${esc(c.t)}</button>`).join("") : `<span class="build-hint">tap the tiles ↓</span>`;
+      line.innerHTML = chosen.length ? chosen.map((c, i) => `<button class="tile picked" data-p="${i}">${esc(c.t)}</button>`).join("") : `<span class="build-hint">${sessionText("tap the tiles ↓", "Chạm vào các từ ↓")}</span>`;
       check.disabled = !chosen.length;
       line.querySelectorAll(".tile").forEach(b => b.onclick = () => {
         SFX.tap();
@@ -780,11 +787,11 @@ function runStory(node, backTo) {
 /* review session from due SRS words */
 function startReview(backTo) {
   const due = shuffle(dueCards()).slice(0, 15);
-  if (!due.length) { toast("nothing due — go learn something new! 🌱"); return; }
+  if (!due.length) { toast(sessionText("Nothing due — learn something new!", "Không còn thẻ đến hạn. Học bài mới nhé!")); return; }
   const tasks = [];
   due.forEach(w => {
-    tasks.push(mcTask(w, ["meaning", "listen", "reverse", "pinyin"][Math.floor(Math.random() * 4)], due.length >= 4 ? due : D.vocab));
+    tasks.push(mcTask(w, ["meaning", "listen", "reverse", "pinyin"][Math.floor(Math.random() * 4)], due.length >= 4 ? due : activeCourseVocab()));
   });
   for (let i = 0; i + 4 <= due.length && tasks.length < 22; i += 4) tasks.push({ t: "pairs", words: due.slice(i, i + 4) });
-  runSession({ title: "review", tasks: shuffle(tasks), kind: "review", host: "usagi", backTo: backTo || renderReview });
+  runSession({ title: sessionText("Review", "Ôn tập"), tasks: shuffle(tasks), kind: "review", host: "usagi", backTo: backTo || renderReview });
 }

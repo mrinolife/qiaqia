@@ -3090,7 +3090,9 @@
     ]
   }
 };
-  const vietnamese = typeof document !== "undefined" && Boolean(document.documentElement.dataset.usagiUser);
+  const vietnamese = typeof window !== "undefined" && typeof window.QQ_VIETNAMESE !== "undefined"
+    ? window.QQ_VIETNAMESE === true
+    : typeof document !== "undefined" && Boolean(document.documentElement.dataset.usagiUser);
   const vocabulary = new Map();
   globalThis.YAHA_MAINLAND = course.concat(expanded).map(unit => {
     const translation = previousVietnamese[unit.id] || unit;
@@ -3120,9 +3122,9 @@
   });
   globalThis.YAHA_MAINLAND_VOCAB = [...vocabulary.values()];
   globalThis.YAHA_MAINLAND_PINYIN = [
-    ["Initials · 声母", "The initial starts the syllable. Listen for the extra puff of air on p, t, q and ch.",
+    [vietnamese ? "Thanh mẫu · 声母" : "Initials · 声母", vietnamese ? "Nghe luồng hơi bật ra ở p, t, q, ch; đối chiếu với b, d, j, zh trong tiếng Trung." : "The initial starts the syllable. Listen for the extra puff of air on p, t, q and ch.",
       [["八", "bā"], ["趴", "pā"], ["搭", "dā"], ["他", "tā"], ["鸡", "jī"], ["七", "qī"], ["知", "zhī"], ["吃", "chī"]]],
-    ["Finals · 韵母", "The final is the part after the initial. Compare a, ai, an and ang. In xué, the u stands for ü.",
+    [vietnamese ? "Vận mẫu · 韵母" : "Finals · 韵母", vietnamese ? "So sánh a, ai, an và ang. Trong xué, chữ u biểu thị âm ü." : "The final is the part after the initial. Compare a, ai, an and ang. In xué, the u stands for ü.",
       [["妈", "mā"], ["买", "mǎi"], ["慢", "màn"], ["忙", "máng"], ["女", "nǚ"], ["学", "xué"]]],
   ];
   globalThis.YAHA_MAINLAND_AUDIO = [...new Set([

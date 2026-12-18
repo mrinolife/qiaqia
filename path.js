@@ -206,8 +206,51 @@ function tripDays() {
 
 /* ---------- the path screen ---------- */
 let decorObserver = null;
-function renderPath(autoScroll = true) {
+let focusedPathExpanded = false;
+const viFocusLabels={travel:"du lịch",directions:"hỏi đường",shopping:"mua sắm",food:"ăn uống",school:"học tập",family:"gia đình",health:"sức khỏe",routine:"sinh hoạt",hobbies:"sở thích",work:"công việc",technology:"công nghệ",social:"giao tiếp",tones:"thanh điệu",listening:"nghe",reading:"đọc",writing:"viết",speaking:"nói",grammar:"ngữ pháp",vocabulary:"từ vựng"};
+function focusedRecommendationTarget(rec) {
+  if (rec?.kind === "review") return () => { if (dueCards().length) startReview(renderPath); else go("cards"); };
+  if (rec?.kind === "placement" && PRIVATE_MODE) return () => { location.href="/?study=1"; };
+  const node = rec?.node_id && allNodes().find(item => item.id === rec.node_id);
+  return () => startNode(node || allNodes()[currentNodeIdx(allNodes())], renderPath);
+}
+function renderFocusedPath() {
   view.innerHTML = "";
+  const nodes = allNodes();
+  const current = nodes[currentNodeIdx(nodes)] || nodes[0];
+  const due = dueCards().length;
+  const learned = learnedWordCount();
+  const data = window.QQLearning?.summary || {};
+  const serverRec = data.recommendation;
+  const rec = PRIVATE_MODE && serverRec && (data.learner?.exam_version === "2.0") ? serverRec : (due || weakWords().length ? {kind:"review", reason:due?"Ôn các từ đến hạn trước khi học từ mới.":"Luyện lại những từ bạn hay nhầm."} : null);
+  const next = rec?.reason || "Luyện một nhóm từ trong đề thi HSK 3 (2.0).";
+  const title = rec?.kind === "review" ? "Ôn tập hôm nay" : rec?.kind === "placement" ? "Kiểm tra trình độ" : rec?.node_title || current?.unitRef?.title || "Bài tiếp theo của bạn";
+  const mascot = mascotSVG("usagi", 82);
+  const card = el(`<div class="vi-focus-page" lang="vi"><section class="vi-focus-hero card wob">
+    <div class="vi-focus-mascot">${mascot}</div>
+    <div class="muted small">HSK 3 (2.0) · Qia Qia</div>
+    <h2>${esc(title)}</h2><p>${esc(next)}</p>
+    <button class="btn big pink" id="viNextAction">${rec?.kind === "review" ? "Ôn ngay" : rec?.kind === "placement" ? "Kiểm tra cùng Usagi" : "Bắt đầu bài học"}</button>
+  </section>
+  <section class="card vi-focus-progress" lang="vi">
+    <div><b>Tiến độ</b><span>${learned}/${courseWordTotal()} mục từ</span></div>
+    <div><b>Hôm nay</b><span>${due} thẻ đến hạn</span></div>
+    <div><b>Mục tiêu</b><span>HSK ${esc(data.learner?.target_level || 3)} (2.0)</span></div>
+  </section>
+  <button class="btn small ghost vi-full-path" id="viFullPath">Mở toàn bộ lộ trình</button>
+  ${PRIVATE_MODE?'<a class="vi-usagi-link" href="/?study=1">Hỏi Usagi</a>':''}</div>`);
+  view.append(card);
+  card.querySelector("#viNextAction").onclick = focusedRecommendationTarget(rec);
+  card.querySelector("#viFullPath").onclick = () => { focusedPathExpanded = true; renderPath(false); };
+}
+function renderPath(autoScroll = true) {
+  if (window.QQ_VIETNAMESE && isExamCourse() && !focusedPathExpanded) return renderFocusedPath();
+  view.innerHTML = "";
+  if (window.QQ_VIETNAMESE && isExamCourse() && focusedPathExpanded) {
+    const compact = el(`<button class="btn small ghost vi-collapse-path" lang="vi">Thu gọn lộ trình</button>`);
+    compact.onclick = () => { focusedPathExpanded = false; renderPath(false); };
+    view.append(compact);
+  }
   const NODES = allNodes();
   const curIdx = currentNodeIdx(NODES);
   const cur = NODES[curIdx];
@@ -470,9 +513,30 @@ function renderLearningRecommendation() {
   };
 }
 
+function renderFocusedReview() {
+  view.innerHTML = "";
+  const due = dueCards();
+  const weak = weakWords();
+  const box = el(`<section class="card vi-focus-review" lang="vi">
+    <h2>Ôn tập</h2>
+    <p class="muted">Ôn đúng lúc giúp nhớ lâu hơn.</p>
+    <div class="vi-review-stat"><b>${due.length}</b><span>thẻ đến hạn hôm nay</span></div>
+    ${due.length ? `<button class="btn big pink" id="viReviewNow">Ôn ngay</button>` : `<p class="card soft">Hôm nay bạn đã ôn hết. Có thể học bài tiếp theo.</p>`}
+    ${weak.length ? `<div class="vi-weak"><b>Từ hay nhầm</b><span>${weak.slice(0, 8).map(word => esc(word.hanzi)).join(" · ")}</span><button class="btn small blue" id="viWeakDrill">Luyện từ yếu</button></div>` : ""}
+    <button class="btn small ghost" id="viWordbook">Mở sổ từ vựng</button>
+  </section>`);
+  view.append(box);
+  box.querySelector("#viReviewNow")?.addEventListener("click", () => startReview(renderFocusedReview));
+  box.querySelector("#viWeakDrill")?.addEventListener("click", () => {
+    const tasks = shuffle(weak.slice(0, 8).flatMap(word => [mcTask(word, "meaning", activeCourseVocab()), mcTask(word, "listen", activeCourseVocab())])).slice(0, 12);
+    runSession({ title: "Luyện từ yếu", tasks, kind: "review", host: "usagi", backTo: renderFocusedReview });
+  });
+  box.querySelector("#viWordbook").onclick = renderWordbook;
+}
+
 function renderMainlandPinyin() {
   view.innerHTML = "";
-  view.append(el(`<div class="backrow"><button class="iconbtn" id="pinyinBack" aria-label="Back to course">←</button>
+  view.append(el(`<div class="backrow"><button class="iconbtn" id="pinyinBack" aria-label="${ql("Back to course", "Về lộ trình")}">←</button>
     <h2 class="page-title">Pinyin · 拼音</h2></div>`));
   document.getElementById("pinyinBack").onclick = () => go("home");
   YAHA_MAINLAND_PINYIN.forEach(([title, tip, samples]) => {
@@ -482,14 +546,14 @@ function renderMainlandPinyin() {
     card.querySelectorAll("button").forEach(button => { button.onclick = () => speak(button.dataset.sound); });
     view.append(card);
   });
-  const tones = el(`<button class="btn big pink">${icon("music", 18)} Practice the tones</button>`);
+  const tones = el(`<button class="btn big pink">${icon("music", 18)} ${ql("Practice the tones", "Luyện thanh điệu")}</button>`);
   tones.onclick = () => { go("quiz"); tonesPractice(); };
   view.append(tones);
 }
 
 /* node preview sheet (Super-Chinese style tap-then-start) */
 function nodeKindLabel(kind) {
-  return (PRIVATE_MODE ? { words:"Từ vựng",grammar:"Ngữ pháp",phrases:"Câu mẫu",story:"Hội thoại",exam:"Kiểm tra",speaking:"Nói" } : { words:"Vocabulary",grammar:"Grammar",phrases:"Phrases",story:"Dialogue",exam:"Lesson check",speaking:"Speaking" })[kind];
+  return (QQ_VI ? { words:"Từ vựng",grammar:"Ngữ pháp",phrases:"Câu mẫu",story:"Hội thoại",exam:"Kiểm tra",speaking:"Nói" } : { words:"Vocabulary",grammar:"Grammar",phrases:"Phrases",story:"Dialogue",exam:"Lesson check",speaking:"Speaking" })[kind];
 }
 function nodeSheet(node) {
   const stars = nodeStars(node.id);
@@ -583,6 +647,7 @@ function testOutUnit(u) {
 
 /* ---------- review tab ---------- */
 function renderReview() {
+  if (window.QQ_VIETNAMESE && isExamCourse()) return renderFocusedReview();
   view.innerHTML = "";
   const due = dueCards();
   const deck = Object.keys(S.srs || {}).map(vocabById).filter(w => w && activeCourseVocab().some(v => v.id === w.id)).length;
@@ -647,10 +712,10 @@ function renderWordbook() {
   view.innerHTML = "";
   const all = activeCourseVocab();
   const learned = w => (S.srs || {})[w.id];
-  const weakSet = new Set(weakWords().map(w => w.hanzi));
+  const weakSet = new Set(weakWords().map(w => w.id));
   const nL = all.filter(learned).length;
   view.append(el(`<div class="backrow"><button class="iconbtn" id="wbBk">←</button>
-    <h3 style="margin:0;display:flex;align-items:center;gap:6px">${icon("book", 18)} Wordbook <span class="muted">${nL}/${all.length} learned</span></h3></div>`));
+    <h3 style="margin:0;display:flex;align-items:center;gap:6px">${icon("book", 18)} ${QQ_VI?"Sổ từ vựng":"Wordbook"} <span class="muted">${nL}/${all.length} ${QQ_VI?"đã gặp":"learned"}</span></h3></div>`));
   const groups = [[isExamCourse() ? "HSK 3 (2.0)" : isMainlandCourse() ? "HSK 2 (3.0)" : "Previous course", all]];
   groups.forEach(([lvl, words]) => {
     const byCat = {};
@@ -658,9 +723,9 @@ function renderWordbook() {
     view.append(el(`<h2 class="page-title">${lvl} <span class="muted">${words.filter(learned).length}/${words.length}</span></h2>`));
     Object.entries(byCat).forEach(([cat, ws]) => {
       const box = el(`<div class="card wob" style="padding:10px">
-        <div class="wb-cat">${esc(cat)} <span class="muted">${ws.filter(learned).length}/${ws.length}</span></div>
+        <div class="wb-cat">${esc(QQ_VI?viFocusLabels[cat]||cat:cat)} <span class="muted">${ws.filter(learned).length}/${ws.length}</span></div>
         <div class="wb-rows">${ws.map(w => `<button class="wb-row" data-word="${esc(w.id)}">
-          <span class="wb-st">${icon(weakSet.has(w.hanzi) ? "flame" : learned(w) ? "check" : "sprout", 15)}</span>
+          <span class="wb-st">${icon(weakSet.has(w.id) ? "flame" : learned(w) ? "check" : "sprout", 15)}</span>
           <span class="wb-hz">${esc(w.hanzi)}</span>
           <span class="pinyin">${esc(w.pinyin)}</span>
           <span class="wb-en muted">${esc(w.en)}</span></button>`).join("")}</div></div>`);
@@ -803,7 +868,42 @@ function renderFoodGallery() {
 }
 
 /* ---------- profile (friends, snacks, stats, settings) ---------- */
-function renderProfile() {
+function renderFocusedProfile() {
+  view.innerHTML = "";
+  const data = window.QQLearning?.summary || {};
+  const learner = data.learner || {};
+  const card = el(`<section class="card vi-study-settings" lang="vi">
+    <h2>Cài đặt học tập</h2>
+    <div class="vi-setting"><b>Cấp độ</b><span>${esc(learner.level ? "HSK " + learner.level : learner.suggested_level ? "Gợi ý HSK " + learner.suggested_level : "Chưa xác định")}</span></div>
+    <div class="vi-setting"><b>Mục tiêu</b><span>HSK ${esc(learner.target_level || 3)} (2.0)</span></div>
+    <div class="vi-setting"><b>Trọng tâm</b><span>${esc((learner.focus||[]).map(item=>viFocusLabels[item]||item).join(", ")||"Tùy bài")}</span></div>
+    <a class="btn small blue" href="${window.QQ_PRIVATE_MODE ? "/?study=1" : "https://fvs-watch.tail065eca.ts.net:8443/?study=1"}">Đổi mục tiêu trong Usagi</a>
+  </section>`);
+  view.append(card);
+  const course = el(`<details class="card vi-course-settings" lang="vi"><summary>Khóa học khác</summary>
+    <p class="muted">Giữ nguyên tiến độ cũ; chỉ đổi khi bạn muốn.</p>
+    <div class="course-choices">
+      ${HSK20_VOCAB.length ? `<button class="btn small ${isExamCourse() ? "blue" : "ghost"}" data-course="hsk20">HSK 3 (2.0)</button>` : ""}
+      ${MAINLAND.length ? `<button class="btn small ${isMainlandCourse() ? "blue" : "ghost"}" data-course="mainland">HSK 2 (3.0)</button>` : ""}
+      <button class="btn small ${!isExamCourse() && !isMainlandCourse() ? "blue" : "ghost"}" data-course="legacy">Kho lưu trữ</button>
+    </div>
+  </details>`);
+  view.append(course);
+  course.querySelectorAll("[data-course]").forEach(button => button.onclick = () => { if(button.dataset.course==="hsk20") mapLegacyProgressToExam(activeCourseVocab()); S.course = button.dataset.course; save(); go("home"); });
+  const tools = el(`<details class="card vi-extra-settings" lang="vi"><summary>Công cụ khác</summary>
+    <div class="cardrow"><button class="btn small ghost" id="viVoice">Kiểm tra âm thanh & giọng nói</button>
+      <button class="btn small ghost" id="viAllSettings">Tất cả cài đặt</button></div></details>`);
+  view.append(tools);
+  tools.querySelector("#viVoice").onclick = () => voiceCheck();
+  tools.querySelector("#viAllSettings").onclick = () => renderProfile(true);
+  if (!window.QQ_PRIVATE_MODE) {
+    const connect = el(`<section class="card learning-connect" lang="vi"><h3>Kết nối Usagi</h3><p class="muted">Chia sẻ tiến độ học để Usagi chọn bài tiếp theo.</p><button class="btn small blue" id="connectUsagiLearning">Kết nối tiến độ</button></section>`);
+    connect.querySelector("button").onclick = () => window.QQLearning?.connect();
+    view.append(connect);
+  }
+}
+function renderProfile(showAll = false) {
+  if (window.QQ_VIETNAMESE && isExamCourse() && showAll !== true) return renderFocusedProfile();
   view.innerHTML = "";
   const learned = learnedWordCount();
   const mainland = isMainlandCourse();
@@ -1032,7 +1132,7 @@ if (!D.vocab.length) {
   go("home");
   if (window.QQ_PRIVATE_MODE && window.QQLearning) {
     const labels = {home:"Lộ trình",cards:"Ôn tập",quiz:"Luyện tập",phrases:"Câu mẫu",talk:"Hội thoại"};
-    document.querySelectorAll("#tabs [data-tab], #sideNav [data-tab]").forEach(button => { if (labels[button.dataset.tab]) button.lastChild.textContent = labels[button.dataset.tab]; });
+    if (window.QQ_VIETNAMESE) document.querySelectorAll("#tabs [data-tab], #sideNav [data-tab]").forEach(button => { if (labels[button.dataset.tab]) button.lastChild.textContent = labels[button.dataset.tab]; });
     window.addEventListener("qq-learning-summary", () => {
       const edition=window.QQLearning.summary?.learner?.exam_version;
       if (edition && S.exam_version_synced !== edition) {
@@ -1040,9 +1140,11 @@ if (!D.vocab.length) {
         S.course=edition === "2.0" ? "hsk20" : "mainland";
         if (isExamCourse()) mapLegacyProgressToExam(D.vocab.concat(window.YAHA_HSK2 || [], MAINLAND_VOCAB));
         save();
-        if (document.querySelector(".path-hero")) { renderPath(false); return; }
+        if (document.querySelector(".path-hero, .vi-focus-hero")) { focusedPathExpanded = false; renderPath(false); return; }
       }
-      if (window.QQLearning.summary?.error || document.querySelector(".path-hero")) {
+      if (window.QQLearning.summary?.error) { renderLearningRecommendation(); return; }
+      if (document.querySelector(".vi-focus-hero")) { renderPath(false); return; }
+      if (document.querySelector(".path-hero")) {
         document.querySelector(".learning-recommendation")?.remove();
         renderLearningRecommendation();
       }

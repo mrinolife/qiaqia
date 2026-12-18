@@ -209,6 +209,10 @@ function todayXP() { return (S.dayXP || {})[today()] || 0; }
 const D = window.YAHA_DATA || { vocab: [], phrases: [], dialogues: [], tones: [] };
 const T = window.YAHA_TAIWAN || { grammar: [], scenarios: [], dialogues: [], culture: [] };
 const CHATS = window.YAHA_CHATS || [];
+// Vietnamese is a learner-locale choice, not an account-name heuristic. The
+// locale module sets QQ_VIETNAMESE before content; fallback preserves old routes.
+const QQ_VI = typeof window.QQ_VIETNAMESE !== "undefined" ? window.QQ_VIETNAMESE === true : PRIVATE_MODE;
+const ql = (en, vi) => QQ_VI ? (vi || en) : en;
 D.vocab.forEach((v, i) => v.id = "v" + i);
 
 /* lesson path: vocab chunks interleaved with grammar + travel scenario packs */
@@ -626,7 +630,7 @@ fetch("chars/manifest.json").then(r => r.ok ? r.json() : null).then(m => {
   // wallpaper override removed — the path map needs the clean meadow background
   const brand = document.getElementById("brandMascot");
   if (brand) brand.innerHTML = mascotSVG(S.theme === "doraemon" ? "hachiware" : "usagi", 38);
-  if (document.querySelector(".path-hero")) renderPath(false);
+  if (document.querySelector(".path-hero, .vi-focus-hero")) renderPath(false);
 }).catch(() => {});
 
 // real show-art snack overrides: chars/food/<id>.png + manifest, shipped publicly —
@@ -1038,31 +1042,31 @@ function dueCards() {
 /* ================= practice hub (quiz/listen/speak/write/tones) ================= */
 function renderPractice() {
   view.innerHTML = "";
-  view.append(el(`<h2>Practice <span class="muted">討伐 time!</span></h2>`));
+  view.append(el(`<h2>${ql("Practice", "Luyện tập")} <span class="muted">${ql("討伐 time!", "Cùng luyện nhé!")}</span></h2>`));
   if (isExamCourse()) {
     const firstExam = (window.ALL_NODES ? window.ALL_NODES.filter(n => n.kind === "exam" && Number(n.unitRef?.level) === 3) : [])[0];
-    const mock = el(`<section class="card wob exam-shortcut" lang="en"><h3>HSK 3 (2.0) exam drill</h3>
-      <p class="muted">Vocabulary meaning, pinyin and listening practice for the selected unit.</p>
-      <button class="btn small pink">Start direct exam practice</button></section>`);
+    const mock = el(`<section class="card wob exam-shortcut" lang="${QQ_VI ? "vi" : "en"}"><h3>${ql("HSK 3 (2.0) exam drill", "Luyện thi HSK 3 (2.0)")}</h3>
+      <p class="muted">${ql("Vocabulary meaning, pinyin and listening practice for the selected unit.", "Luyện nghĩa từ, pinyin và nghe cho bài đã chọn.")}</p>
+      <button class="btn small pink">${ql("Start direct exam practice", "Bắt đầu luyện thi")}</button></section>`);
     mock.querySelector("button").onclick = () => firstExam && startNode(firstExam, renderPractice);
     view.append(mock);
     const writing = window.YAHA_HSK20_WRITING || [];
     if (writing.length) {
-      const drill = el(`<section class="card wob exam-shortcut" lang="en"><h3>句子排序 · Sentence order</h3>
-        <p class="muted">Practice the legacy HSK 3 sentence-order format with feedback.</p>
-        <button class="btn small blue">Start writing drill</button></section>`);
+      const drill = el(`<section class="card wob exam-shortcut" lang="${QQ_VI ? "vi" : "en"}"><h3>句子排序 · ${ql("Sentence order", "Sắp xếp câu")}</h3>
+        <p class="muted">${ql("Practice the legacy HSK 3 sentence-order format with feedback.", "Luyện dạng sắp xếp câu HSK 3 (2.0) có phản hồi.")}</p>
+        <button class="btn small blue">${ql("Start writing drill", "Bắt đầu luyện viết")}</button></section>`);
       drill.querySelector("button").onclick = () => runSession({ title: "HSK 3 (2.0) sentence order", tasks: shuffle(writing.slice()).slice(0, 10).map(x => ({ t: "gbuild", x })), kind: "exam", host: "yoroi", backTo: renderPractice });
       view.append(drill);
     }
   }
   const modes = [
-    ["quiz", "star", "Quiz", "hanzi → meaning & pinyin", "pink"],
-    ["listen", "ear", "Listening", "hear it, pick the hanzi", "blue"],
-    ["speak", "mic", "Speaking", "say it, mic checks you", "mint"],
-    ["write", "brush", "Writing", "stroke order practice", "yellow"],
-    ["tones", "music", "Tones", "the 4 tones + quiz", ""],
-    ["voice", "pulse", "Voice check", "is audio & the mic working?", "blue"],
+    ["listen", "ear", ql("Listening", "Nghe"), ql("hear it, pick the hanzi", "nghe rồi chọn chữ Hán"), "blue"],
+    ["quiz", "star", ql("Vocabulary", "Từ vựng"), ql("hanzi → meaning & pinyin", "chữ Hán → nghĩa & pinyin"), "pink"],
+    ["write", "brush", ql("Writing", "Viết"), ql("stroke order practice", "luyện thứ tự nét"), "yellow"],
+    ["tones", "music", ql("Tones", "Thanh điệu"), ql("the 4 tones + quiz", "4 thanh điệu + trắc nghiệm"), ""],
+    ["speak", "mic", ql("Speaking", "Nói (tùy chọn)"), ql("optional shadowing; speech text match is only a rough check", "luyện nói theo tùy chọn; chỉ đối chiếu sơ bộ với chữ"), "mint"],
   ];
+  if (!QQ_VI) modes.push(["voice", "pulse", "Voice check", "is audio & the mic working?", "blue"]);
   const badgeChar = { quiz: "chiikawa", listen: "usagi", speak: "hachiware" };
   modes.forEach(([id, ic, title, sub, color]) => {
     // plain image, no art()/mascotSVG() class — those attach mascot-<id> CSS
@@ -1252,9 +1256,9 @@ function speakPractice() {
     );
     if (SR && S.speakingOn !== false) {
       view.append(
-        el(`<div class="card pink center"><div class="muted">play it slowly first, then hold nothing — just tap & speak!</div>
+        el(`<div class="card pink center"><div class="muted">${ql("Play it slowly first, then tap and speak. Browser recognition only compares the heard text; it does not reliably grade tones or pronunciation.", "Nghe chậm trước rồi chạm và nói. Nhận dạng của trình duyệt chỉ đối chiếu chữ nghe được; không chấm thanh điệu hay phát âm một cách đáng tin cậy.")}</div>
             <button class="mic" id="mic" title="speak">${icon("mic", 32)}</button><div class="heard" id="heard"></div>
-            <button class="btn small ghost" id="noSpeak" style="margin-top:8px">${icon("micOff", 17)} not right now — skip speaking</button></div>`)
+            <button class="btn small ghost" id="noSpeak" style="margin-top:8px">${icon("micOff", 17)} ${ql("not right now — skip speaking", "chưa muốn — bỏ qua luyện nói")}</button></div>`)
       );
       const mic = document.getElementById("mic"), heard = document.getElementById("heard");
       document.getElementById("noSpeak").onclick = () => { S.speakingOn = false; save(); show(); };
@@ -1376,16 +1380,17 @@ function writePractice() {
 /* tones: learn + minimal-pair quiz */
 function tonesPractice() {
   view.innerHTML = "";
-  view.append(el(`<div class="qmeta"><button class="iconbtn" id="bk">←</button><h3 style="margin:0;display:flex;align-items:center;gap:6px">${icon("music", 18)} The four tones</h3></div>`));
+  view.append(el(`<div class="qmeta"><button class="iconbtn" id="bk">←</button><h3 style="margin:0;display:flex;align-items:center;gap:6px">${icon("music", 18)} ${ql("The four tones", "Bốn thanh điệu")}</h3></div>`));
+  view.append(el(`<div class="card muted" lang="${QQ_VI ? "vi" : "en"}">${ql("Tone shapes are pitch movement, not Vietnamese tone marks: T1 stays high and flat; T4 falls sharply; T2 rises; T3 dips then rises. In a 3+3 sequence, the first third tone is pronounced like T2, but its pinyin mark stays 3rd tone. Compare the sound, not the accent.", "Thanh điệu tiếng Quan thoại là đường cao độ, không tương đương dấu tiếng Việt: thanh 1 cao và ngang; thanh 4 rơi mạnh; thanh 2 đi lên; thanh 3 hạ rồi lên. Trong chuỗi 3+3, âm tiết đầu thường đọc như thanh 2 nhưng pinyin vẫn ghi thanh 3. Hãy nghe đường cao độ, đừng quy đổi máy móc sang dấu tiếng Việt.")}</div>`));
   (D.tones || []).forEach(t => {
     const c = el(`<div class="card phrase"><div class="ptext">
-      <div class="hz">tone ${t.tone} <b style="font-size:1.4rem">${esc(t.mark)}</b> — <span class="muted">${esc(t.desc)}</span></div>
+      <div class="hz">${ql("tone", "thanh")} ${t.tone} <b style="font-size:1.4rem">${esc(t.mark)}</b> — <span class="muted">${esc(QQ_VI ? (["", "cao và ngang", "đi lên", "hạ rồi lên", "rơi mạnh"][t.tone] || t.desc) : t.desc)}</span></div>
       <div class="pinyin">${esc(t.example.hanzi)} ${esc(t.example.pinyin)} · ${esc(t.example.en)}</div></div>
       <button class="iconbtn" title="play">${icon("play", 26)}</button></div>`);
     c.querySelector("button").onclick = () => speak(t.example.hanzi, 0.6);
     view.append(c);
   });
-  const start = el(`<button class="btn big pink">tone quiz →</button>`);
+  const start = el(`<button class="btn big pink">${ql("tone quiz →", "trắc nghiệm thanh điệu →")}</button>`);
   start.onclick = () => toneQuiz(0, 0);
   view.append(start);
   document.getElementById("bk").onclick = renderPractice;
@@ -1513,17 +1518,21 @@ function renderTravel() {
 function renderTalk() {
   view.innerHTML = "";
   if (isMainlandCourse() || isExamCourse()) {
-    view.append(el(`<h2 class="page-title">Mainland conversations</h2>`),
-      el(`<div class="muted" style="margin:0 4px 8px">Replay a dialogue or practice saying your part.</div>`));
-    MAINLAND.forEach(unit => {
+    view.append(el(`<h2 class="page-title">${ql("Mainland conversations", "Hội thoại theo tình huống")}</h2>`),
+      el(`<div class="muted" style="margin:0 4px 8px">${ql("Replay a dialogue or practice saying your part.", "Luyện nghe và nói theo tình huống đời thường. Đây là bài bổ trợ cho HSK.")}</div>`));
+    const focus = window.QQLearning?.summary?.learner?.focus || [];
+    const scenarios = QQ_VI ? [...MAINLAND].sort((a,b) => Number(focus.includes(b.topic))-Number(focus.includes(a.topic))) : MAINLAND;
+    const more = QQ_VI ? el(`<details class="card"><summary>Xem tất cả ${scenarios.length} tình huống</summary></details>`) : null;
+    scenarios.forEach((unit, i) => {
       const card = el(`<div class="card wob">
         <h3>${icon(unit.icon, 17)} ${esc(unit.title)}</h3>
-        <div class="cardrow"><button class="btn small blue" data-listen>Listen</button>
-        <button class="btn small pink" data-speak>Speak</button></div></div>`);
+        <div class="cardrow"><button class="btn small blue" data-listen>${ql("Listen", "Nghe")}</button>
+        <button class="btn small pink" data-speak>${ql("Speak", "Luyện nói")}</button></div></div>`);
       card.querySelector("[data-listen]").onclick = () => showDialogue(unit.dialogue);
       card.querySelector("[data-speak]").onclick = () => startNode(mainlandUnits.find(u => u.id === unit.id).nodes.at(-1), renderTalk, { nodeId: undefined });
-      view.append(card);
+      (more && i >= 4 ? more : view).append(card);
     });
+    if (more && scenarios.length > 4) view.append(more);
     return;
   }
   if (CHATS.length) {
@@ -1639,8 +1648,8 @@ function showDialogue(d) {
   view.append(el(`<div class="backrow"><button class="iconbtn" id="bk">←</button><h3 style="margin:0">${d.emoji || ""} ${esc(d.title)}</h3></div>`));
   if (d.place) view.append(el(`<div class="muted" style="margin:0 4px 6px">📍 ${esc(d.place)}</div>`));
   view.append(el(`<div class="togglerow">
-      <button class="btn small blue" id="playAll">▶ play all</button>
-      <button class="btn small yellow" id="drill">${icon("ear", 17)} listening drill</button>
+      <button class="btn small blue" id="playAll">▶ ${ql("play all", "Nghe tất cả")}</button>
+      <button class="btn small yellow" id="drill">${icon("ear", 17)} ${ql("listening drill", "Luyện nghe")}</button>
     </div>`));
   const wrap = el(`<div class="bubblewrap"></div>`);
   const bubbles = d.turns.map((t, i) => {
@@ -1669,7 +1678,7 @@ function showDialogue(d) {
   };
   document.getElementById("drill").onclick = () => {
     bubbles.forEach(b => b.classList.add("hidden-text"));
-    toast("listen first — tap a bubble to reveal it 👂");
+    toast(ql("Listen first — tap a bubble to reveal it.", "Nghe trước, chạm vào câu để hiện chữ."));
   };
 }
 
