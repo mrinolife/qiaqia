@@ -50,6 +50,9 @@ function blankState() {
            activeDays: {}, daily: {}, name: "Rachel", wrong: {}, speakingOn: true, theme: "chiikawa" };
 }
 const S = loadState();
+const MAINLAND = window.YAHA_MAINLAND || [];
+const MAINLAND_VOCAB = window.YAHA_MAINLAND_VOCAB || [];
+function isMainlandCourse() { return MAINLAND.length > 0 && S.course !== "legacy"; }
 S.tripDate = "2026-08-25"; // set in stone — the date picker is gone, this can no longer drift
 function save() { S._v = (S._v || 0) + 1; localStorage.setItem(stateKey(activeProfileName()), JSON.stringify(S)); }
 
@@ -206,18 +209,37 @@ function buildLessons() {
   return out;
 }
 function doneCount() { return LESSONS.filter(l => S.doneLessons[l.id]).length; }
+
+/* Resolve an SRS card id to its word. HSK1 ids are "v<index>" into D.vocab
+   (app.js) and HSK2 ids are "h<index>" into window.YAHA_HSK2 (path.js). Every
+   lookup used to search D.vocab only, so `.filter(Boolean)` silently dropped
+   every HSK2 card: HSK2 words went into the review deck and never came out. */
+function vocabById(id) {
+  if (typeof id === "string" && id.startsWith("cn-")) return MAINLAND_VOCAB.find(v => v.id === id) || null;
+  if (typeof id === "string" && id.charAt(0) === "h") {
+    const H2 = window.YAHA_HSK2 || [];
+    // path.js stamps these ids, but review can run before the path is built
+    if (H2.length && !H2[0].id) H2.forEach((v, i) => { v.id = "h" + i; });
+    return H2[+id.slice(1)] || null;
+  }
+  return D.vocab.find(v => v.id === id) || null;
+}
+
 function learnedWords() {
   // words she has actually met = everything the path engine put in the SRS deck
-  return Object.keys(S.srs || {}).map(id => D.vocab.find(v => v.id === id)).filter(Boolean);
+  return Object.keys(S.srs || {}).map(vocabById).filter(Boolean);
 }
-function quizPool() { const w = learnedWords(); return w.length >= 8 ? w : D.vocab.slice(0, 30); }
+function quizPool() {
+  const words = learnedWords().filter(w => w.id.startsWith("cn-") === isMainlandCourse());
+  return words.length >= 8 ? words : (isMainlandCourse() ? MAINLAND_VOCAB : D.vocab).slice(0, 30);
+}
 
 /* weak-word tracking: misses raise a word's heat, hits cool it down */
 function noteWrong(id) { S.wrong = S.wrong || {}; S.wrong[id] = (S.wrong[id] || 0) + 2; save(); }
 function noteRight(id) { S.wrong = S.wrong || {}; if (S.wrong[id]) { S.wrong[id] = Math.max(0, S.wrong[id] - 1); save(); } }
 function weakWords() {
   return Object.entries(S.wrong || {}).filter(([, n]) => n >= 2)
-    .map(([id, n]) => ({ w: D.vocab.find(v => v.id === id), n })).filter(x => x.w)
+    .map(([id, n]) => ({ w: vocabById(id), n })).filter(x => x.w)
     .sort((a, b) => b.n - a.n).map(x => x.w);
 }
 
@@ -225,7 +247,9 @@ function weakWords() {
 let VOICE = null;
 function pickVoice() {
   const vs = speechSynthesis.getVoices().filter(v => /^zh([-_]|$)/i.test(v.lang));
-  VOICE = vs.find(v => /xiaoxiao|ting|huihui|yaoyao|google/i.test(v.name)) || vs[0] || null;
+  const mainland = vs.filter(v => /^(zh[-_]cn|zh[-_]hans)/i.test(v.lang));
+  const pool = isMainlandCourse() && mainland.length ? mainland : vs;
+  VOICE = pool.find(v => /xiaoxiao|ting|huihui|yaoyao|google/i.test(v.name)) || pool[0] || null;
 }
 if ("speechSynthesis" in window) {
   pickVoice();
@@ -248,7 +272,7 @@ function speak(text, rate, onend) {
     a.play().catch(err => {
       if (err && err.name === "NotAllowedError" && !window.__audioHinted) {
         window.__audioHinted = true;
-        toast("🔇 the browser blocked sound — tap any 🔊 button once to enable it");
+        toast("🔇 the browser blocked sound — tap any play button once to enable it");
       }
       ttsSpeak(text, rate, onend);
     });
@@ -256,13 +280,14 @@ function speak(text, rate, onend) {
   }
   ttsSpeak(text, rate, onend);
 }
+function speakWord(word, rate) { speak(word.audioText || word.hanzi, rate); }
 let warnedNoVoice = false;
 function ttsSpeak(text, rate, onend) {
   if (!("speechSynthesis" in window)) return;
   if (!VOICE) pickVoice(); // voices often load late on phones
   if (!VOICE && speechSynthesis.getVoices().length && !warnedNoVoice) {
     warnedNoVoice = true;
-    toast("no Chinese voice on this device — run Voice check in Practice 🎤");
+    toast("no Chinese voice on this device — run Voice check in Practice");
   }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
@@ -277,6 +302,122 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 const view = document.getElementById("view");
 function el(html) { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; }
 function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+/* ================= ink icons =================
+   Emoji are banned as interface chrome: the OS draws them in Apple's or Noto's
+   glossy house style at a line weight nothing else here shares, and iPhone and
+   desktop draw them differently — so the app was literally a different design
+   per platform. These replace every emoji that was acting as an icon.
+
+   House rules for the set, taken from this app's own storybook system rather
+   than a stock icon pack:
+     · 24x24, fill:none, stroke:currentColor — so tab colours, the Doraemon
+       world swap and .tab.active all keep working with no extra CSS
+     · no straight lines and no true circles: every edge is a shallow Q curve,
+       the same wobble as .wob borders and the washi tape
+     · at most three sub-paths — each icon should read as one pen pass
+     · the recurring ink dot (class "d") is the set's signature: it echoes the
+       cast's dot eyes and marks the "point" of each icon (you-are-here, the
+       clasp, the pearl, the shell)
+     · the whole glyph sits at -2deg, because nothing in this app is square
+   ============================================================ */
+const ICONS = {
+  /* --- tab bar --- */
+  map: `<path d="M3.6 6.4Q3.4 5.5 4.3 5.3L8.4 4Q8.8 3.9 9.2 4.1L14.9 6.7Q15.3 6.9 15.7 6.7L19.7 5.3Q20.6 5 20.6 6L20.4 17.5Q20.4 18.4 19.5 18.7L15.7 19.9Q15.3 20.1 14.9 19.9L9.2 17.4Q8.8 17.2 8.4 17.3L4.5 18.6Q3.6 18.9 3.6 18Z"/><path d="M8.9 4.2Q8.5 10.1 9 17.3"/><path d="M15.3 6.8Q14.9 12.7 15.4 19.9"/><circle class="d" cx="12" cy="11.6" r="1.5"/>`,
+  cards: `<path d="M9.4 7.2Q9.2 6.4 10 6.2L17.3 4.3Q18.1 4.1 18.3 4.9L20.3 12.6Q20.5 13.4 19.7 13.6L17.4 14.2"/><path d="M4.1 10.2Q3.9 9.4 4.7 9.3L13.4 8.4Q14.2 8.3 14.3 9.1L15.2 18.6Q15.3 19.4 14.5 19.5L5.8 20.4Q5 20.5 4.9 19.7Z"/><circle class="d" cx="9.6" cy="14.4" r="1.6"/>`,
+  star: `<path d="M12 3.7Q12.5 3.6 12.7 4.2L14.4 8.8Q14.5 9.2 15 9.3L20 9.8Q20.6 9.9 20.2 10.4L16.4 13.8Q16.1 14.1 16.2 14.6L17.3 19.5Q17.4 20.1 16.8 19.8L12.4 17.2Q12 17 11.6 17.2L7.2 19.8Q6.6 20.1 6.7 19.5L7.8 14.6Q7.9 14.1 7.6 13.8L3.8 10.4Q3.4 9.9 4 9.8L9 9.3Q9.5 9.2 9.6 8.8L11.3 4.2Q11.5 3.6 12 3.7Z"/>`,
+  case: `<path d="M3.7 9Q3.6 7.8 4.9 7.7L19.1 7.7Q20.4 7.8 20.3 9L20 18.3Q19.9 19.5 18.7 19.5L5.3 19.5Q4.1 19.5 4 18.3Z"/><path d="M9 7.6Q8.9 4.7 12 4.6Q15.1 4.7 15 7.6"/><circle class="d" cx="12" cy="13.6" r="1.5"/>`,
+  talk: `<path d="M4.2 8.5Q4.1 5.5 7.2 5.4L16.9 5.4Q19.9 5.5 19.8 8.5L19.8 13.4Q19.9 16.4 16.9 16.4L10.7 16.4Q10.3 16.4 10 16.7L7.1 19.7Q6.5 20.3 6.6 19.4L6.7 17Q6.7 16.5 6.2 16.3Q4.2 15.7 4.2 13.4Z"/><circle class="d" cx="8.8" cy="10.9" r="1.2"/><circle class="d" cx="12" cy="10.9" r="1.2"/><circle class="d" cx="15.2" cy="10.9" r="1.2"/>`,
+
+  /* --- topbar --- */
+  cat: `<path d="M5.5 10.5Q5.1 6.4 5.7 4.7Q5.9 4 6.5 4.5L9.7 6.8Q10 7 10.4 6.9Q12 6.5 13.6 6.9Q14 7 14.3 6.8L17.5 4.5Q18.1 4 18.3 4.7Q18.9 6.4 18.5 10.5Q19.6 12.3 19.4 14Q18.9 19.5 12 19.6Q5.1 19.5 4.6 14Q4.4 12.3 5.5 10.5Z"/><path d="M4.4 13.4Q6 13.7 7.5 13.4"/><path d="M19.6 13.4Q18 13.7 16.5 13.4"/><circle class="d" cx="9.5" cy="12" r="1.5"/><circle class="d" cx="14.5" cy="12" r="1.5"/>`,
+  search: `<path d="M15.5 10.3Q15.6 14.7 11.1 14.9Q6.6 14.7 6.5 10.3Q6.6 5.9 11.1 5.7Q15.6 5.9 15.5 10.3Z"/><path d="M14.3 13.6Q16.8 16.2 19.2 19"/>`,
+  refresh: `<path d="M19.2 9.6Q17.5 4.8 12 4.9Q6 5.1 5.3 11.1Q4.9 17.4 11.4 18.9Q16.5 19.7 19.1 15.9"/><path d="M19.7 5.1Q19.4 7.6 19.3 9.8Q17.3 9.5 14.8 9.2"/>`,
+  bloom: `<path d="M12 3.6Q15.3 3.7 15.3 7.3Q15.3 8.6 16.5 8.2Q19.6 7.2 20.6 10.4Q21.6 13.5 18.4 14.4Q17.2 14.8 18 15.8Q20 18.5 17.3 20.5Q14.6 22.4 12.7 19.3Q12 18.2 11.3 19.3Q9.4 22.4 6.7 20.5Q4 18.5 6 15.8Q6.8 14.8 5.6 14.4Q2.4 13.5 3.4 10.4Q4.4 7.2 7.5 8.2Q8.7 8.6 8.7 7.3Q8.7 3.7 12 3.6Z"/><circle class="d" cx="12" cy="13" r="2.4"/>`,
+  /* the Doraemon world swaps these two in for cat/bloom */
+  bell: `<path d="M12 4.3Q16.6 4.5 16.6 9Q16.6 13.5 12 13.7Q7.4 13.5 7.4 9Q7.4 4.5 12 4.3Z"/><path d="M7.6 8.4Q12 9.1 16.4 8.4"/><path d="M12 6Q11.9 4.7 12 3.4"/><circle class="d" cx="12" cy="11" r="1.5"/><path d="M12 12.3Q11.9 13.9 12 15.2"/>`,
+  door: `<path d="M5.6 20.2Q5.4 12 5.6 5.4Q5.6 4.2 6.8 4.2L17.2 4.2Q18.4 4.2 18.4 5.4Q18.6 12 18.4 20.2"/><path d="M4.2 20.4Q12 20.9 19.8 20.4"/><circle class="d" cx="15.4" cy="12.4" r="1.6"/>`,
+  flame: `<path d="M12.6 3.5Q9.1 7.4 10 10.6Q8.5 9.9 8.1 8.5Q5.2 11.6 5.7 14.7Q6.4 19.6 12 19.9Q17.6 19.6 18.3 14.7Q18.9 10.2 14.4 7.3Q12.9 6.2 12.6 3.5Z"/><path d="M12 12.9Q10.2 14.6 10.6 16.3Q11 18 12 18.1Q13 18 13.4 16.3Q13.8 14.6 12 12.9Z"/>`,
+
+  /* --- stat chips --- */
+  medal: `<path d="M6.6 3.7Q8.2 6.3 10.3 8.4"/><path d="M17.4 3.7Q15.8 6.3 13.7 8.4"/><path d="M6.4 3.6Q12 2.9 17.6 3.6"/><path d="M17.6 14.8Q17.7 19.5 12 19.7Q6.3 19.5 6.4 14.8Q6.3 10.1 12 9.9Q17.7 10.1 17.6 14.8Z"/><circle class="d" cx="12" cy="14.8" r="1.8"/>`,
+  spark: `<path d="M12 3.4Q12.9 8.9 14.2 10.2Q15.5 11.5 20.6 12Q15.5 12.5 14.2 13.8Q12.9 15.1 12 20.6Q11.1 15.1 9.8 13.8Q8.5 12.5 3.4 12Q8.5 11.5 9.8 10.2Q11.1 8.9 12 3.4Z"/>`,
+  plane: `<path d="M3.3 12.6Q2.8 12.2 3.4 11.9L20 4.2Q20.9 3.8 20.5 4.7L13.2 20.4Q12.9 21 12.5 20.4L10.2 14.6Q10 14.1 9.5 13.9Z"/><path d="M20.2 4.5Q14.9 9.6 10 14.1"/>`,
+  book: `<path d="M12 7.4Q9.5 5.4 4.4 5.8Q3.6 5.9 3.6 6.7L3.8 17.4Q3.8 18.2 4.6 18.2Q9.6 17.9 12 19.8Q14.4 17.9 19.4 18.2Q20.2 18.2 20.2 17.4L20.4 6.7Q20.4 5.9 19.6 5.8Q14.5 5.4 12 7.4Z"/><path d="M12 7.6Q11.8 13.7 12 19.6"/>`,
+
+  /* --- actions --- */
+  paw: `<path d="M8.3 16.2Q10 13.6 12 13.6Q14 13.6 15.7 16.2Q17.3 18.7 15 19.6Q13.5 20.1 12 20.1Q10.5 20.1 9 19.6Q6.7 18.7 8.3 16.2Z"/><path d="M7.3 8.4Q8.6 8.6 8.7 10.5Q8.7 12.4 7.4 12.5Q6.1 12.4 6 10.5Q6.1 8.6 7.3 8.4Z"/><path d="M11.6 6.4Q12.9 6.6 13 8.6Q13 10.6 11.7 10.7Q10.4 10.6 10.3 8.6Q10.4 6.6 11.6 6.4Z"/><path d="M16.4 8.4Q17.7 8.6 17.8 10.4Q17.8 12.2 16.5 12.3Q15.2 12.2 15.1 10.4Q15.2 8.6 16.4 8.4Z"/>`,
+  pencil: `<path d="M4.2 19.8Q3.5 20 3.7 19.2L4.9 15Q5 14.6 5.3 14.3L15.4 4.3Q16 3.7 16.6 4.3L19.8 7.4Q20.4 8 19.8 8.6L9.6 18.6Q9.3 18.9 8.9 19Z"/><path d="M14.3 5.5Q16.3 7.9 18.6 9.8"/>`,
+  drill: `<path d="M4.4 9.6Q4.4 8.4 5.6 8.4Q6.8 8.4 6.8 9.6L6.7 14.5Q6.7 15.7 5.5 15.7Q4.3 15.7 4.3 14.5Z"/><path d="M17.2 9.5Q17.2 8.3 18.4 8.3Q19.6 8.3 19.6 9.5L19.5 14.4Q19.5 15.6 18.3 15.6Q17.1 15.6 17.1 14.4Z"/><path d="M6.9 12Q12 11.6 17.1 12"/>`,
+  play: `<path d="M3.8 9.2Q3.7 8 5 8L7.5 8L13.2 3.2Q14.3 2.4 14.3 3.8L14.3 20.2Q14.3 21.6 13.2 20.8L7.5 16L5 16Q3.7 16 3.8 14.8Z"/><path d="M17.2 8.6Q19.4 12 17.3 15.4"/><path d="M19.9 6.2Q23.2 12 20 17.8"/>`,
+  turtle: `<path d="M5.4 15.2Q5.3 8.4 12 8.2Q18.7 8.4 18.6 15.2"/><path d="M5.4 15.2Q12 16.4 18.6 15.2"/><path d="M18.6 12.3Q21.3 11.6 21.5 13.3Q21.6 14.8 19.6 15"/><path d="M8.2 15.9Q7.7 17.5 7.2 18.7"/><path d="M15.8 15.9Q16.3 17.5 16.8 18.7"/><circle class="d" cx="12" cy="12.2" r="1.6"/>`,
+
+  /* --- travel scenarios --- */
+  skewer: `<path d="M12.4 3.4Q11.9 10.5 11.6 20.6"/><path d="M8.6 6.6Q8.5 4.8 12.2 4.7Q15.9 4.8 15.8 6.6Q15.9 8.4 12.2 8.5Q8.5 8.4 8.6 6.6Z"/><path d="M8.5 11.2Q8.4 9.4 12.1 9.3Q15.8 9.4 15.7 11.2Q15.8 13 12.1 13.1Q8.4 13 8.5 11.2Z"/><path d="M8.4 15.8Q8.3 14 12 13.9Q15.7 14 15.6 15.8Q15.7 17.6 12 17.7Q8.3 17.6 8.4 15.8Z"/>`,
+  store: `<path d="M4.3 9.2Q4.2 8.4 5 8.3L19 8.3Q19.8 8.4 19.7 9.2L19.5 19.4Q19.5 20.2 18.7 20.2L5.3 20.2Q4.5 20.2 4.5 19.4Z"/><path d="M3.4 8.3Q4.7 5.4 6 4.1Q6.3 3.8 6.7 3.8L17.3 3.8Q17.7 3.8 18 4.1Q19.3 5.4 20.6 8.3"/><path d="M9.2 20.1Q9 16 9.2 13.6Q11.6 13.3 14.8 13.6Q15 16 14.8 20.1"/>`,
+  boba: `<path d="M6.4 7.7Q6.3 6.9 7.1 6.9L16.9 6.9Q17.7 6.9 17.6 7.7L16.4 19.4Q16.3 20.2 15.5 20.2L8.5 20.2Q7.7 20.2 7.6 19.4Z"/><path d="M13.4 6.9Q15.7 4.6 18.4 3.4"/><circle class="d" cx="10.2" cy="17.2" r="1.5"/><circle class="d" cx="13.8" cy="17.4" r="1.5"/><circle class="d" cx="12" cy="14.2" r="1.5"/>`,
+  metro: `<path d="M5.4 7.4Q5.3 4.4 12 4.3Q18.7 4.4 18.6 7.4L18.5 15.3Q18.6 18.3 12 18.4Q5.4 18.3 5.5 15.3Z"/><path d="M6 11.4Q12 12 18 11.4"/><path d="M8.2 18.6Q6.7 19.9 5.4 20.6"/><path d="M15.8 18.6Q17.3 19.9 18.6 20.6"/><circle class="d" cx="8.9" cy="14.9" r="1.4"/><circle class="d" cx="15.1" cy="14.9" r="1.4"/>`,
+  taxi: `<path d="M3.4 18Q3.3 13.9 5.5 13Q7 9.5 8.2 8.9Q12 8.4 15.8 8.9Q17 9.5 18.5 13Q20.7 13.9 20.6 18Q20.6 18.8 19.8 18.8L4.2 18.8Q3.4 18.8 3.4 18Z"/><path d="M5.6 13.1Q12 13.9 18.4 13.1"/><path d="M9.6 6.3Q9.6 5.3 10.6 5.3L13.4 5.3Q14.4 5.3 14.4 6.3L14.4 8.6"/><circle class="d" cx="7.3" cy="16.3" r="1.4"/><circle class="d" cx="16.7" cy="16.3" r="1.4"/>`,
+  noodles: `<path d="M3.6 11.4Q3.5 10.6 4.3 10.6L19.7 10.6Q20.5 10.6 20.4 11.4Q19.6 19.6 12 19.9Q4.4 19.6 3.6 11.4Z"/><path d="M8.4 10.4Q7.5 7.9 9.1 5.9"/><path d="M12 10.4Q11.1 7.4 12.7 5.1"/><path d="M15.6 10.4Q14.7 7.9 16.3 5.9"/>`,
+  hand: `<path d="M8.9 12.6L8.9 4.9Q9 3.6 10.2 3.6Q11.4 3.6 11.5 4.9L11.5 11.3"/><path d="M11.5 6.3Q11.6 5 12.8 5Q14 5 14.1 6.3L14.1 11.7"/><path d="M14.1 8.2Q14.2 6.9 15.4 6.9Q16.6 6.9 16.7 8.2L16.7 12.1"/><path d="M16.7 11.2Q16.8 10 18 10Q19.2 10 19.2 11.2L19.2 14.8Q19.3 20.2 14.1 20.4Q10 20.4 8.4 17.3Q7.2 15 5.9 13.2Q5.1 12 6.2 11.3Q7.3 10.7 8.2 11.9L8.9 12.9"/>`,
+  hotel: `<path d="M4.4 19.9Q4.2 12.5 4.4 5.1Q4.4 4.3 5.2 4.3L18.8 4.3Q19.6 4.3 19.6 5.1Q19.8 12.5 19.6 19.9"/><path d="M2.9 20.2Q12 20.7 21.1 20.2"/><path d="M9.8 20Q9.7 16.8 9.9 15.1Q12 14.8 14.1 15.1Q14.3 16.8 14.2 20"/><circle class="d" cx="8.6" cy="8.8" r="1.4"/><circle class="d" cx="15.4" cy="8.8" r="1.4"/>`,
+  /* chapter marks for the learning units */
+  bulb: `<path d="M12 3.6Q18.4 3.8 18.4 9.4Q18.4 12.4 15.9 14.6Q14.9 15.5 14.9 16.9L9.1 16.9Q9.1 15.5 8.1 14.6Q5.6 12.4 5.6 9.4Q5.6 3.8 12 3.6Z"/><path d="M9.2 18.9Q12 19.4 14.8 18.9"/><path d="M10.2 20.8Q12 21.1 13.8 20.8"/>`,
+  mic: `<path d="M12 3.6Q14.9 3.7 14.9 6.6L14.9 11.4Q14.9 14.3 12 14.4Q9.1 14.3 9.1 11.4L9.1 6.6Q9.1 3.7 12 3.6Z"/><path d="M5.6 11.2Q5.4 17.6 12 17.9Q18.6 17.6 18.4 11.2"/><path d="M12 18.1Q11.9 19.6 12 20.6"/>`,
+  micOff: `<path d="M14.9 6.4Q14.9 3.7 12 3.6Q9.4 3.7 9.2 5.9"/><path d="M9.1 9.6L9.1 11.4Q9.1 14.3 12 14.4Q13.4 14.4 14.2 13.6"/><path d="M5.6 11.2Q5.5 15.1 8.6 16.9"/><path d="M18.4 11.2Q18.4 13.1 17.6 14.5"/><path d="M4.2 3.9Q12 12 19.8 20.1"/>`,
+  eye: `<path d="M2.9 12Q7 6.1 12 6Q17 6.1 21.1 12Q17 17.9 12 18Q7 17.9 2.9 12Z"/><path d="M12 9.1Q14.9 9.2 14.9 12Q14.9 14.8 12 14.9Q9.1 14.8 9.1 12Q9.1 9.2 12 9.1Z"/>`,
+  eyeOff: `<path d="M4.4 8.6Q3.4 10.1 2.9 12Q7 17.9 12 18Q13.9 18 15.6 17.2"/><path d="M18.6 15Q20.1 13.7 21.1 12Q17 6.1 12 6Q10.6 6.1 9.4 6.5"/><path d="M9.9 10.1Q9.1 10.9 9.1 12Q9.1 14.8 12 14.9Q13.2 14.9 14 14.1"/><path d="M4.2 3.9Q12 12 19.8 20.1"/>`,
+  brush: `<path d="M14.9 3.9Q16.4 3.4 17.4 4.6L19.4 7Q20.3 8.2 19.2 9.1L10.6 16.4Q10.2 16.7 9.7 16.6L6.2 16.1Q5.4 16 5.6 15.2L6.4 11.8Q6.5 11.3 6.9 11Z"/><path d="M13.4 5.9Q15.4 8.5 17.6 10.6"/><path d="M6.4 16.4Q4.4 18.4 3.4 20.4Q5.9 19.9 7.9 18.4"/>`,
+  music: `<path d="M9.4 17.4Q9.3 14.4 9.6 8.1Q9.6 6.9 10.8 6.6L18.2 4.4Q19.6 4 19.6 5.4Q19.7 8.6 19.4 14.9"/><path d="M9.5 10.9Q14.5 9.4 19.5 8.1"/><path d="M9.4 14.6Q9.3 17.1 7.4 17.4Q5.4 17.4 5.4 15.6Q5.4 13.8 7.4 13.6Q8.6 13.6 9.4 14.6Z"/><path d="M19.4 12Q19.3 14.5 17.4 14.8Q15.4 14.8 15.4 13Q15.4 11.2 17.4 11Q18.6 11 19.4 12Z"/>`,
+  ear: `<path d="M7.4 20.4Q6.4 17.4 6.4 13.9Q6.4 10.4 6.4 8.6Q6.5 3.6 11.9 3.5Q17.4 3.6 17.5 8.6Q17.5 12.1 14.6 13.6Q12.4 14.8 12.4 16.9Q12.4 19.4 10.4 19.5Q8.9 19.5 8.6 18.1"/><path d="M9.9 8.6Q9.9 6.4 11.9 6.4Q13.9 6.4 13.9 8.6"/>`,
+  sword: `<path d="M20.4 3.6Q17.1 3.9 14.6 6.4L8.9 12.1Q8.4 12.6 8.9 13.1L10.9 15.1Q11.4 15.6 11.9 15.1L17.6 9.4Q20.1 6.9 20.4 3.6Z"/><path d="M8.4 13.6Q6.4 15.6 4.4 17.6"/><path d="M5.9 14.6Q4.4 16.1 3.6 17.9Q5.4 19.4 6.9 20.4Q8.4 18.6 9.4 17.1"/>`,
+  chart: `<path d="M4.4 3.9Q4.2 12 4.4 19.4Q4.4 20.2 5.2 20.2L20.1 20.1"/><path d="M8.4 17.4Q8.3 14.4 8.4 11.9"/><path d="M12.4 17.4Q12.3 12.4 12.4 7.9"/><path d="M16.4 17.4Q16.3 13.9 16.4 10.4"/>`,
+  upload: `<path d="M12 15.4Q11.9 9.9 12 4.4"/><path d="M7.4 8.9Q9.8 6.4 12 4.4Q14.2 6.4 16.6 8.9"/><path d="M4.6 14.4Q4.4 19.4 5.6 19.6Q12 20.1 18.4 19.6Q19.6 19.4 19.4 14.4"/>`,
+  pulse: `<path d="M3.4 12.4Q5.4 12.3 7.4 12.4L9.4 6.9L12.4 17.4L14.9 12.4Q17.4 12.3 20.6 12.4"/>`,
+  check: `<path d="M4.4 12.6Q7.4 15.1 9.9 18.4Q14.4 10.4 19.9 5.6"/>`,
+  warn: `<path d="M12 4.3Q12.8 4.1 13.2 4.9L21 18.3Q21.5 19.3 20.4 19.4L3.6 19.4Q2.5 19.3 3 18.3L10.8 4.9Q11.2 4.1 12 4.3Z"/><path d="M12 9.3Q11.9 11.9 12 14.1"/><circle class="d" cx="12" cy="16.8" r="1.5"/>`,
+  sprout: `<path d="M12 20.4Q11.9 15.4 12 11.4"/><path d="M12 11.6Q7.4 11.6 5.4 9.4Q3.6 7.4 5.4 5.9Q7.6 4.4 10.4 7.1Q12 8.9 12 11.6Z"/><path d="M12 11.6Q16.6 11.6 18.6 9.4Q20.4 7.4 18.6 5.9Q16.4 4.4 13.6 7.1Q12 8.9 12 11.6Z"/>`,
+  basket: `<path d="M3.6 9.4Q3.5 8.4 4.6 8.4L19.4 8.4Q20.5 8.4 20.4 9.4L18.6 18.6Q18.4 20.1 16.9 20.1L7.1 20.1Q5.6 20.1 5.4 18.6Z"/><path d="M8.4 8.4Q9.4 5.4 12 3.6Q14.6 5.4 15.6 8.4"/><path d="M9.4 12.4Q9.3 15 9.6 17.1"/><path d="M14.6 12.4Q14.7 15 14.4 17.1"/>`,
+  bento: `<path d="M3.6 6.6Q3.5 5.4 4.8 5.4L19.2 5.4Q20.5 5.4 20.4 6.6L20.4 17.4Q20.5 18.6 19.2 18.6L4.8 18.6Q3.5 18.6 3.6 17.4Z"/><path d="M10.4 5.6Q10.3 12 10.4 18.4"/><path d="M10.6 12Q15.4 12.4 20.2 12"/><circle class="d" cx="6.9" cy="9.9" r="1.5"/>`,
+  lock: `<path d="M5.4 12.4Q5.3 11.2 6.5 11.1L17.5 11.1Q18.7 11.2 18.6 12.4L18.4 19Q18.4 20.2 17.2 20.2L6.8 20.2Q5.6 20.2 5.6 19Z"/><path d="M8.2 11Q8.1 4.5 12 4.4Q15.9 4.5 15.8 11"/><circle class="d" cx="12" cy="15.5" r="1.7"/>`,
+  trophy: `<path d="M7.4 4.4Q12 3.9 16.6 4.4Q16.8 12.6 12 13.4Q7.2 12.6 7.4 4.4Z"/><path d="M7.4 6.2Q4.2 5.6 4.3 8.1Q4.4 10.6 7.7 10.8"/><path d="M16.6 6.2Q19.8 5.6 19.7 8.1Q19.6 10.6 16.3 10.8"/><path d="M12 13.3Q11.9 15.2 12 16.6"/><path d="M8.2 20.1Q8 17.4 9.4 16.7Q12 16.2 14.6 16.7Q16 17.4 15.8 20.1Q12 20.6 8.2 20.1Z"/>`,
+  heart: `<path d="M12 19.5Q4.4 14.3 4.2 9.6Q4.1 5.4 8 5.3Q10.9 5.3 12 8.2Q13.1 5.3 16 5.3Q19.9 5.4 19.8 9.6Q19.6 14.3 12 19.5Z"/>`,
+  weather: `<path d="M16.4 4.3Q19.5 4.4 19.5 7.4Q19.5 10.4 16.4 10.5Q13.3 10.4 13.3 7.4Q13.3 4.4 16.4 4.3Z"/><path d="M7.4 19.5Q3.5 19.4 3.5 16Q3.5 12.9 6.8 12.6Q7.5 9.3 11 9.3Q14.2 9.3 15 12Q18.5 12.1 18.5 15.6Q18.5 19.4 15 19.5Z"/>`,
+  wave: `<path d="M9.6 12.6L8.1 8.4Q7.7 7.1 8.9 6.7Q10.1 6.3 10.5 7.5L11.7 10.8"/><path d="M11.5 10.2L10.4 6.1Q10.1 4.8 11.3 4.5Q12.5 4.2 12.8 5.4L13.9 9.5"/><path d="M13.7 9.2L13.2 6.5Q13 5.2 14.2 5Q15.4 4.8 15.6 6.1L16.4 10.4"/><path d="M16.3 10.8L16.7 9.4Q17 8.2 18.2 8.5Q19.4 8.8 19.1 10L18.2 14.1Q17 20 12 19.7Q8.2 19.4 6.8 16.5Q5.7 14.3 4.5 12.7Q3.7 11.6 4.7 10.8Q5.8 10.1 6.7 11.2L7.9 12.8"/>`,
+  family: `<path d="M8.4 4.7Q10.4 4.8 10.4 6.9Q10.4 9 8.4 9.1Q6.4 9 6.4 6.9Q6.4 4.8 8.4 4.7Z"/><path d="M3.6 19.4Q3.4 12.4 8.4 12.1Q13.4 12.4 13.2 19.4"/><path d="M16.5 7.4Q18.3 7.5 18.3 9.3Q18.3 11.1 16.5 11.2Q14.7 11.1 14.7 9.3Q14.7 7.5 16.5 7.4Z"/><path d="M14.2 19.4Q14.4 14 16.5 13.9Q20.6 14.1 20.4 19.4"/>`,
+  question: `<path d="M8.1 8.5Q8 4.4 12.1 4.3Q16.3 4.4 16.3 8.2Q16.3 10.9 13.5 12.1Q12.1 12.8 12.1 14.6L12.1 15.4"/><circle class="d" cx="12.1" cy="19" r="1.7"/>`,
+  clock: `<path d="M12 4.2Q19.8 4.4 19.8 12Q19.8 19.6 12 19.8Q4.2 19.6 4.2 12Q4.2 4.4 12 4.2Z"/><path d="M12 7.4Q11.9 10.1 12 12.1Q14.1 13.2 15.9 14.1"/>`,
+  bag: `<path d="M5.2 10.4Q5.1 8.8 6.7 8.7L17.3 8.7Q18.9 8.8 18.8 10.4L18.4 18.6Q18.3 20.2 16.7 20.2L7.3 20.2Q5.7 20.2 5.6 18.6Z"/><path d="M8.6 8.6Q8.5 3.9 12 3.8Q15.5 3.9 15.4 8.6"/><path d="M9.4 13.6Q12 14.1 14.6 13.6"/>`,
+  run: `<path d="M14.6 3.6Q16.4 3.7 16.4 5.5Q16.4 7.3 14.6 7.4Q12.8 7.3 12.8 5.5Q12.8 3.7 14.6 3.6Z"/><path d="M17.8 11.9Q15.6 10.6 13.6 8.9Q12.4 8 11.3 9.1L7.9 12.4"/><path d="M12.6 10.2Q11.2 11.9 10.4 13.6Q13.6 15 14.6 16.4Q15.4 18.4 15.8 20.4"/><path d="M11.9 14.6Q9.7 16.9 7.2 18.9"/><path d="M6.4 12.9Q5 12.6 3.6 12.9"/>`,
+  puzzle: `<path d="M4.4 6.1Q4.3 4.6 5.8 4.5L9.4 4.5Q8.9 2.6 10.9 2.5Q12.9 2.6 12.4 4.5L16 4.5Q17.5 4.6 17.4 6.1L17.4 9.4Q19.4 8.9 19.5 10.9Q19.4 13 17.4 12.4L17.4 15.9Q17.5 17.4 16 17.4L12.6 17.4Q13.1 19.4 11 19.5Q9 19.4 9.5 17.4L5.8 17.4Q4.3 17.4 4.4 15.9Z"/>`,
+  gift: `<path d="M4.4 10.6Q4.3 9.4 5.5 9.4L18.5 9.4Q19.7 9.4 19.6 10.6L19.6 12.6Q19.6 13.4 18.8 13.4L5.2 13.4Q4.4 13.4 4.4 12.6Z"/><path d="M5.9 13.5Q5.8 17 5.9 19.4Q5.9 20.2 6.7 20.2L17.3 20.2Q18.1 20.2 18.1 19.4Q18.2 17 18.1 13.5"/><path d="M12 9.3Q11.9 14.9 12 20.1"/><path d="M12 9.2Q9.2 9.4 8 8.2Q6.9 7.1 8 6Q9.2 4.9 12 9.2Z"/><path d="M12 9.2Q14.8 9.4 16 8.2Q17.1 7.1 16 6Q14.8 4.9 12 9.2Z"/>`,
+  alert: `<path d="M12 4.3Q12.8 4.1 13.2 4.9L21 18.3Q21.5 19.3 20.4 19.4L3.6 19.4Q2.5 19.3 3 18.3L10.8 4.9Q11.2 4.1 12 4.3Z"/><path d="M12 9.3Q11.9 11.9 12 14.1"/><circle class="d" cx="12" cy="16.8" r="1.5"/>`,
+  coin: `<path d="M12 4.5Q19.5 4.7 19.5 12Q19.5 19.3 12 19.5Q4.5 19.3 4.5 12Q4.5 4.7 12 4.5Z"/><path d="M8.9 8.6Q12 11.4 15.1 8.6"/><path d="M12 11.4Q11.9 15.4 12 17.6"/><path d="M8.9 12.6Q12 13.1 15.1 12.6"/><path d="M8.9 15.2Q12 15.7 15.1 15.2"/>`,
+  hash: `<path d="M9.6 3.8Q8.5 12 7.7 20.2"/><path d="M16.5 3.8Q15.4 12 14.6 20.2"/><path d="M3.9 8.9Q12 9.6 20.1 8.9"/><path d="M3.7 15Q12 15.7 19.9 15"/>`,
+  lantern: `<path d="M12 6.2Q18.8 6.4 18.8 12.2Q18.8 18 12 18.2Q5.2 18 5.2 12.2Q5.2 6.4 12 6.2Z"/><path d="M8.7 6.9Q7.2 12.2 8.7 17.5"/><path d="M15.3 6.9Q16.8 12.2 15.3 17.5"/><path d="M7.9 6.1Q7.8 4.6 8.9 4.5Q12 4.1 15.1 4.5Q16.2 4.6 16.1 6.1"/><path d="M7.9 18.3Q7.8 19.8 8.9 19.9Q12 20.3 15.1 19.9Q16.2 19.8 16.1 18.3"/><path d="M12 20.2Q11.9 21.6 12 22.4"/>`,
+};
+function icon(name, size) {
+  const p = ICONS[name];
+  if (!p) return "";
+  const s = size || 22;
+  /* Optical sizing. One stroke width for chrome keeps the set coherent, but at
+     the small end a 2.4px stroke is 14% of the glyph and the counters close up
+     — the speaker cone and the turtle shell filled in solid. Marks set inline
+     in body text get the lighter weight so they stay open. */
+  const cls = s <= 17 ? "ic ic-s" : "ic";
+  return `<svg class="${cls}" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true" focusable="false"><g>${p}</g></svg>`;
+}
+/* index.html writes <span data-ic="map"></span> placeholders so the markup and
+   the registry stay one source of truth; everything rendered from JS calls
+   icon() directly. */
+function hydrateIcons(root) {
+  (root || document).querySelectorAll("[data-ic]").forEach(n => {
+    if (n.dataset.icDone) return;
+    n.dataset.icDone = "1";
+    n.innerHTML = icon(n.dataset.ic, n.dataset.icSize ? +n.dataset.icSize : 0);
+  });
+}
+hydrateIcons();
+
 function toast(msg) {
   const t = document.getElementById("toast");
   t.textContent = msg; t.classList.add("show");
@@ -487,6 +628,9 @@ const tabs = document.querySelectorAll("#tabs .tab, #sideNav .tab");
 tabs.forEach(b => b.addEventListener("click", () => go(b.dataset.tab)));
 function go(tab) {
   tabs.forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  // kill any in-flight lesson so its pending auto-advance can't fire into a
+  // screen that no longer exists
+  if (window.__yahaKillSession) { window.__yahaKillSession(); window.__yahaKillSession = null; }
   speechSynthesis && speechSynthesis.cancel();
   ({ home: renderPath, learn: renderPath, cards: renderReview, quiz: renderPractice,
      phrases: renderTravel, talk: renderTalk, profile: renderProfile }[tab] || renderPath)();
@@ -503,13 +647,13 @@ function applyTheme() {
   const btn = document.getElementById("themeToggle");
   if (btn) {
     const isDoraemon = S.theme === "doraemon";
-    btn.textContent = isDoraemon ? "🔔" : "🐱";
+    btn.innerHTML = icon(isDoraemon ? "bell" : "cat", 15);
     btn.title = isDoraemon ? "switch to Chiikawa world" : "switch to Doraemon world";
   }
   const brand = document.getElementById("brandMascot");
   if (brand) brand.innerHTML = mascotSVG(S.theme === "doraemon" ? "hachiware" : "usagi", 38);
   const profileBtn = document.getElementById("profileBtn");
-  if (profileBtn) profileBtn.textContent = S.theme === "doraemon" ? "🚪" : "🌸";
+  if (profileBtn) profileBtn.innerHTML = icon(S.theme === "doraemon" ? "door" : "bloom", 19);
   // renderPath/etc live in path.js, loaded after app.js — on the very first
   // applyTheme() call (right after S loads) path.js hasn't run yet, so skip
   // the redraw here; path.js's own initial go("home") picks up the dataset
@@ -534,7 +678,7 @@ function renderSideStats() {
     const li = levelInfo(xp);
     const due = dueCards();
     const learned = learnedWordCount();
-    const total = (D.vocab && D.vocab.length) || 1;
+    const total = courseWordTotal();
     rail.append(el(`<div class="card wob sidebar-card">
         <div class="sidebar-id">
           <span class="sidebar-avatar">${art(S.theme === "doraemon" ? "hachiware" : "usagi", "happy", 64)}</span>
@@ -547,13 +691,13 @@ function renderSideStats() {
         <div class="lic-xptext">✨ ${xp} xp${li.need ? ` · ${li.need} to LV${li.lv + 1}` : " · MAX RANK"}</div>
       </div>`));
     rail.append(el(`<div class="card wob sidebar-card sidebar-chips">
-        <span class="chip">🔥 ${(S.streak && S.streak.count) || 0} day streak</span>
-        <span class="chip ${todayXP() >= DAY_GOAL ? "chip-done" : ""}">🌟 ${Math.min(todayXP(), DAY_GOAL)}/${DAY_GOAL} today</span>
-        <span class="chip">✈️ ${tripDays()} days to Taiwan</span>
-        <span class="chip">📖 ${learned}/${total} words</span>
+        <span class="chip">${icon("flame", 15)} ${(S.streak && S.streak.count) || 0} day streak</span>
+        <span class="chip ${todayXP() >= DAY_GOAL ? "chip-done" : ""}">${icon("spark", 15)} ${Math.min(todayXP(), DAY_GOAL)}/${DAY_GOAL} today</span>
+        <span class="chip">${isMainlandCourse() ? icon("map", 15) + " HSK 2 (3.0)" : icon("plane", 15) + " " + tripDays() + " days to Taiwan"}</span>
+        <span class="chip">${icon("book", 15)} ${learned}/${total} words</span>
       </div>`));
     if (due.length > 0) {
-      const btn = el(`<button class="btn small pink sidebar-review-btn">🎴 ${due.length} due — review now</button>`);
+      const btn = el(`<button class="btn small pink sidebar-review-btn">${icon("cards", 17)} ${due.length} due — review now</button>`);
       btn.onclick = () => startReview(renderPath);
       rail.append(btn);
     }
@@ -588,6 +732,8 @@ const LEX = (() => {
     if (!hanzi || seen.has(hanzi)) return;
     seen.add(hanzi); out.push({ hanzi, pinyin, en, src });
   };
+  MAINLAND_VOCAB.forEach(v => push(v.hanzi, v.pinyin, v.en, "Mainland Mandarin"));
+  MAINLAND.forEach(unit => unit.dialogue.turns.forEach(t => push(t.hanzi, t.pinyin, t.en, "mainland dialogue")));
   D.vocab.forEach(v => push(v.hanzi, v.pinyin, v.en, "HSK1"));
   D.phrases.forEach(p => push(p.hanzi, p.pinyin, p.en, "phrase"));
   T.scenarios.forEach(s => s.phrases.forEach(p => push(p.hanzi, p.pinyin, p.en, "travel")));
@@ -608,24 +754,25 @@ function tradOf(s) {
   return out !== s ? out : null;
 }
 const tradChip = s => {
+  if (isMainlandCourse()) return "";
   const t = tradOf(s);
   return t ? `<div class="tradline">繁 ${esc(t)} <span class="muted" style="font-size:.68rem">(what Taiwan signs use)</span></div>` : "";
 };
 
 function wordPopup(w) {
-  speak(w.hanzi);
+  speakWord(w);
   const chars = [...w.hanzi].filter(c => /[一-鿿]/.test(c));
   const ov = el(`<div class="unlock-pop"><div class="card bigcard" style="max-width:340px;width:100%">
       <div class="hanzi-lg">${esc(w.hanzi)}</div>${tradChip(w.hanzi)}
       <div class="pinyin">${esc(w.pinyin)}</div><div class="en">${esc(w.en)}</div>
-      <div class="cardrow"><button class="iconbtn" id="wpS">🔊</button><button class="iconbtn" id="wpSlow">🐢</button></div>
+      <div class="cardrow"><button class="iconbtn" id="wpS" title="play">${icon("play", 26)}</button><button class="iconbtn" id="wpSlow" title="play slowly">${icon("turtle", 26)}</button></div>
       ${chars.length ? `<div class="muted" style="margin-top:8px">tap a character to see its strokes:</div>
       <div class="cardrow" id="wpChars">${chars.map(c => `<button class="tile" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div>
       <div id="wpWriter" style="display:none;margin:8px auto 0;width:170px;height:170px;background:var(--card);border:2px solid var(--line);border-radius:16px"></div>` : ""}
       <button class="btn small pink" id="wpX" style="margin-top:10px">close</button>
     </div></div>`);
-  ov.querySelector("#wpS").onclick = () => speak(w.hanzi);
-  ov.querySelector("#wpSlow").onclick = () => speak(w.hanzi, 0.5);
+  ov.querySelector("#wpS").onclick = () => speakWord(w);
+  ov.querySelector("#wpSlow").onclick = () => speakWord(w, 0.5);
   ov.querySelector("#wpX").onclick = () => ov.remove();
   ov.addEventListener("click", e => { if (e.target === ov) ov.remove(); });
   ov.querySelectorAll("#wpChars .tile").forEach(t => t.onclick = () => {
@@ -647,7 +794,7 @@ function wordPopup(w) {
 function renderDict() {
   view.innerHTML = "";
   view.append(
-    el(`<div class="backrow"><button class="iconbtn" id="bk">←</button><h3 style="margin:0">🔍 Dictionary <span class="muted">${LEX.length} entries</span></h3></div>`),
+    el(`<div class="backrow"><button class="iconbtn" id="bk">←</button><h3 style="margin:0;display:flex;align-items:center;gap:6px">${icon("search", 18)} Dictionary <span class="muted">${LEX.length} entries</span></h3></div>`),
     el(`<input id="dictQ" type="search" placeholder="hanzi · pinyin (ni hao) · english" autocomplete="off"
         style="width:100%;padding:12px;border:2.5px solid var(--line);border-radius:16px;font-size:1rem;font-family:inherit;background:var(--card)">`)
   );
@@ -709,7 +856,7 @@ function renderFriendsInto(view) {
   // Doraemon world: reskins both the Friends header/blurb below and the
   // Snack Shelf → 4D Pocket header further down, both gated on this flag.
   const isPocket = S.theme === "doraemon";
-  view.append(el(`<h3 style="margin:16px 4px 4px">${isPocket ? "Nobita's Neighborhood 🔔" : "Friends 🧺"} <span class="muted">${unlockedCast().length}/${activeCast().length}</span></h3>`),
+  view.append(el(`<h3 style="margin:16px 4px 4px">${isPocket ? icon("bell", 17) + " Nobita's Neighborhood" : icon("basket", 17) + " Friends"} <span class="muted">${unlockedCast().length}/${activeCast().length}</span></h3>`),
     el(`<div class="muted" style="margin:0 4px 8px">${isPocket ? "everyone from the 22nd century (and next door) — keep learning to meet them all!" : "everyone from the meadow — keep learning to meet them all!"}</div>`));
   const grid = el(`<div class="friendgrid"></div>`);
   activeCast().forEach(c => {
@@ -732,7 +879,7 @@ function renderFriendsInto(view) {
   // Doraemon world: the collectible-snack shelf reskins as the 4D Pocket
   // (四次元ポケット) — header copy + a scalloped pocket-mouth border on the
   // shelf container, both gated on S.theme==="doraemon" (isPocket, set above).
-  view.append(el(`<h3 style="margin:16px 4px 4px">${isPocket ? "Doraemon's Pocket 🎒" : "Snack shelf 🍱"} <span class="muted">${Object.keys(S.snacks || {}).length}/${SNACKS.length}</span></h3>`),
+  view.append(el(`<h3 style="margin:16px 4px 4px">${isPocket ? icon("bag", 17) + " Doraemon's Pocket" : icon("bento", 17) + " Snack shelf"} <span class="muted">${Object.keys(S.snacks || {}).length}/${SNACKS.length}</span></h3>`),
     el(`<div class="muted" style="margin:0 4px 8px">${isPocket ? "reach in and pull out a treat — win one from quizzes & reviews, then tap it to learn its Chinese name!" : "win snacks from quizzes & reviews — tap one to learn its Chinese name!"}</div>`));
   const shelf = el(`<div class="friendgrid snacks${isPocket ? " pocket-shelf" : ""}"></div>`);
   SNACKS.forEach(sn => {
@@ -769,8 +916,8 @@ function snackDetailPopup(sn) {
         <span class="hz" style="font-size:1.1rem">${esc(sn.order.hanzi)}</span><br>
         <span class="pinyin">${esc(sn.order.pinyin)}</span><br>
         <span class="muted">${esc(sn.order.en)}</span></div>` : ""}
-      ${sn.tip ? `<div class="muted" style="margin-top:8px">💡 ${esc(sn.tip)}</div>` : ""}
-      <div class="cardrow">${sn.order ? `<button class="btn small blue" id="sayOrder">🔊 say the order</button>` : ""}
+      ${sn.tip ? `<div class="muted" style="margin-top:8px">${icon("bulb", 15)} ${esc(sn.tip)}</div>` : ""}
+      <div class="cardrow">${sn.order ? `<button class="btn small blue" id="sayOrder">${icon("play", 26)} say the order</button>` : ""}
         <button class="btn small pink" id="closeSnack">yum!</button></div>
     </div></div>`);
   ov.querySelector("#closeSnack").onclick = () => ov.remove();
@@ -856,22 +1003,22 @@ function progressDots(total, doneCount) {
 function dueCards() {
   const now = Date.now();
   return Object.entries(S.srs).filter(([, c]) => c.due <= now)
-    .map(([id]) => D.vocab.find(v => v.id === id)).filter(Boolean);
+    .map(([id]) => vocabById(id)).filter(Boolean);
 }
 /* ================= practice hub (quiz/listen/speak/write/tones) ================= */
 function renderPractice() {
   view.innerHTML = "";
-  view.append(el(`<h2>Practice ⭐ <span class="muted">討伐 time!</span></h2>`));
+  view.append(el(`<h2>Practice <span class="muted">討伐 time!</span></h2>`));
   const modes = [
-    ["quiz", "⭐ Quiz", "hanzi → meaning & pinyin", "pink"],
-    ["listen", "👂 Listening", "hear it, pick the hanzi", "blue"],
-    ["speak", "🎤 Speaking", "say it, mic checks you", "mint"],
-    ["write", "✍️ Writing", "stroke order practice", "yellow"],
-    ["tones", "🎵 Tones", "the 4 tones + quiz", ""],
-    ["voice", "🩺 Voice check", "is audio & the mic working?", "blue"],
+    ["quiz", "star", "Quiz", "hanzi → meaning & pinyin", "pink"],
+    ["listen", "ear", "Listening", "hear it, pick the hanzi", "blue"],
+    ["speak", "mic", "Speaking", "say it, mic checks you", "mint"],
+    ["write", "brush", "Writing", "stroke order practice", "yellow"],
+    ["tones", "music", "Tones", "the 4 tones + quiz", ""],
+    ["voice", "pulse", "Voice check", "is audio & the mic working?", "blue"],
   ];
   const badgeChar = { quiz: "chiikawa", listen: "usagi", speak: "hachiware" };
-  modes.forEach(([id, title, sub, color]) => {
+  modes.forEach(([id, ic, title, sub, color]) => {
     // plain image, no art()/mascotSVG() class — those attach mascot-<id> CSS
     // (glow + idle wiggle) meant for big cameos, not this tiny 30px badge
     const badgeInner = badgeChar[id]
@@ -880,17 +1027,17 @@ function renderPractice() {
           const themeKind = (S.theme === "doraemon" && THEME_ART_DORAEMON[bk]) ? THEME_ART_DORAEMON[bk] : bk;
           return LOCAL_ART[themeKind]
             ? `<img src="${LOCAL_ART[themeKind]}" width="30" height="30" style="object-fit:contain" alt="">`
-            : title.split(" ")[0];
+            : icon(ic, 24);
         })()
-      : title.split(" ")[0];
+      : icon(ic, 24);
     const c = el(`<button class="lesson"><span class="lemoji" style="background:var(--${color || "card"},#fff)">${badgeInner}</span>
-      <span class="linfo"><span class="ltitle">${title.slice(title.indexOf(" ") + 1)}</span><br><span class="lsub">${sub}</span></span><span class="lstate">→</span></button>`);
+      <span class="linfo"><span class="ltitle">${title}</span><br><span class="lsub">${sub}</span></span><span class="lstate">→</span></button>`);
     c.onclick = () => startPractice(id);
     view.append(c);
   });
   const st = S.stats;
   view.append(el(`<div class="card center" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center">
-      <span style="background:#fff;border:2px solid #4a3f35;border-radius:14px;padding:3px 10px;font-weight:700;display:inline-flex;gap:4px;align-items:center">📝 ${st.quiz} answered</span>
+      <span style="background:#fff;border:2px solid #4a3f35;border-radius:14px;padding:3px 10px;font-weight:700;display:inline-flex;gap:4px;align-items:center">${icon("pencil", 15)} ${st.quiz} answered</span>
       <span style="background:#fff;border:2px solid #4a3f35;border-radius:14px;padding:3px 10px;font-weight:700;display:inline-flex;gap:4px;align-items:center">✅ ${st.quiz ? Math.round(st.correct / st.quiz * 100) : 0}% right</span>
       <span style="background:#fff;border:2px solid #4a3f35;border-radius:14px;padding:3px 10px;font-weight:700;display:inline-flex;gap:4px;align-items:center">🎤 ${st.spoken} spoken</span>
       <span style="background:#fff;border:2px solid #4a3f35;border-radius:14px;padding:3px 10px;font-weight:700;display:inline-flex;gap:4px;align-items:center">✍️ ${st.written} written</span>
@@ -906,16 +1053,16 @@ function voiceCheck() {
   pickVoice();
   const zh = speechSynthesis.getVoices().filter(v => /^zh([-_]|$)/i.test(v.lang));
   view.innerHTML = "";
-  view.append(el(`<div class="qmeta"><button class="iconbtn" id="bk">←</button><h3 style="margin:0">🩺 Voice check</h3><span class="spacer"></span><span class="badge">build ${QQ_BUILD}</span></div>`));
+  view.append(el(`<div class="qmeta"><button class="iconbtn" id="bk">←</button><h3 style="margin:0;display:flex;align-items:center;gap:6px">${icon("pulse", 18)} Voice check</h3><span class="spacer"></span><span class="badge">build ${QQ_BUILD}</span></div>`));
   const nClips = AUDIO_IDX ? Object.keys(AUDIO_IDX).length : 0;
   view.append(el(`<div class="card ${nClips ? "mint" : "yellow"}">
-      <h3>${nClips ? "✅" : "⚠️"} Real audio pack</h3>
+      <h3 style="display:flex;align-items:center;gap:6px">${icon(nClips ? "check" : "warn", 17)} Real audio pack</h3>
       <div>${nClips
         ? `<b>${nClips}</b> voice clips loaded — this is the main sound path (no OS voices needed). Tap to test:`
         : `clip index didn't load (old cached build or offline first run) — refresh the page twice.`}</div>
       ${nClips ? `<div class="cardrow" style="justify-content:flex-start">
         <button class="btn small pink" id="clipTest">▶ play test clip (你好)</button>
-        <button class="btn small ghost" id="clipTest2">🐢 slow</button></div>
+        <button class="btn small ghost" id="clipTest2">${icon("turtle", 26)} slow</button></div>
       <div class="muted" id="clipState" style="margin-top:6px"></div>` : ""}</div>`));
   const ct = document.getElementById("clipTest");
   if (ct) {
@@ -926,7 +1073,7 @@ function voiceCheck() {
       if (!f) { st.textContent = "❌ 你好 missing from index (corrupt cache — refresh twice)"; return; }
       const au = new Audio("audio/" + f);
       if (rate) au.playbackRate = rate;
-      au.onplaying = () => { st.textContent = "🔊 PLAYING now (" + f + ") — if you hear nothing, the browser tab or the app is muted in your system volume mixer"; };
+      au.onplaying = () => { st.textContent = "PLAYING now (" + f + ") — if you hear nothing, the browser tab or the app is muted in your system volume mixer"; };
       au.onended = () => { st.textContent += " · finished ✓"; };
       au.onerror = () => { st.textContent = "❌ clip failed to load: " + (au.error && au.error.message); };
       au.play().catch(e => { st.textContent = "❌ playback blocked: " + e.name + " — tap the button again"; });
@@ -935,22 +1082,22 @@ function voiceCheck() {
     document.getElementById("clipTest2").onclick = () => runTest(0.62);
   }
   view.append(el(`<div class="card ${zh.length ? "mint" : "yellow"}">
-      <h3>${zh.length ? "✅" : "⚠️"} Chinese audio (she hears)</h3>
+      <h3 style="display:flex;align-items:center;gap:6px">${icon(zh.length ? "check" : "warn", 17)} Chinese audio (she hears)</h3>
       <div>${zh.length
         ? `voice found: <b>${esc((VOICE || zh[0]).name)}</b> — tap to hear a test:`
         : `no Chinese voice installed. iPhone: Settings → Accessibility → Spoken Content → Voices → Chinese. Android/Windows: install the Chinese (China) language/speech pack, or use Chrome.`}</div>
       <div class="cardrow" style="justify-content:flex-start">
-        <button class="btn small blue" id="tts1">🔊 你好! 我是呀哈</button>
-        <button class="btn small ghost" id="tts2">🐢 slow test</button>
+        <button class="btn small blue" id="tts1">${icon("play", 26)} 你好! 我是呀哈</button>
+        <button class="btn small ghost" id="tts2">${icon("turtle", 26)} slow test</button>
       </div>
       <div class="muted" id="ttsState" style="margin-top:6px"></div></div>`));
   const srOK = !!SR, secure = window.isSecureContext;
   view.append(el(`<div class="card ${srOK && secure ? "mint" : "yellow"}">
-      <h3>${srOK && secure ? "✅" : "⚠️"} Microphone (she speaks)</h3>
+      <h3 style="display:flex;align-items:center;gap:6px">${icon(srOK && secure ? "check" : "warn", 17)} Microphone (she speaks)</h3>
       <div>${!secure ? "needs the https site (use the mrinolife.github.io link)."
         : srOK ? "supported! tap, allow the mic, then say <b>你好</b>:"
-        : "this browser has no speech recognition — use Chrome (Android/desktop). On iPhone Safari, speaking practice falls back to 🐢 shadow mode automatically."}</div>
-      ${srOK && secure ? `<button class="mic" id="vcMic">🎤</button><div class="heard center" id="vcHeard"></div>` : ""}</div>`));
+        : "this browser has no speech recognition — use Chrome (Android/desktop). On iPhone Safari, speaking practice falls back to shadow mode automatically."}</div>
+      ${srOK && secure ? `<button class="mic" id="vcMic" title="speak">${icon("mic", 32)}</button><div class="heard center" id="vcHeard"></div>` : ""}</div>`));
   document.getElementById("bk").onclick = renderPractice;
   document.getElementById("tts1").onclick = () => { document.getElementById("ttsState").textContent = zh.length ? "playing… (if silent, check media volume)" : "trying anyway — may be silent without a Chinese voice"; speak("你好! 我是呀哈!", 0.85); };
   document.getElementById("tts2").onclick = () => speak("你好! 我是呀哈!", 0.5);
@@ -1009,11 +1156,11 @@ function mcRound(kind) {
       <span class="muted">${i + 1}/${qs.length} · ⭐ ${score}</span></div>`));
     if (sub === "listen") {
       view.append(el(`<div class="card blue bigcard"><div class="muted">what do you hear?</div>
-        <div class="cardrow"><button class="iconbtn" id="sp" style="width:64px;height:64px;font-size:1.6rem">🔊</button>
-        <button class="iconbtn" id="sl">🐢</button></div></div>`));
-      document.getElementById("sp").onclick = () => speak(w.hanzi);
-      document.getElementById("sl").onclick = () => speak(w.hanzi, 0.5);
-      speak(w.hanzi);
+        <div class="cardrow"><button class="iconbtn" id="sp" style="width:64px;height:64px" title="play">${icon("play", 34)}</button>
+        <button class="iconbtn" id="sl" title="play slowly">${icon("turtle", 26)}</button></div></div>`));
+      document.getElementById("sp").onclick = () => speakWord(w);
+      document.getElementById("sl").onclick = () => speakWord(w, 0.5);
+      speakWord(w);
     } else {
       view.append(el(`<div class="card bigcard"><div class="hanzi-xl">${esc(w.hanzi)}</div>
         <div class="muted">${sub === "meaning" ? "what does it mean?" : "how is it read?"}</div></div>`));
@@ -1028,7 +1175,7 @@ function mcRound(kind) {
         if (w.id) right ? noteRight(w.id) : noteWrong(w.id);
         b.classList.add(right ? "right" : "wrong");
         if (!right) [...ch.children].find(c => c.textContent === label(w))?.classList.add("right");
-        if (sub !== "listen") speak(w.hanzi);
+        if (sub !== "listen") speakWord(w);
         setTimeout(() => { i++; ask(); }, 750);
       };
       ch.appendChild(b);
@@ -1055,13 +1202,13 @@ function speakPractice() {
       el(`<div class="qmeta"><button class="iconbtn" id="bk">←</button><span class="muted">🎤 ${i + 1}/${items.length}</span></div>`),
       el(`<div class="card bigcard"><div class="hanzi-lg">${esc(p.hanzi)}</div>
           <div class="pinyin">${esc(p.pinyin)}</div><div class="en muted">${esc(p.en)}</div>
-          <div class="cardrow"><button class="iconbtn" id="sp">🔊</button><button class="iconbtn" id="sl">🐢</button></div></div>`)
+          <div class="cardrow"><button class="iconbtn" id="sp" title="play">${icon("play", 26)}</button><button class="iconbtn" id="sl" title="play slowly">${icon("turtle", 26)}</button></div></div>`)
     );
     if (SR && S.speakingOn !== false) {
       view.append(
-        el(`<div class="card pink center"><div class="muted">listen 🐢 first, then hold nothing — just tap & speak!</div>
-            <button class="mic" id="mic">🎤</button><div class="heard" id="heard"></div>
-            <button class="btn small ghost" id="noSpeak" style="margin-top:8px">🙊 not right now — skip speaking</button></div>`)
+        el(`<div class="card pink center"><div class="muted">play it slowly first, then hold nothing — just tap & speak!</div>
+            <button class="mic" id="mic" title="speak">${icon("mic", 32)}</button><div class="heard" id="heard"></div>
+            <button class="btn small ghost" id="noSpeak" style="margin-top:8px">${icon("micOff", 17)} not right now — skip speaking</button></div>`)
       );
       const mic = document.getElementById("mic"), heard = document.getElementById("heard");
       document.getElementById("noSpeak").onclick = () => { S.speakingOn = false; save(); show(); };
@@ -1072,7 +1219,7 @@ function speakPractice() {
           stream.getTracks().forEach(t => t.stop());
         } catch {
           heard.textContent = "";
-          toast("🎤 mic is blocked — tap the 🔒/mic icon in the address bar and allow it");
+          toast("🎤 mic is blocked — tap the lock or mic icon in the address bar and allow it");
           return;
         }
         const r = new SR();
@@ -1086,7 +1233,7 @@ function speakPractice() {
           got = true;
           try { r.abort(); } catch {}
           mic.classList.remove("listening"); heard.textContent = "";
-          toast("mic check timed out — try again, or use 🐢 shadow mode for now");
+          toast("mic check timed out — try again, or use shadow mode for now");
         }, 8000);
         r.onresult = e => {
           if (got) return;
@@ -1097,7 +1244,7 @@ function speakPractice() {
           heard.textContent = "heard: " + alts[0];
           S.stats.spoken++; save();
           if (hit) { addXP(4); confetti(); toast("哇!! sounded great! 🌸"); }
-          else toast("close! listen 🐢 and try again~");
+          else toast("close! play it slowly and try again~");
         };
         r.onerror = e => {
           if (got) return;
@@ -1105,10 +1252,10 @@ function speakPractice() {
           toast({
             "not-allowed": "🎤 mic blocked — allow it via the icon in the address bar",
             "service-not-allowed": "🎤 mic blocked — allow it in browser settings",
-            "network": "speech check needs internet + Chrome/Edge — use 🐢 shadow mode for now",
+            "network": "speech check needs internet + Chrome/Edge — use shadow mode for now",
             "no-speech": "didn't hear anything — speak right after tapping 🎤",
             "audio-capture": "no microphone found on this device",
-          }[e.error] || "mic error (" + e.error + ") — use 🐢 shadow mode");
+          }[e.error] || "mic error (" + e.error + ") — use shadow mode");
         };
         r.onend = () => {
           clearTimeout(watchdog);
@@ -1118,7 +1265,7 @@ function speakPractice() {
         try { r.start(); } catch { toast("mic is busy — try again in a second"); }
       };
     } else {
-      view.append(el(`<div class="card yellow"><b>Shadow mode:</b> play 🐢 slow audio and repeat out loud, then move on.
+      view.append(el(`<div class="card yellow"><b>Shadow mode:</b> play the slow audio and repeat out loud, then move on.
         ${S.speakingOn === false ? `<div class="muted" style="margin-top:6px">speaking practice is turned off — switch it back on any time from your profile page.</div>` : ""}</div>`));
     }
     view.append(el(`<button class="btn big blue" id="nx">next →</button>`));
@@ -1149,12 +1296,12 @@ function writePractice() {
     const w = D.vocab.find(v => v.hanzi.includes(c));
     view.innerHTML = "";
     view.append(
-      el(`<div class="qmeta"><button class="iconbtn" id="bk">←</button><span class="muted">✍️ ${esc(c)}${w ? " · " + esc(w.pinyin) + " · " + esc(w.en) : ""}</span></div>`),
+      el(`<div class="qmeta"><button class="iconbtn" id="bk">←</button><span class="muted">${icon("brush", 15)} ${esc(c)}${w ? " · " + esc(w.pinyin) + " · " + esc(w.en) : ""}</span></div>`),
       el(`<div id="hwTarget"></div>`),
       el(`<div class="cardrow">
-            <button class="btn small blue" id="anim">👀 watch</button>
-            <button class="btn small pink" id="quiz">✍️ trace it</button>
-            <button class="btn small ghost" id="sp">🔊</button>
+            <button class="btn small blue" id="anim">${icon("eye", 17)} watch</button>
+            <button class="btn small pink" id="quiz">${icon("brush", 17)} trace it</button>
+            <button class="btn small ghost" id="sp" title="play">${icon("play", 26)}</button>
             <button class="btn small ghost" id="nx">next →</button>
           </div>`),
       el(`<div class="card muted center" id="wmsg">watch the strokes, then trace them yourself!</div>`)
@@ -1169,7 +1316,7 @@ function writePractice() {
       document.getElementById("wmsg").textContent = "trace each stroke in order — it nudges you if you slip!";
       writer.quiz({
         onComplete: () => {
-          S.stats.written++; addXP(6); save(); confetti(); toast("哇!! beautiful writing! ✍️");
+          S.stats.written++; addXP(6); save(); confetti(); toast("哇!! beautiful writing!");
         },
       });
     };
@@ -1183,12 +1330,12 @@ function writePractice() {
 /* tones: learn + minimal-pair quiz */
 function tonesPractice() {
   view.innerHTML = "";
-  view.append(el(`<div class="qmeta"><button class="iconbtn" id="bk">←</button><h3 style="margin:0">🎵 The four tones</h3></div>`));
+  view.append(el(`<div class="qmeta"><button class="iconbtn" id="bk">←</button><h3 style="margin:0;display:flex;align-items:center;gap:6px">${icon("music", 18)} The four tones</h3></div>`));
   (D.tones || []).forEach(t => {
     const c = el(`<div class="card phrase"><div class="ptext">
       <div class="hz">tone ${t.tone} <b style="font-size:1.4rem">${esc(t.mark)}</b> — <span class="muted">${esc(t.desc)}</span></div>
       <div class="pinyin">${esc(t.example.hanzi)} ${esc(t.example.pinyin)} · ${esc(t.example.en)}</div></div>
-      <button class="iconbtn">🔊</button></div>`);
+      <button class="iconbtn" title="play">${icon("play", 26)}</button></div>`);
     c.querySelector("button").onclick = () => speak(t.example.hanzi, 0.6);
     view.append(c);
   });
@@ -1221,7 +1368,7 @@ function toneQuiz(i, score) {
   view.append(
     el(`<div class="qmeta"><button class="iconbtn" id="bk">←</button><span class="muted">🎵 ${i + 1}/${N} · ⭐ ${score}</span></div>`),
     el(`<div class="card blue bigcard"><div class="muted">which tone do you hear?</div>
-        <div class="cardrow"><button class="iconbtn" id="sp" style="width:64px;height:64px;font-size:1.6rem">🔊</button></div></div>`)
+        <div class="cardrow"><button class="iconbtn" id="sp" style="width:64px;height:64px" title="play">${icon("play", 34)}</button></div></div>`)
   );
   const ch = el(`<div class="choices"></div>`);
   [["1  ā  high & flat", 1], ["2  á  rising", 2], ["3  ǎ  dip down-up", 3], ["4  à  falling", 4]].forEach(([txt, n]) => {
@@ -1236,18 +1383,18 @@ function toneQuiz(i, score) {
     ch.appendChild(b);
   });
   view.append(ch);
-  document.getElementById("sp").onclick = () => speak(w.hanzi, 0.55);
+  document.getElementById("sp").onclick = () => speakWord(w, 0.55);
   document.getElementById("bk").onclick = renderPractice;
-  speak(w.hanzi, 0.55);
+  speakWord(w, 0.55);
 }
 
 /* ================= travel (phrasebook + culture) ================= */
 function phraseCard(p) {
   const c = el(`<div class="card phrase"><div class="ptext">
       <div class="hz">${esc(p.hanzi)}</div>${tradChip(p.hanzi)}<div class="pinyin">${esc(p.pinyin)}</div>
-      <div class="en muted">${esc(p.en)}</div>${p.note ? `<div class="note">💡 ${esc(p.note)}</div>` : ""}</div>
+      <div class="en muted">${esc(p.en)}</div>${p.note ? `<div class="note">${icon("bulb", 15)} ${esc(p.note)}</div>` : ""}</div>
       <div style="display:flex;flex-direction:column;gap:6px">
-        <button class="iconbtn sp">🔊</button><button class="iconbtn sl">🐢</button>
+        <button class="iconbtn sp" title="play">${icon("play", 26)}</button><button class="iconbtn sl" title="play slowly">${icon("turtle", 26)}</button>
       </div></div>`);
   c.querySelector(".sp").onclick = () => speak(p.hanzi);
   c.querySelector(".sl").onclick = () => speak(p.hanzi, 0.5);
@@ -1256,21 +1403,42 @@ function phraseCard(p) {
 
 function renderTravel() {
   view.innerHTML = "";
-  view.append(el(`<h2 style="display:flex;align-items:center;gap:8px">Travel survival 🧳 <span class="muted">Taiwan-real</span>
+  if (isMainlandCourse()) {
+    view.append(el(`<h2 class="page-title">Mainland phrasebook</h2>`));
+    MAINLAND.forEach(unit => {
+      const entry = el(`<details class="card wob"><summary>${icon(unit.icon, 18)} ${esc(unit.title)}</summary></details>`);
+      unit.dialogue.turns.forEach(line => entry.append(phraseCard(line)));
+      view.append(entry);
+    });
+    return;
+  }
+  view.append(el(`<h2 style="display:flex;align-items:center;gap:8px">Travel survival <span class="muted">Taiwan-real</span>
       </h2>`));
   const groups = [];
   const scChipFood = { s1: "jipai", s2: "pancake" };
+  /* one drawn icon per scenario, replacing the emoji that used to label these
+     chips — the ids are stable, the emoji stay in the data for other surfaces */
+  const scChipIcon = { s1: "skewer", s2: "store", s3: "boba", s4: "metro", s5: "taxi",
+                       s6: "noodles", s7: "hand", s8: "hotel" };
+  const catIcon = { greetings: "talk", shopping: "store", transport: "metro", directions: "map",
+                    emergency: "alert", money: "coin", numbers: "hash", airport: "plane",
+                    smalltalk: "talk", food: "noodles", hotel: "hotel" };
   T.scenarios.forEach(s => groups.push({
-    key: s.id,
-    label: (scChipFood[s.id] ? `<img src="chars/food/${scChipFood[s.id]}.png" width="16" height="16" style="object-fit:contain;vertical-align:-3px;margin-right:2px">` : "") + s.emoji + " " + s.title,
+    key: s.id, title: s.title,
+    label: (scChipFood[s.id] ? `<img src="chars/food/${scChipFood[s.id]}.png" width="16" height="16" style="object-fit:contain;vertical-align:-3px;margin-right:2px">` : icon(scChipIcon[s.id] || "book", 16)) + " " + s.title,
     phrases: s.phrases, intro: s.intro
   }));
   const bySc = {};
   D.phrases.forEach(p => { (bySc[p.scenario] = bySc[p.scenario] || []).push(p); });
   Object.entries(bySc).forEach(([sc, ps]) => {
-    if (!groups.some(g => g.label.toLowerCase().includes(sc))) groups.push({ key: "d-" + sc, label: "📖 " + sc.charAt(0).toUpperCase() + sc.slice(1), phrases: ps });
+    /* match on the scenario TITLE, not the rendered label — the label now holds
+       svg markup, and matching inside that would produce phantom collisions */
+    if (!groups.some(g => (g.title || "").toLowerCase().includes(sc))) {
+      const name = sc.charAt(0).toUpperCase() + sc.slice(1);
+      groups.push({ key: "d-" + sc, title: name, label: icon(catIcon[sc] || "book", 16) + " " + name, phrases: ps });
+    }
   });
-  groups.push({ key: "culture", label: "🏮 Culture tips", culture: true });
+  groups.push({ key: "culture", title: "Culture tips", label: icon("lantern", 16) + " Culture tips", culture: true });
   if (!groups.length) { view.append(el(`<div class="card">content loading…</div>`)); return; }
   const chips = el(`<div class="chips"></div>`);
   const body = el(`<div></div>`);
@@ -1298,22 +1466,36 @@ function renderTravel() {
 /* ================= talk (chats + dialogues) ================= */
 function renderTalk() {
   view.innerHTML = "";
+  if (isMainlandCourse()) {
+    view.append(el(`<h2 class="page-title">Mainland conversations</h2>`),
+      el(`<div class="muted" style="margin:0 4px 8px">Replay a dialogue or practice saying your part.</div>`));
+    MAINLAND.forEach(unit => {
+      const card = el(`<div class="card wob">
+        <h3>${icon(unit.icon, 17)} ${esc(unit.title)}</h3>
+        <div class="cardrow"><button class="btn small blue" data-listen>Listen</button>
+        <button class="btn small pink" data-speak>Speak</button></div></div>`);
+      card.querySelector("[data-listen]").onclick = () => showDialogue(unit.dialogue);
+      card.querySelector("[data-speak]").onclick = () => startNode(mainlandUnits.find(u => u.id === unit.id).nodes.at(-1), renderTalk, { nodeId: undefined });
+      view.append(card);
+    });
+    return;
+  }
   if (CHATS.length) {
-    view.append(el(`<h2>Chat with friends 📱</h2>`),
+    view.append(el(`<h2>Chat with friends</h2>`),
       el(`<div class="muted" style="margin:0 4px 8px">they text you into real Taiwan situations — you pick what to say back!</div>`));
     CHATS.forEach(c => {
       const cast = activeCast().find(x => x.id === c.host);
       const locked = cast && S.xp < cast.unlock;
       const b = el(`<button class="lesson ${locked ? "locked" : ""}">
-        <span class="lemoji" style="background:var(--pink)">${locked ? "🔒" : mascotSVG(c.host, 34)}</span>
+        <span class="lemoji" style="background:var(--pink)">${locked ? icon("lock", 24) : mascotSVG(c.host, 34)}</span>
         <span class="linfo"><span class="ltitle">${esc(c.title)}</span> ${c.emoji}
         <br><span class="lsub">${locked ? "meet " + esc(activeMascotNames()[c.host].split(" ")[1]) + " first (" + cast.unlock + " ✨xp)" : esc(activeMascotNames()[c.host]) + " · 📍 " + esc(c.place)}</span></span>
-        <span class="lstate">${S.doneLessons["chat-" + c.id] ? "✅" : "→"}</span></button>`);
+        <span class="lstate">${S.doneLessons["chat-" + c.id] ? icon("check", 17) : "→"}</span></button>`);
       b.onclick = () => { if (locked) { toast("earn " + (cast.unlock - S.xp) + " more ✨xp to unlock this friend!"); return; } runChat(c); };
       view.append(b);
     });
   }
-  view.append(el(`<h2>Eavesdrop mode 🎧</h2>`),
+  view.append(el(`<h2>Eavesdrop mode</h2>`),
     el(`<div class="muted" style="margin:0 4px 8px">listen in on the real thing — clerk speed and all. B is you!</div>`));
   const all = [...T.dialogues.map(d => ({ ...d, tw: true })), ...D.dialogues];
   if (!all.length) { view.append(el(`<div class="card">content loading…</div>`)); return; }
@@ -1334,7 +1516,7 @@ function runChat(c) {
         <span style="display:inline-flex;align-items:center;gap:8px">${mascotSVG(c.host, 40)}
         <span><b>${esc(activeMascotNames()[c.host])}</b><br><span class="muted" style="font-size:.75rem">📍 ${esc(c.place)}</span></span></span>
         <span class="spacer"></span>
-        <button class="btn small ghost" id="zen">🙈 hide help</button></div>`)
+        <button class="btn small ghost" id="zen">${icon("eyeOff", 17)} hide help</button></div>`)
   );
   const wrap = el(`<div class="bubblewrap chatwrap"></div>`);
   const tray = el(`<div class="chattray"></div>`);
@@ -1343,13 +1525,13 @@ function runChat(c) {
   document.getElementById("zen").onclick = e => {
     immersion = !immersion;
     wrap.classList.toggle("zen", immersion);
-    e.target.textContent = immersion ? "🙉 show help" : "🙈 hide help";
+    e.target.innerHTML = immersion ? icon("eye", 17) + " show help" : icon("eyeOff", 17) + " hide help";
   };
   const scrollDown = () => { if (wrap.lastChild) wrap.lastChild.scrollIntoView({ block: "end", behavior: "smooth" }); };
   const addBubble = (who, m, extra) => {
     const b = el(`<div class="bubble ${who} popin">
         <div class="hz">${esc(m.hanzi)}</div><div class="pinyin">${esc(m.pinyin)}</div>
-        <div class="en">${esc(m.en)}</div>${m.note ? `<div class="note">💡 ${esc(m.note)}</div>` : ""}${extra || ""}</div>`);
+        <div class="en">${esc(m.en)}</div>${m.note ? `<div class="note">${icon("bulb", 15)} ${esc(m.note)}</div>` : ""}${extra || ""}</div>`);
     b.onclick = () => { if (b.classList.contains("reveal")) speak(m.hanzi, who === "A" ? 0.85 : 0.75); else b.classList.add("reveal"); };
     if (!immersion) b.classList.add("reveal");
     wrap.appendChild(b); scrollDown();
@@ -1408,17 +1590,17 @@ function runChat(c) {
 function showDialogue(d) {
   let hide = null; // null | "text" (listening drill) — plus per-line reveal
   view.innerHTML = "";
-  view.append(el(`<div class="backrow"><button class="iconbtn" id="bk">←</button><h3 style="margin:0">${d.emoji} ${esc(d.title)}</h3></div>`));
+  view.append(el(`<div class="backrow"><button class="iconbtn" id="bk">←</button><h3 style="margin:0">${d.emoji || ""} ${esc(d.title)}</h3></div>`));
   if (d.place) view.append(el(`<div class="muted" style="margin:0 4px 6px">📍 ${esc(d.place)}</div>`));
   view.append(el(`<div class="togglerow">
       <button class="btn small blue" id="playAll">▶ play all</button>
-      <button class="btn small yellow" id="drill">👂 listening drill</button>
+      <button class="btn small yellow" id="drill">${icon("ear", 17)} listening drill</button>
     </div>`));
   const wrap = el(`<div class="bubblewrap"></div>`);
   const bubbles = d.turns.map((t, i) => {
     const b = el(`<div class="bubble ${t.who}">
         <div class="hz">${esc(t.hanzi)}</div><div class="pinyin">${esc(t.pinyin)}</div>
-        <div class="en">${esc(t.en)}</div>${t.note ? `<div class="note">💡 ${esc(t.note)}</div>` : ""}</div>`);
+        <div class="en">${esc(t.en)}</div>${t.note ? `<div class="note">${icon("bulb", 15)} ${esc(t.note)}</div>` : ""}</div>`);
     b.onclick = () => {
       if (b.classList.contains("hidden-text")) { b.classList.remove("hidden-text"); return; }
       speak(t.hanzi, t.who === "A" ? 0.95 : 0.75);

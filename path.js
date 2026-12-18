@@ -1,5 +1,22 @@
 /* YaHa path — Super-Chinese-style unit/lesson map over the HSK1 + Taiwan content.
+
    Loads last; owns boot. Plain script, shares globals with app.js/engine.js. */
+
+/* Each unit's chapter mark. These used to be emoji sitting in the banner right
+   next to the drawn buttons — same slot, two different drawing styles, and a
+   different picture on iPhone than on desktop. The map-node faces and the
+   ambient sprites stay emoji on purpose: those are illustration inside the
+   artwork, not interface chrome. */
+const UNIT_ICON = {
+  u1: "wave", u2: "hash", u3: "family", u4: "question", u5: "clock", u6: "noodles",
+  u7: "map", u8: "bag", u9: "run", u10: "drill", u11: "spark", u12: "puzzle",
+  u13: "plane", gram: "puzzle", tw0: "lantern", tw1: "lantern",
+  "h-misc": "gift", "h-gram": "drill",
+  "h-people": "family", "h-body": "heart", "h-time": "clock", "h-food": "noodles",
+  "h-places": "map", "h-things": "bag", "h-verbs": "run", "h-adj": "weather",
+  "h-glue": "puzzle",
+};
+
 
 /* ---------- build units ---------- */
 function chunkBalanced(arr, max) {
@@ -131,7 +148,21 @@ const UNITS = (() => {
 
   return units;
 })();
-function activeUnits() { return UNITS.filter(u => u.lvl !== 2 || S.hsk2Open); }
+const mainlandUnits = MAINLAND.map(unit => {
+  const { id, title, host, words, grammar, dialogue, check } = unit;
+  const base = { title, host };
+  return {
+    ...unit,
+    nodes: [
+      { ...base, id: id + "-words", kind: "words", label: "词", words, examples: dialogue.turns },
+      { ...base, id: id + "-grammar", kind: "grammar", label: "语", points: [grammar] },
+      { ...base, id: id + "-story", kind: "story", label: "读", dialogue },
+      { ...base, id: id + "-check", kind: "exam", label: "试", unit: { words, phrases: [], check, grammarPoint: grammar } },
+      { ...base, id: id + "-speaking", kind: "speaking", label: "说", dialogue },
+    ],
+  };
+});
+function activeUnits() { return isMainlandCourse() ? mainlandUnits : UNITS.filter(u => u.lvl !== 2 || S.hsk2Open); }
 function allNodes() { return activeUnits().flatMap(u => u.nodes.map(n => ({ ...n, unitRef: u }))); }
 // live getter keeps external references (tests, console) working
 Object.defineProperty(window, "ALL_NODES", { get: allNodes });
@@ -148,11 +179,15 @@ function currentNodeIdx(nodes) {
   return i === -1 ? nodes.length - 1 : i;
 }
 function learnedWordCount() {
+  if (isMainlandCourse()) return MAINLAND_VOCAB.filter(w => S.srs[w.id]).length;
   const ids = new Set();
-  UNITS.forEach(u => u.nodes.forEach(n => {
+  activeUnits().forEach(u => u.nodes.forEach(n => {
     if (n.kind === "words" && nodeStars(n.id)) n.words.forEach(w => ids.add(w.id));
   }));
   return ids.size;
+}
+function courseWordTotal() {
+  return isMainlandCourse() ? MAINLAND_VOCAB.length : D.vocab.length + (S.hsk2Open ? (window.YAHA_HSK2 || []).length : 0);
 }
 
 /* ---------- trip countdown ---------- */
@@ -181,22 +216,24 @@ function renderPath(autoScroll = true) {
   // ドア) instead of the paw print — both purely decorative, doraemon-gated.
   const isDoraemon = S.theme === "doraemon";
   const copter = isDoraemon && hero.id === "hachiware" ? " copter" : "";
-  const startIcon = isDoraemon ? "🚪" : "🐾";
+  const startIcon = icon(isDoraemon ? "door" : "paw", 19);
   view.append(el(`<div class="path-hero wob">
       <span class="washi-tape" style="--rot:-6deg;top:-8px;left:14px"></span>
       <span class="washi-tape" style="--rot:5deg;top:-8px;right:14px"></span>
       <div class="hero-mascot bob${copter}">${art(hero.id, "happy", 74)}</div>
       <div class="hero-bubble wob">${esc(line)}</div>
       <div class="hero-chips">
-        <span class="chip">🏅 LV${levelInfo(S.xp).lv}</span>
-        <span class="chip ${todayXP() >= DAY_GOAL ? "chip-done" : ""}">🌟 ${Math.min(todayXP(), DAY_GOAL)}/${DAY_GOAL} today</span>
-        <span class="chip">✈️ ${tripDays()}d to Taiwan</span>
-        <span class="chip">📖 ${learned}/${D.vocab.length + (S.hsk2Open ? (window.YAHA_HSK2 || []).length : 0)} words</span>
-        ${due ? `<button class="chip chip-due" id="heroDue">🎴 ${due} due</button>` : ""}
+        <span class="chip">${icon("medal", 15)} LV${levelInfo(S.xp).lv}</span>
+        <span class="chip ${todayXP() >= DAY_GOAL ? "chip-done" : ""}">${icon("spark", 15)} ${Math.min(todayXP(), DAY_GOAL)}/${DAY_GOAL} today</span>
+        ${isMainlandCourse() ? `<span class="chip">${icon("book", 15)} HSK 2 (3.0)</span><button class="chip" id="heroPinyin">Pinyin</button>` : `<span class="chip">${icon("plane", 15)} ${tripDays()}d to Taiwan</span>`}
+        <span class="chip">${icon("book", 15)} ${learned}/${courseWordTotal()} words</span>
+        ${due ? `<button class="chip chip-due" id="heroDue">${icon("cards", 16)} ${due} due</button>` : ""}
       </div>
-      <button class="btn big pink" id="heroGo">${startIcon} ${nodeStars(cur.id) ? "keep going" : curIdx === 0 ? "start your journey!" : "continue"} · ${esc(cur.unitRef.emoji)} ${esc(cur.unitRef.title.split(" ").slice(1).join(" ") || cur.unitRef.title)}</button>
+      <button class="btn big pink" id="heroGo">${startIcon} ${nodeStars(cur.id) ? "keep going" : curIdx === 0 ? "start your journey!" : "continue"} · ${esc(cur.unitRef.title.split(" ").slice(1).join(" ") || cur.unitRef.title)}${isMainlandCourse() ? " · " + nodeKindLabel(cur.kind) : ""}</button>
     </div>`));
   document.getElementById("heroGo").onclick = () => startNode(cur, renderPath);
+  const hp = document.getElementById("heroPinyin");
+  if (hp) hp.onclick = renderMainlandPinyin;
   const hd = document.getElementById("heroDue");
   if (hd) hd.onclick = () => startReview(renderPath);
 
@@ -314,12 +351,12 @@ function renderPath(autoScroll = true) {
     group.insertAdjacentHTML("beforeend", groupDecor(uidx, biome, isL2));
     group.append(el(`<div class="unit-banner card${uComplete ? " complete" : ""}">
         <span class="washi-tape" style="--rot:-4deg;top:-8px;left:16px"></span>
-        ${uComplete ? `<span class="unit-trophy" title="unit complete!">🏆</span>` : ""}
+        ${uComplete ? `<span class="unit-trophy" title="unit complete!">${icon("trophy", 22)}</span>` : ""}
         <div class="unit-overlay">
           <span class="unit-host">${art(u.host, uComplete ? "cheer" : "idle", 46)}</span>
-          <span class="unit-name">${u.emoji} <b>${esc(u.title)}</b><br>
+          <span class="unit-name">${icon(u.icon || UNIT_ICON[u.id] || "star", 17)} <b>${esc(u.title)}</b><br>
           <span class="muted">${uDone}/${u.nodes.length} · ${"★".repeat(Math.min(3, Math.round(uStars / Math.max(1, u.nodes.length))))||"☆"}</span></span>
-          ${canTestOut ? `<button class="btn small yellow testout-btn">📝 test out</button>` : ""}
+          ${canTestOut ? `<button class="btn small yellow testout-btn">${icon("pencil", 16)} test out</button>` : ""}
         </div>
       </div>`));
     if (canTestOut) group.querySelector(".testout-btn").onclick = () => testOutSheet(u);
@@ -330,9 +367,9 @@ function renderPath(autoScroll = true) {
       const isCur = idx === curIdx;
       const off = OFFS[idx % 4];
       const row = el(`<div class="path-row" style="--off:${off}">
-          <button class="path-node ${n.kind} ${stars ? "done" : ""} ${!unlocked ? "locked" : ""} ${isCur ? "cur" : ""}" data-i="${idx}">
+          <button class="path-node ${n.kind === "speaking" ? "phrases" : n.kind} ${stars ? "done" : ""} ${!unlocked ? "locked" : ""} ${isCur ? "cur" : ""}" data-i="${idx}" aria-label="${esc(n.title)} · ${nodeKindLabel(n.kind)}${!unlocked ? " · locked" : ""}">
             <span class="node-face${[...(n.label || "")].length > 1 && n.kind !== "exam" ? " small" : ""}">${n.kind === "exam" ? "试" : esc(n.label)}</span>
-            ${!unlocked ? `<span class="node-lock">🔒</span>` : ""}
+            ${!unlocked ? `<span class="node-lock">${icon("lock", 17)}</span>` : ""}
             ${stars ? `<span class="stamp-ring" style="--rot:${(idx * 37) % 24 - 12}deg"></span>` : ""}
             ${stars ? `<span class="node-stars">${"★".repeat(stars)}</span>` : ""}
           </button>
@@ -340,7 +377,7 @@ function renderPath(autoScroll = true) {
         </div>`);
       const btn = row.querySelector(".path-node");
       btn.onclick = () => {
-        if (!unlocked) { SFX.wrong(); toast("finish the node before this one first! 🔒"); return; }
+        if (!unlocked) { SFX.wrong(); toast("finish the node before this one first!"); return; }
         SFX.tap();
         nodeSheet(NODES[idx]);
       };
@@ -348,7 +385,7 @@ function renderPath(autoScroll = true) {
     });
     map.append(group);
   });
-  if ((window.YAHA_HSK2 || []).length && !S.hsk2Open) {
+  if (!isMainlandCourse() && (window.YAHA_HSK2 || []).length && !S.hsk2Open) {
     const gate = el(`<div class="unit-banner wob" style="background:var(--yellow)">
         <span class="unit-host">${art("rakko", "think", 46)}</span>
         <span class="unit-name">🔓 <b>HSK 2 · the next level</b><br>
@@ -356,7 +393,7 @@ function renderPath(autoScroll = true) {
         <button class="btn small pink" id="hsk2Go">open</button></div>`);
     gate.querySelector("#hsk2Go").onclick = () => { S.hsk2Open = true; save(); confetti(); SFX.fanfare(); toast("HSK 2 unlocked!! 加油!! 🎉"); renderPath(false); };
     map.append(gate);
-  } else if (S.hsk2Open) {
+  } else if (!isMainlandCourse() && S.hsk2Open) {
     const off = el(`<button class="btn small ghost" style="margin:6px auto;display:block;position:relative;z-index:1">fold HSK 2 away for now</button>`);
     off.onclick = () => { S.hsk2Open = false; save(); renderPath(false); };
     map.append(off);
@@ -365,7 +402,7 @@ function renderPath(autoScroll = true) {
       <div class="polaroid">
         <div class="bob">${art("chiikawa", "cheer", 54)}${isDoraemon ? art("hachiware", "cheer", 76) + art("usagi", "cheer", 54) : art("usagi", "cheer", 76) + art("hachiware", "cheer", 54)}</div>
       </div>
-      <div class="polaroid-caption muted">台湾见! see you in Taiwan! 🇹🇼</div></div>`));
+      <div class="polaroid-caption muted">${isMainlandCourse() ? "继续练习！Keep practicing!" : "台湾见! see you in Taiwan! 🇹🇼"}</div></div>`));
   view.append(map);
 
   // scroll the current node into view (below the hero card)
@@ -391,14 +428,36 @@ function renderPath(autoScroll = true) {
   });
 }
 
+function renderMainlandPinyin() {
+  view.innerHTML = "";
+  view.append(el(`<div class="backrow"><button class="iconbtn" id="pinyinBack" aria-label="Back to course">←</button>
+    <h2 class="page-title">Pinyin · 拼音</h2></div>`));
+  document.getElementById("pinyinBack").onclick = () => go("home");
+  YAHA_MAINLAND_PINYIN.forEach(([title, tip, samples]) => {
+    const card = el(`<div class="card wob"><h3>${title}</h3><p>${tip}</p><div class="cardrow">
+      ${samples.map(([hanzi, pinyin]) => `<button class="btn small blue" data-sound="${hanzi}">${icon("play", 16)} ${pinyin} · ${hanzi}</button>`).join("")}
+      </div></div>`);
+    card.querySelectorAll("button").forEach(button => { button.onclick = () => speak(button.dataset.sound); });
+    view.append(card);
+  });
+  const tones = el(`<button class="btn big pink">${icon("music", 18)} Practice the tones</button>`);
+  tones.onclick = () => { go("quiz"); tonesPractice(); };
+  view.append(tones);
+}
+
 /* node preview sheet (Super-Chinese style tap-then-start) */
+function nodeKindLabel(kind) {
+  return { words: "Vocabulary", grammar: "Grammar", phrases: "Phrases", story: "Dialogue", exam: "Lesson check", speaking: "Speaking" }[kind];
+}
 function nodeSheet(node) {
   const stars = nodeStars(node.id);
-  const kindLabel = { words: "words lesson 🌱", phrases: "phrases 💬", story: "story 📖", exam: "unit exam ⚔️" }[node.kind];
+  const kindLabel = nodeKindLabel(node.kind);
   const preview = node.kind === "words"
     ? node.words.map(w => `<span class="pv-word">${esc(w.hanzi)}</span>`).join("")
     : node.kind === "phrases" ? node.phrases.slice(0, 3).map(p => `<span class="pv-phrase">${esc(p.hanzi)}</span>`).join("") + (node.phrases.length > 3 ? `<span class="muted"> +${node.phrases.length - 3}</span>` : "")
     : node.kind === "story" ? `<span class="muted">${esc(node.dialogue.title)} · ${node.dialogue.turns.length} lines</span>`
+    : node.kind === "grammar" ? `<span class="muted">${esc(node.points.map(g => g.title).join(" · "))}</span>`
+    : node.kind === "speaking" ? '<span class="muted">Listen and repeat the scene. Try the mic check or speak along.</span>'
     : `<span class="muted">${(node.unit.words.length ? node.unit.words.length + " words" : "")}${node.unit.words.length && node.unit.phrases.length ? " + " : ""}${node.unit.phrases.length ? node.unit.phrases.length + " phrases" : ""} · pass 60%+</span>`;
   const shclip = node.kind === "exam" && typeof animGIF === "function" ? animGIF("study", 110) : "";
   // Doraemon world: the lesson-entry mascot slot frames itself as an Anywhere
@@ -412,11 +471,15 @@ function nodeSheet(node) {
       ${(typeof activeCastSpeak === "function" && activeCastSpeak()[node.host]) ? `<div class="muted small">${esc(shuffle(activeCastSpeak()[node.host])[0])}</div>` : ""}
       <div class="sheet-preview">${preview}</div>
       <div class="done-stars small">${[1, 2, 3].map(n => `<span class="star ${n <= stars ? "on" : ""}">★</span>`).join("")}</div>
-      <button class="btn big pink" id="shGo">${stars ? (stars < 3 ? "replay for ★★★" : "replay ✨") : node.kind === "exam" ? "⚔️ take the exam!" : startLabel}</button>
+      <button class="btn big pink" id="shGo">${stars ? (stars < 3 ? "replay for ★★★" : icon("spark", 16) + " replay") : node.kind === "exam" ? "⚔️ take the exam!" : startLabel}</button>
       <button class="btn small ghost" id="shX">not now</button>
     </div></div>`);
   ov.addEventListener("click", e => { if (e.target === ov) ov.remove(); });
-  ov.querySelectorAll(".pv-word, .pv-phrase").forEach(x => x.onclick = () => speak(x.textContent));
+  ov.querySelectorAll(".pv-word, .pv-phrase").forEach(x => x.onclick = () => {
+    const word = node.words?.find(w => w.hanzi === x.textContent);
+    if (word) speakWord(word);
+    else speak(x.textContent);
+  });
   ov.querySelector("#shX").onclick = () => ov.remove();
   ov.querySelector("#shGo").onclick = () => { ov.remove(); startNode(node, renderPath); };
   document.body.appendChild(ov);
@@ -441,7 +504,7 @@ function testOutSheet(u) {
         pass it and every lesson in this unit gets marked done (stars, xp, and snacks
         included) so you don't lose out just because you skipped ahead.</div>
       <div class="muted" style="margin-top:8px">${toGo} part${toGo === 1 ? "" : "s"} would be skipped · pass 60%+ to clear them all</div>
-      <button class="btn big pink" id="toGo">⚔️ take the test!</button>
+      <button class="btn big pink" id="toGo">${icon("sword", 19)} take the test!</button>
       <button class="btn small ghost" id="toX">not now</button>
     </div></div>`);
   ov.addEventListener("click", e => { if (e.target === ov) ov.remove(); });
@@ -482,30 +545,42 @@ function renderReview() {
   const due = dueCards();
   const deck = Object.keys(S.srs || {}).length;
   const weak = weakWords();
-  view.append(el(`<h2 class="page-title">🎴 Review</h2>`));
+  view.append(el(`<h2 class="page-title">Review</h2>`));
+  const studied = isMainlandCourse() ? mainlandUnits.filter(u => nodeStars(u.nodes[1].id)) : [];
+  if (studied.length) {
+    const card = el(`<div class="card wob"><h3>Lesson review</h3>
+      <label for="rvLesson">Scenario</label>
+      <select id="rvLesson">${studied.map((u, i) => `<option value="${i}">${esc(u.title)}</option>`).join("")}</select>
+      <div class="cardrow"><button class="btn small blue" id="rvGrammar">Grammar</button>
+      <button class="btn small pink" id="rvCheck">Lesson check</button></div></div>`);
+    const unit = () => studied[Number(card.querySelector("select").value)];
+    card.querySelector("#rvGrammar").onclick = () => startNode(unit().nodes[1], renderReview, { nodeId: undefined });
+    card.querySelector("#rvCheck").onclick = () => startNode(unit().nodes[3], renderReview, { nodeId: undefined });
+    view.append(card);
+  }
   if (!deck) {
     view.append(el(`<div class="card wob center"><div class="mascot-inline">${art("chiikawa", "think", 80)}</div>
       <p>no cards yet — clear a lesson on the path and words land here for review!</p>
-      <button class="btn pink" id="rvGo">to the path 🗺️</button></div>`));
+      <button class="btn pink" id="rvGo">to the path</button></div>`));
     document.getElementById("rvGo").onclick = () => go("home");
-    const wb0 = el(`<button class="btn big blue">📖 wordbook — browse every word</button>`);
+    const wb0 = el(`<button class="btn big blue">${icon("book", 19)} wordbook — browse every word</button>`);
     wb0.onclick = renderWordbook;
     view.append(wb0);
     return;
   }
   view.append(el(`<div class="card wob center">
       <div class="mascot-inline ${due.length ? "bob" : ""}">${(!due.length && typeof animGIF === "function" && animGIF("sleep", 130)) || art("hachiware", due.length ? "cheer" : "sleep", 84)}</div>
-      <h3>${due.length ? due.length + " words due!" : "all caught up ✨"}</h3>
+      <h3>${due.length ? due.length + " words due!" : "all caught up"}</h3>
       <div class="muted">${deck} words in your deck</div>
-      ${due.length ? `<button class="btn big pink" id="rvStart">🎴 review now</button>` : `<div class="muted" style="margin-top:6px">哈~ ${art("kurimanju", "sleep", 0) ? "" : ""}come back later — resting makes memory stick!</div>`}
+      ${due.length ? `<button class="btn big pink" id="rvStart">${icon("cards", 19)} review now</button>` : `<div class="muted" style="margin-top:6px">哈~ ${art("kurimanju", "sleep", 0) ? "" : ""}come back later — resting makes memory stick!</div>`}
       ${S.theme === "doraemon" && due.length ? `<div class="muted small" style="margin-top:6px">⏰🌀 time machine says: hop back before these fade!</div>` : ""}
     </div>`));
   const rs = document.getElementById("rvStart");
   if (rs) rs.onclick = () => startReview(renderReview);
   if (weak.length) {
-    const wk = el(`<div class="card yellow wob"><h3>🔥 Tricky words</h3>
+    const wk = el(`<div class="card yellow wob"><h3 style="display:flex;align-items:center;gap:6px">${icon("flame", 17)} Tricky words</h3>
       <div class="bank" style="justify-content:flex-start">${weak.slice(0, 10).map(w => `<button class="tile" data-h="${esc(w.hanzi)}">${esc(w.hanzi)}</button>`).join("")}</div>
-      <button class="btn small blue" id="wkDrill" style="margin-top:8px">drill these 💪</button></div>`);
+      <button class="btn small blue" id="wkDrill" style="margin-top:8px">${icon("drill", 16)} drill these</button></div>`);
     wk.querySelectorAll(".tile").forEach(t => t.onclick = () => {
       const w = LEX.find(x => x.hanzi === t.dataset.h) || weak.find(x => x.hanzi === t.dataset.h);
       if (w) wordPopup(w);
@@ -516,7 +591,7 @@ function renderReview() {
     };
     view.append(wk);
   }
-  const wb = el(`<button class="btn big blue">📖 wordbook — browse every word</button>`);
+  const wb = el(`<button class="btn big blue">${icon("book", 19)} wordbook — browse every word</button>`);
   wb.onclick = renderWordbook;
   view.append(wb);
   // upcoming forecast
@@ -528,13 +603,14 @@ function renderReview() {
 /* ---------- wordbook: every word, grouped, with learn status ---------- */
 function renderWordbook() {
   view.innerHTML = "";
-  const all = D.vocab.concat(window.YAHA_HSK2 || []);
+  const all = MAINLAND_VOCAB.concat(D.vocab, window.YAHA_HSK2 || []);
   const learned = w => (S.srs || {})[w.id];
   const weakSet = new Set(weakWords().map(w => w.hanzi));
   const nL = all.filter(learned).length;
   view.append(el(`<div class="backrow"><button class="iconbtn" id="wbBk">←</button>
-    <h3 style="margin:0;display:flex;align-items:center;gap:6px">📖 Wordbook <span class="muted">${nL}/${all.length} learned</span></h3></div>`));
+    <h3 style="margin:0;display:flex;align-items:center;gap:6px">${icon("book", 18)} Wordbook <span class="muted">${nL}/${all.length} learned</span></h3></div>`));
   const groups = [["HSK 1", D.vocab]];
+  if (MAINLAND_VOCAB.length) groups.unshift(["HSK 2 (3.0)", MAINLAND_VOCAB]);
   if ((window.YAHA_HSK2 || []).length) groups.push(["HSK 2", window.YAHA_HSK2]);
   groups.forEach(([lvl, words]) => {
     const byCat = {};
@@ -543,13 +619,13 @@ function renderWordbook() {
     Object.entries(byCat).forEach(([cat, ws]) => {
       const box = el(`<div class="card wob" style="padding:10px">
         <div class="wb-cat">${esc(cat)} <span class="muted">${ws.filter(learned).length}/${ws.length}</span></div>
-        <div class="wb-rows">${ws.map(w => `<button class="wb-row" data-h="${esc(w.hanzi)}">
-          <span class="wb-st">${weakSet.has(w.hanzi) ? "🔥" : learned(w) ? "✅" : "🌱"}</span>
+        <div class="wb-rows">${ws.map(w => `<button class="wb-row" data-word="${esc(w.id)}">
+          <span class="wb-st">${icon(weakSet.has(w.hanzi) ? "flame" : learned(w) ? "check" : "sprout", 15)}</span>
           <span class="wb-hz">${esc(w.hanzi)}</span>
           <span class="pinyin">${esc(w.pinyin)}</span>
           <span class="wb-en muted">${esc(w.en)}</span></button>`).join("")}</div></div>`);
       box.querySelectorAll(".wb-row").forEach(r => r.onclick = () => {
-        const w = all.find(x => x.hanzi === r.dataset.h);
+        const w = vocabById(r.dataset.word);
         if (w) wordPopup(w);
       });
       view.append(box);
@@ -590,9 +666,9 @@ function renderSongs() {
   const list = isDoraemon ? QQ_SONGS_DORAEMON : QQ_SONGS;
   view.append(el(isDoraemon
     ? `<div class="backrow"><button class="iconbtn" id="sgBk">←</button>
-    <h3 style="margin:0">🔔 Doraemon Songbook <span class="muted">decades of theme songs</span></h3></div>`
+    <h3 style="margin:0;display:flex;align-items:center;gap:6px">${icon("bell", 18)} Doraemon Songbook <span class="muted">decades of theme songs</span></h3></div>`
     : `<div class="backrow"><button class="iconbtn" id="sgBk">←</button>
-    <h3 style="margin:0">🎵 Song corner <span class="muted">themes & fan bangers</span></h3></div>`));
+    <h3 style="margin:0;display:flex;align-items:center;gap:6px">${icon("music", 18)} Song corner <span class="muted">themes & fan bangers</span></h3></div>`));
   view.append(el(isDoraemon
     ? `<div class="muted" style="margin:0 4px 12px">the real theme songs, from the 1979 original all the way to the modern OPs —
     they play right here through YouTube. tap a card to load the player. 🔵</div>`
@@ -641,9 +717,9 @@ function renderSongs() {
 function renderFoodGallery() {
   view.innerHTML = "";
   view.append(el(`<div class="backrow"><button class="iconbtn" id="fgBk">←</button>
-    <h3 style="margin:0">🍜 Food Gallery <span class="muted">real art from the show</span></h3></div>`));
+    <h3 style="margin:0;display:flex;align-items:center;gap:6px">${icon("noodles", 18)} Food Gallery <span class="muted">real art from the show</span></h3></div>`));
   view.append(el(`<div class="muted" style="margin:0 4px 12px">every dish, real show art when we have it — a designed sticker card fills in the rest —
-    tap any dish to hear it said out loud. 🔒 just means you haven't won it from a quiz yet, but it's still yours to enjoy!</div>`));
+    tap any dish to hear it said out loud. locked just means you haven't won it from a quiz yet, but it's still yours to enjoy!</div>`));
   const items = SNACKS;
   {
     const grid = el(`<div class="foodgrid"></div>`);
@@ -652,7 +728,7 @@ function renderFoodGallery() {
       const art = LOCAL_FOOD[sn.id] ? `<img src="${LOCAL_FOOD[sn.id]}" alt="${esc(sn.en)}">` : snackArt(sn, 150);
       const cell = el(`<button class="card foodcell ${n ? "" : "locked"}">
           ${art}
-          ${n ? "" : `<span class="lockbadge">🔒 unlock via quizzes</span>`}
+          ${n ? "" : `<span class="lockbadge">${icon("lock", 14)} unlock via quizzes</span>`}
           <div class="fname">${esc(sn.hanzi)}</div>
           <div class="pinyin">${esc(sn.pinyin)}</div>
           <div class="muted" style="font-size:.78rem">${esc(sn.en)}</div>
@@ -669,6 +745,8 @@ function renderFoodGallery() {
 function renderProfile() {
   view.innerHTML = "";
   const learned = learnedWordCount();
+  const mainland = isMainlandCourse();
+  const progress = Math.round(learned / Math.max(1, courseWordTotal()) * 100);
   const starSum = Object.values(S.stars || {}).reduce((a, b) => a + b, 0);
   const others = allProfileNames().filter(n => n !== activeProfileName());
   view.append(el(`<div class="profile-switch wob">
@@ -676,7 +754,18 @@ function renderProfile() {
       ${others.map(n => `<button class="btn small ghost" data-switch="${esc(n)}">switch to ${esc(n)}</button>`).join("")}
     </div>`));
   view.querySelectorAll("[data-switch]").forEach(b => b.onclick = () => switchProfile(b.dataset.switch));
-  view.append(el(`<h2 class="page-title">🌸 ${esc(activeProfileName())}'s page</h2>`));
+  view.append(el(`<h2 class="page-title" style="display:flex;align-items:center;gap:8px">${icon("bloom", 22)} ${esc(activeProfileName())}'s page</h2>`));
+  if (MAINLAND.length) {
+    const course = el(`<div class="card wob"><h3>Course · ${mainland ? "HSK 2 (3.0)" : "Previous course"}</h3>
+      <button class="btn small blue" id="courseSwitch">${mainland ? "Open previous course" : "Open HSK 2 (3.0)"}</button></div>`);
+    course.querySelector("button").onclick = () => {
+      S.course = mainland ? "legacy" : "mainland";
+      save();
+      if ("speechSynthesis" in window) pickVoice();
+      go("home");
+    };
+    view.append(course);
+  }
   const li = levelInfo(S.xp);
   // Doraemon world: the license itself headlines Doraemon (not Gian) and reskins
   // into his in-universe gadget-order slip from the 22nd-century Future Department Store.
@@ -698,7 +787,7 @@ function renderProfile() {
         </div>
         <div class="lic-stamp">${licCopy.stamp}</div>
       </div>
-      <div class="lic-foot"><span>${licCopy.foot}</span><span class="lic-barcode">${"▮▯▮▮▯▮▯▮▮▯▮▮▮▯▮▯▮▮▯▮▮▯▮▯▮"}</span><span>🇹🇼 valid: TAIWAN 2026</span></div>
+      <div class="lic-foot"><span>${licCopy.foot}</span><span class="lic-barcode">${"▮▯▮▮▯▮▯▮▮▯▮▮▮▯▮▯▮▮▯▮▮▯▮▯▮"}</span><span>${mainland ? "普通话 MANDARIN" : "🇹🇼 valid: TAIWAN 2026"}</span></div>
     </div>`);
   lic.onclick = () => {
     if (lic._cooldown) return;
@@ -711,25 +800,25 @@ function renderProfile() {
   setTimeout(() => { const l = heroLines[Math.floor(Math.random() * heroLines.length)]; if (l) speakAs(l, heroId); }, 400);
   view.append(el(`<div class="card wob">
       <div class="cardrow" style="justify-content:space-around;text-align:center">
-        <span>🔥<br><b>${S.streak.count}</b><br><span class="muted">streak</span></span>
-        <span>🌟<br><b>${todayXP()}/${DAY_GOAL}</b><br><span class="muted">today</span></span>
+        <span>${icon("flame", 20)}<b>${S.streak.count}</b><br><span class="muted">streak</span></span>
+        <span>${icon("spark", 20)}<b>${todayXP()}/${DAY_GOAL}</b><br><span class="muted">today</span></span>
         <span>⭐<br><b>${starSum}</b><br><span class="muted">stars</span></span>
         <span>📖<br><b>${learned}</b><br><span class="muted">words</span></span>
       </div>
-      <div class="hskbar"><div class="hskfill" style="width:${Math.round(learned / D.vocab.length * 100)}%"></div></div>
-      <div class="muted center">${Math.round(learned / D.vocab.length * 100)}% of HSK 1</div></div>`));
+      <div class="hskbar"><div class="hskfill" style="width:${progress}%"></div></div>
+      <div class="muted center">${progress}% of ${mainland ? "Mainland course vocabulary" : "HSK vocabulary"}</div></div>`));
   const tripDate = new Date((S.tripDate || DEFAULT_TRIP) + "T00:00:00");
   const tripFmt = tripDate.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
-  const tripTitle = isDoraemon ? "🚪 Anywhere Door to Taiwan" : "✈️ Taiwan trip";
+  const tripTitle = icon(isDoraemon ? "door" : "plane", 18) + (isDoraemon ? " Anywhere Door to Taiwan" : " Taiwan trip");
   const trip = el(`<div class="card yellow wob"><h3>${tripTitle}</h3>
       <div class="cardrow" style="align-items:center"><b style="font-size:1.6rem">${tripDays()}</b> days to go ·
       <span style="font-weight:800">${esc(tripFmt)}</span></div></div>`);
   trip.onclick = () => { const l = heroLines[Math.floor(Math.random() * heroLines.length)]; if (l) speakAs(l, heroId); trip.classList.remove("bounce"); void trip.offsetWidth; trip.classList.add("bounce"); };
-  view.append(trip);
+  if (!mainland) view.append(trip);
   if (isDoraemon) {
     // 4D Pocket "gadgets deployed today" flavor readout — reuses existing stats,
     // no new mechanic or persisted state, just Doraemon-flavored copy on real numbers.
-    const gadgets = el(`<div class="card wob"><h3>🎒 4D Pocket — today's gadget log</h3>
+    const gadgets = el(`<div class="card wob"><h3>${icon("bag", 17)} 4D Pocket — today's gadget log</h3>
         <div class="muted" style="font-size:.82rem;line-height:1.9">
           🌀 <b>Time Furoshiki</b> (タイムふろしき) wrapped <b>${S.streak.count}</b> day${S.streak.count === 1 ? "" : "s"} into today's streak<br>
           📺 <b>Dream TV</b> (ゆめテレビ) has catalogued <b>${starSum}</b> star${starSum === 1 ? "" : "s"} of gadgets so far<br>
@@ -737,18 +826,18 @@ function renderProfile() {
         </div></div>`);
     view.append(gadgets);
   }
-  const fg = el(`<button class="btn big yellow" style="margin:10px auto;display:block">🍜 Food Gallery — see the real show art</button>`);
+  const fg = el(`<button class="btn big yellow" style="margin:10px auto;display:block">${icon("noodles", 17)} Food Gallery — see the real show art</button>`);
   fg.onclick = renderFoodGallery;
   view.append(fg);
-  const sg = el(`<button class="btn big pink" style="margin:10px auto;display:block">🎵 Song corner — themes & fan bangers</button>`);
+  const sg = el(`<button class="btn big pink" style="margin:10px auto;display:block">${icon("music", 17)} Song corner — themes & fan bangers</button>`);
   sg.onclick = renderSongs;
   view.append(sg);
   renderFriendsInto(view);
   const st = S.stats;
   view.append(el(`<div class="card center">
-      <h3 style="margin:0 0 8px">📊 Quiz record</h3>
+      <h3 style="margin:0 0 8px">${icon("chart", 17)} Quiz record</h3>
       <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center">
-        <span style="background:#fff;border:2px solid #4a3f35;border-radius:14px;padding:3px 10px;font-weight:700;display:inline-flex;gap:4px;align-items:center">📝 ${st.quiz} answered</span>
+        <span style="background:#fff;border:2px solid #4a3f35;border-radius:14px;padding:3px 10px;font-weight:700;display:inline-flex;gap:4px;align-items:center">${icon("pencil", 15)} ${st.quiz} answered</span>
         <span style="background:#fff;border:2px solid #4a3f35;border-radius:14px;padding:3px 10px;font-weight:700;display:inline-flex;gap:4px;align-items:center">✅ ${st.quiz ? Math.round(st.correct / st.quiz * 100) : 0}% right</span>
         <span style="background:#fff;border:2px solid #4a3f35;border-radius:14px;padding:3px 10px;font-weight:700;display:inline-flex;gap:4px;align-items:center">🎤 ${st.spoken} spoken</span>
         <span style="background:#fff;border:2px solid #4a3f35;border-radius:14px;padding:3px 10px;font-weight:700;display:inline-flex;gap:4px;align-items:center">✍️ ${st.written} written</span>
@@ -758,13 +847,13 @@ function renderProfile() {
       <button class="btn small ${S.showPinyin === false ? "pink" : "mint"}" id="pinToggle" style="margin-top:8px">${S.showPinyin === false ? "hidden — show it" : "shown — hide it"}</button></div>`);
   pin.querySelector("#pinToggle").onclick = () => { togglePinyin(); renderProfile(); };
   view.append(pin);
-  const spk = el(`<div class="card wob"><h3>🎤 Speaking practice</h3>
+  const spk = el(`<div class="card wob"><h3>${icon("mic", 17)} Speaking practice</h3>
       <div class="muted">turn this off any time she'd rather not talk out loud — speaking tasks switch to listen-and-repeat instead, no mic needed</div>
       <button class="btn small ${S.speakingOn === false ? "pink" : "mint"}" id="spkToggle" style="margin-top:8px">${S.speakingOn === false ? "off — turn it back on" : "on — turn it off"}</button></div>`);
   spk.querySelector("#spkToggle").onclick = () => { S.speakingOn = S.speakingOn === false ? true : false; save(); renderProfile(); };
   view.append(spk);
   const backup = el(`<div class="card wob">
-      <h3>📤 Backup &amp; progress code</h3>
+      <h3>${icon("upload", 17)} Backup &amp; progress code</h3>
       <div class="muted">Her progress lives only on this device's browser. Tap "get code" any time to
         back it up or move it to another device/browser — and it's the easiest way to show someone
         exactly what she's done.</div>
@@ -804,17 +893,17 @@ function renderProfile() {
   };
   view.append(backup);
   const statsView = el(`<div class="card wob">
-      <h3>📊 What she's done — plain numbers</h3>
+      <h3>${icon("chart", 17)} What she's done — plain numbers</h3>
       <div class="muted" style="font-size:.82rem;line-height:1.7">
         Level ${levelInfo(S.xp).lv} (${esc(levelInfo(S.xp).title)}) · ${S.xp} total xp<br>
-        ${learned}/${D.vocab.length + (S.hsk2Open ? (window.YAHA_HSK2 || []).length : 0)} words learned ·
+        ${learned}/${courseWordTotal()} words learned ·
         ${starSum} stars earned · ${S.streak.count} day streak<br>
         ${S.stats.quiz} quiz answers (${S.stats.quiz ? Math.round(S.stats.correct / S.stats.quiz * 100) : 0}% right) ·
         ${S.stats.spoken} spoken · ${S.stats.written} written<br>
         ${Object.keys(S.snacks || {}).length} snacks won · ${Object.keys(S.metFriends || {}).length + 3} friends met
       </div></div>`);
   view.append(statsView);
-  const vc = el(`<button class="btn small ghost" style="margin:4px auto;display:block">🩺 sound & mic check</button>`);
+  const vc = el(`<button class="btn small ghost" style="margin:4px auto;display:block">${icon("pulse", 17)} sound & mic check</button>`);
   vc.onclick = voiceCheck;
   view.append(vc);
 }

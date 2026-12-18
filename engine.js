@@ -92,7 +92,10 @@ const SRS_STEPS = [10 * 60e3, 16 * 3600e3, 24 * 3600e3, 2 * 86400e3, 4 * 86400e3
 function srsTouch(id, right) {
   S.srs = S.srs || {};
   const c = S.srs[id] || { box: 0, due: 0 };
-  c.box = right ? Math.min(SRS_STEPS.length - 1, (c.box || 0) + 1) : 1;
+  // A miss drops to box 0 — the 10-minute relearn step, so the word comes back
+  // inside the same sitting. It used to reset to box 1 (16 hours), which made
+  // SRS_STEPS[0] unreachable dead code and let a missed word vanish for a day.
+  c.box = right ? Math.min(SRS_STEPS.length - 1, (c.box || 0) + 1) : 0;
   c.due = Date.now() + SRS_STEPS[c.box];
   S.srs[id] = c; save();
 }
@@ -127,15 +130,18 @@ function tokenize(hanzi) {
 
 /* ---------- task builders ---------- */
 function mcTask(w, sub, pool) { return { t: "mc", w, sub, pool }; }
-function wordTasks(words, allPool) {
+function wordTasks(words, allPool, examples = D.phrases) {
   // intro→check per word, then a shuffled consolidation block
   const tasks = [];
-  words.forEach(w => { tasks.push({ t: "intro", w }); tasks.push(mcTask(w, "meaning", words)); });
+  words.forEach(w => {
+    tasks.push({ t: "intro", w, example: examples.find(p => p.hanzi.includes(w.hanzi)) });
+    tasks.push(mcTask(w, "meaning", words));
+  });
   const block = [];
   words.forEach(w => {
     block.push(mcTask(w, "listen", allPool));
     block.push(mcTask(w, Math.random() < 0.5 ? "reverse" : "pinyin", allPool));
-    if (w.hanzi.length === 1 && toneNumOf(w.pinyin) <= 4) block.push({ t: "tone", w });
+    if (!w.audioText && w.hanzi.length === 1 && toneNumOf(w.pinyin) <= 4) block.push({ t: "tone", w });
   });
   tasks.push(...shuffle(block).slice(0, Math.max(6, words.length * 2)));
   tasks.push({ t: "pairs", words: words.slice(0, 5) });
@@ -158,6 +164,16 @@ function phraseTasks(phrases) {
 function examTasks(unit) {
   const words = unit.words || [];
   const phrases = unit.phrases || [];
+  if (unit.check) {
+    const [first, second, third] = sample(words, 3);
+    return [
+      mcTask(first, "meaning", words),
+      mcTask(second, "listen", words),
+      ...unit.grammarPoint.exercises.map(x => ({ t: "gbuild", x })),
+      mcTask(third, "reverse", words),
+      { t: "dcheck", ...unit.check },
+    ];
+  }
   const qs = [];
   words.forEach(w => {
     qs.push(mcTask(w, ["meaning", "reverse", "listen", "pinyin"][Math.floor(Math.random() * 4)], words.length >= 4 ? words : D.vocab));
@@ -176,6 +192,10 @@ function runSession(opts) {
   const requeued = new Set();
   const host = opts.host || (typeof S !== "undefined" && S.theme === "doraemon" ? "hachiware" : "usagi");
   let alive = true;  // killed on quit so pending timeouts can't render into a dead screen
+  // Leaving via the tab bar (not the ✕) also has to kill the session: the
+  // post-answer auto-advance is on an 850ms timer, and firing it after the
+  // screen was replaced threw an uncaught TypeError.
+  window.__yahaKillSession = () => { alive = false; };
   speechSynthesis && speechSynthesis.cancel();
 
   view.innerHTML = "";
@@ -239,13 +259,13 @@ function runSession(opts) {
     done++;
     setBar();
     body.innerHTML = "";
-    const miss = correctHtml => feedback(false, correctHtml, task.w || (task.p ? null : null), () => {
+    const miss = correctHtml => alive && feedback(false, correctHtml, task.w || null, () => {
       // requeue a fresh copy once so she retries it before the end
       const key = JSON.stringify([task.t, (task.w || task.p || {}).hanzi, task.x && task.x.answer, task.sub]);
       if (!requeued.has(key) && opts.kind !== "exam") { requeued.add(key); Q.push({ ...task, retry: true }); }
       next();
     });
-    const hit = w => feedback(true, "", w, next);
+    const hit = w => alive && feedback(true, "", w, next);
     TASK_UI[task.t](task, { hit, miss, feedback, next, host });
   };
 
@@ -254,7 +274,9 @@ function runSession(opts) {
     speechSynthesis && speechSynthesis.cancel();
     const acc = firstTryTotal ? firstTryRight / firstTryTotal : 1;
     const pass = opts.kind !== "exam" || acc >= 0.6;
-    const stars = !pass ? 0 : acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : 1;
+    const speaking = opts.kind === "speaking";
+    const stars = speaking ? (firstTryRight === total0 ? 3 : firstTryRight > 0 ? 2 : 1)
+      : !pass ? 0 : acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : 1;
     if (pass) {
       bumpStreak(); confetti(); SFX.fanfare();
       addXP(opts.kind === "exam" ? 20 : 10);
@@ -267,7 +289,7 @@ function runSession(opts) {
       if (opts.onDone) opts.onDone(stars, acc);
     } else SFX.wrong();
     const mood = pass ? "cheer" : "sad";
-    const msg = opts.kind === "exam"
+    const msg = speaking ? "Speaking practice finished" : opts.kind === "exam"
       ? (pass ? "討伐完了!! unit cleared!! ⚔️🎀" : "the exam got away… 加油, try again!")
       : "lesson clear! ✨";
     view.innerHTML = "";
@@ -282,7 +304,7 @@ function runSession(opts) {
         <div class="done-mascot ${pass ? "bounce" : "droop"}" ${clip ? 'style="display:none"' : ""}>${art(host, mood, 110)}</div>
         <div class="done-stars">${[1, 2, 3].map(n => `<span class="star ${n <= stars ? "on" : ""}" style="animation-delay:${n * 0.18}s">★</span>`).join("")}</div>
         <h2>${msg}</h2>
-        <div class="done-statline">${Math.round(acc * 100)}% · best combo 🔥${bestCombo} · +${(pass ? (opts.kind === "exam" ? 20 : 10) : 0) + firstTryRight} ✨xp</div>
+        <div class="done-statline">${speaking ? firstTryRight + "/" + total0 + " lines practiced" : Math.round(acc * 100) + "% · best combo " + bestCombo} · +${(pass ? (opts.kind === "exam" ? 20 : 10) : 0) + firstTryRight} ✨xp</div>
         ${pass && stars === 3 ? `<div class="done-snack">3 stars — snack time! 🍙</div>` : ""}
         <div class="cardrow" style="justify-content:center">
           ${!pass || stars < 3 ? `<button class="btn pink" id="dAgain">${pass ? "try for ★★★" : "retry"}</button>` : ""}
@@ -302,21 +324,21 @@ const TASK_UI = {
 
   intro(task, s) {
     const w = task.w;
-    const ex = D.phrases.find(p => p.hanzi.includes(w.hanzi)) || null;
+    const ex = task.example;
     document.getElementById("sBody").append(el(`<div class="task">
       <div class="task-ask">new word ✨</div>
       <div class="introcard wob">
         <div class="hanzi-xl tappable" id="iHz">${esc(w.hanzi)}</div>${tradChip(w.hanzi)}
         <div class="pinyin big">${esc(w.pinyin)}</div>
         <div class="en">${esc(w.en)}</div>
-        <div class="cardrow" style="justify-content:center"><button class="iconbtn" id="iS">🔊</button><button class="iconbtn" id="iSl">🐢</button></div>
+        <div class="cardrow" style="justify-content:center"><button class="iconbtn" id="iS" title="play">${icon("play", 26)}</button><button class="iconbtn" id="iSl" title="play slowly">${icon("turtle", 26)}</button></div>
         ${ex ? `<div class="intro-ex">${esc(ex.hanzi)}<br><span class="muted">${esc(ex.pinyin)} · ${esc(ex.en)}</span></div>` : ""}
       </div>
       <button class="btn big yellow" id="iGo">got it! →</button></div>`));
-    speak(w.hanzi);
-    document.getElementById("iHz").onclick = () => speak(w.hanzi);
-    document.getElementById("iS").onclick = () => speak(w.hanzi);
-    document.getElementById("iSl").onclick = () => speak(w.hanzi, 0.5);
+    speakWord(w);
+    document.getElementById("iHz").onclick = () => speakWord(w);
+    document.getElementById("iS").onclick = () => speakWord(w);
+    document.getElementById("iSl").onclick = () => speakWord(w, 0.5);
     document.getElementById("iGo").onclick = () => { SFX.tap(); srsAdd(w.id); s.next(); };
   },
 
@@ -332,7 +354,7 @@ const TASK_UI = {
     const opts = shuffle([w, ...others]);
     const ask = { meaning: "what does it mean?", pinyin: "how is it read?", reverse: "which one is “" + w.en + "”?", listen: "what do you hear? 👂" }[sub];
     const big = sub === "listen"
-      ? `<div class="listenbtns"><button class="iconbtn xl" id="qS">🔊</button><button class="iconbtn" id="qSl">🐢</button></div>`
+      ? `<div class="listenbtns"><button class="iconbtn xl" id="qS" title="play">${icon("play", 36)}</button><button class="iconbtn" id="qSl" title="play slowly">${icon("turtle", 26)}</button></div>`
       : sub === "reverse" ? `<div class="task-en">${esc(w.en)}</div>`
       : `<div class="hanzi-xl tappable" id="qHz">${esc(w.hanzi)}</div>`;
     const label = o => sub === "pinyin" ? o.pinyin : sub === "reverse" ? o.hanzi + '<span class="ch-pin">' + esc(o.pinyin) + "</span>" : sub === "listen" ? o.hanzi + '<span class="ch-pin">' + esc(o.en) + "</span>" : o.en;
@@ -340,18 +362,18 @@ const TASK_UI = {
       <div class="task-ask">${ask}</div>${big}
       <div class="choices">${opts.map((o, i) => `<button class="choice ${sub === "reverse" || sub === "listen" ? "hz" : ""}" data-i="${i}">${label(o)}</button>`).join("")}</div></div>`));
     if (sub === "listen") {
-      document.getElementById("qS").onclick = () => speak(w.hanzi);
-      document.getElementById("qSl").onclick = () => speak(w.hanzi, 0.5);
-      speak(w.hanzi);
+      document.getElementById("qS").onclick = () => speakWord(w);
+      document.getElementById("qSl").onclick = () => speakWord(w, 0.5);
+      speakWord(w);
     }
     const hz = document.getElementById("qHz");
-    if (hz) hz.onclick = () => speak(w.hanzi);
+    if (hz) hz.onclick = () => speakWord(w);
     document.querySelectorAll("#sBody .choice").forEach(b => b.onclick = () => {
       const o = opts[+b.dataset.i], right = o.hanzi === w.hanzi;
       b.classList.add(right ? "right" : "wrong");
       if (!right) document.querySelectorAll("#sBody .choice")[opts.indexOf(w)].classList.add("right");
       document.querySelectorAll("#sBody .choice").forEach(x => x.disabled = true);
-      if (sub !== "listen") speak(w.hanzi);
+      if (sub !== "listen") speakWord(w);
       right ? s.hit(w) : s.miss(`<b>${esc(w.hanzi)}</b> ${esc(w.pinyin)} = ${esc(w.en)}`);
     });
   },
@@ -360,11 +382,11 @@ const TASK_UI = {
     const w = task.w, answer = toneNumOf(w.pinyin);
     document.getElementById("sBody").append(el(`<div class="task">
       <div class="task-ask">which tone do you hear? 🎵</div>
-      <div class="listenbtns"><button class="iconbtn xl" id="tS">🔊</button></div>
+      <div class="listenbtns"><button class="iconbtn xl" id="tS" title="play">${icon("play", 36)}</button></div>
       <div class="choices">${[["1 ā high & flat", 1], ["2 á rising", 2], ["3 ǎ dip down-up", 3], ["4 à falling", 4]]
         .map(([txt, n]) => `<button class="choice" data-n="${n}">${txt}</button>`).join("")}</div></div>`));
-    document.getElementById("tS").onclick = () => speak(w.hanzi, 0.55);
-    speak(w.hanzi, 0.55);
+    document.getElementById("tS").onclick = () => speakWord(w, 0.55);
+    speakWord(w, 0.55);
     document.querySelectorAll("#sBody .choice").forEach(b => b.onclick = () => {
       const right = +b.dataset.n === answer;
       b.classList.add(right ? "right" : "wrong");
@@ -379,7 +401,7 @@ const TASK_UI = {
     const left = shuffle(words), right = shuffle(words);
     let sel = null, matched = 0, misses = 0;
     document.getElementById("sBody").append(el(`<div class="task">
-      <div class="task-ask">match the pairs! 🎴</div>
+      <div class="task-ask">match the pairs!</div>
       <div class="pairs">
         <div class="paircol">${left.map(w => `<button class="pairbtn hzp" data-h="${esc(w.hanzi)}">${esc(w.hanzi)}</button>`).join("")}</div>
         <div class="paircol">${right.map(w => `<button class="pairbtn" data-h="${esc(w.hanzi)}">${esc(w.en)}</button>`).join("")}</div>
@@ -388,7 +410,7 @@ const TASK_UI = {
       if (b.classList.contains("gone")) return;
       SFX.tap();
       const isHz = b.classList.contains("hzp");
-      if (isHz) speak(b.dataset.h);
+      if (isHz) speakWord(words.find(w => w.hanzi === b.dataset.h));
       if (!sel) { sel = b; b.classList.add("sel"); return; }
       if (sel === b) { b.classList.remove("sel"); sel = null; return; }
       const sameSide = sel.classList.contains("hzp") === isHz;
@@ -415,8 +437,8 @@ const TASK_UI = {
         <div class="hanzi-lg tappable" id="pHz">${esc(p.hanzi)}</div>${tradChip(p.hanzi)}
         <div class="pinyin big">${esc(p.pinyin)}</div>
         <div class="en">${esc(p.en)}</div>
-        ${p.note ? `<div class="note">💡 ${esc(p.note)}</div>` : ""}
-        <div class="cardrow" style="justify-content:center"><button class="iconbtn" id="pS">🔊</button><button class="iconbtn" id="pSl">🐢</button></div>
+        ${p.note ? `<div class="note">${icon("bulb", 15)} ${esc(p.note)}</div>` : ""}
+        <div class="cardrow" style="justify-content:center"><button class="iconbtn" id="pS" title="play">${icon("play", 26)}</button><button class="iconbtn" id="pSl" title="play slowly">${icon("turtle", 26)}</button></div>
       </div>
       <button class="btn big yellow" id="pGo">got it! →</button></div>`));
     speak(p.hanzi);
@@ -433,7 +455,7 @@ const TASK_UI = {
     const opts = shuffle([p, ...others]);
     document.getElementById("sBody").append(el(`<div class="task">
       <div class="task-ask">listen — what does it mean? 👂</div>
-      <div class="listenbtns"><button class="iconbtn xl" id="plS">🔊</button><button class="iconbtn" id="plSl">🐢</button></div>
+      <div class="listenbtns"><button class="iconbtn xl" id="plS" title="play">${icon("play", 36)}</button><button class="iconbtn" id="plSl" title="play slowly">${icon("turtle", 26)}</button></div>
       <div class="choices">${opts.map((o, i) => `<button class="choice" data-i="${i}">${esc(o.en)}</button>`).join("")}</div></div>`));
     document.getElementById("plS").onclick = () => speak(p.hanzi);
     document.getElementById("plSl").onclick = () => speak(p.hanzi, 0.5);
@@ -447,6 +469,35 @@ const TASK_UI = {
     });
   },
 
+  dcheck(task, s) {
+    const { line, prompt, answer, distractors } = task;
+    const choices = shuffle([answer, ...distractors]);
+    const card = el(`<div class="task">
+      <div class="task-ask">Dialogue comprehension</div>
+      <div class="task-en">${esc(prompt)}</div>
+      <div class="listenbtns">
+        <button class="iconbtn xl" data-play title="Play dialogue line">${icon("play", 36)}</button>
+        <button class="iconbtn" data-slow title="Play dialogue line slowly">${icon("turtle", 26)}</button>
+      </div>
+      <div class="choices">${choices.map((label, i) => `<button class="choice" data-i="${i}">${esc(label)}</button>`).join("")}</div>
+      </div>`);
+    document.getElementById("sBody").append(card);
+    card.querySelector("[data-play]").onclick = () => speak(line.hanzi);
+    card.querySelector("[data-slow]").onclick = () => speak(line.hanzi, 0.5);
+    speak(line.hanzi);
+    const buttons = [...card.querySelectorAll(".choice")];
+    buttons.forEach((button, i) => button.onclick = () => {
+      const right = choices[i] === answer;
+      buttons.forEach(choice => { choice.disabled = true; });
+      buttons[choices.indexOf(answer)].classList.add("right");
+      if (right) s.hit(null);
+      else {
+        button.classList.add("wrong");
+        s.miss(`<b>${esc(line.hanzi)}</b><br>${esc(line.en)}<br>${esc(answer)}`);
+      }
+    });
+  },
+
   build(task, s) {
     const p = task.p;
     const toks = tokenize(p.hanzi);
@@ -456,7 +507,7 @@ const TASK_UI = {
     document.getElementById("sBody").append(el(`<div class="task">
       <div class="task-ask">build the sentence! 🧩</div>
       <div class="task-en">“${esc(p.en)}”</div>
-      <div class="listenbtns"><button class="iconbtn" id="bS">🔊</button></div>
+      <div class="listenbtns"><button class="iconbtn" id="bS" title="play">${icon("play", 26)}</button></div>
       <div class="buildline wob" id="bLine"><span class="build-hint">tap the tiles ↓</span></div>
       <div class="bank" id="bBank">${bank.map((t, i) => `<button class="tile" data-i="${i}">${esc(t)}</button>`).join("")}</div>
       <button class="btn big blue" id="bCheck" disabled>check ✓</button></div>`));
@@ -492,28 +543,32 @@ const TASK_UI = {
     const p = task.p;
     document.getElementById("sBody").append(el(`<div class="task">
       <div class="task-ask">your turn — say it! 🎤</div>
+      ${task.cue ? `<button class="gex" id="skCue">${icon("play", 17)} ${esc(task.cue.hanzi)}<br>
+        <span class="muted">${esc(task.cue.en)}</span></button>` : ""}
       <div class="introcard wob">
         <div class="hanzi-lg tappable" id="skHz">${esc(p.hanzi)}</div>
         <div class="pinyin big">${esc(p.pinyin)}</div>
         <div class="en muted">${esc(p.en)}</div>
-        <div class="cardrow" style="justify-content:center"><button class="iconbtn" id="skS">🔊</button><button class="iconbtn" id="skSl">🐢</button></div>
+        <div class="cardrow" style="justify-content:center"><button class="iconbtn" id="skS" title="play">${icon("play", 26)}</button><button class="iconbtn" id="skSl" title="play slowly">${icon("turtle", 26)}</button></div>
       </div>
       <div id="skZone" class="center"></div>
       <button class="btn small ghost" id="skSkip">skip this one</button></div>`));
     speak(p.hanzi, 0.8);
+    const cue = document.getElementById("skCue");
+    if (cue) cue.onclick = () => speak(task.cue.hanzi);
     document.getElementById("skHz").onclick = () => speak(p.hanzi);
     document.getElementById("skS").onclick = () => speak(p.hanzi);
     document.getElementById("skSl").onclick = () => speak(p.hanzi, 0.5);
     document.getElementById("skSkip").onclick = () => s.next();
     const zone = document.getElementById("skZone");
     if (SR && window.isSecureContext && S.speakingOn !== false) {
-      zone.append(el(`<div class="miczone"><button class="mic" id="skMic">🎤</button><div class="heard" id="skHeard"></div>
-        <button class="btn small ghost" id="skNoSpeak" style="margin-top:8px">🙊 not right now — skip speaking</button></div>`));
+      zone.append(el(`<div class="miczone"><button class="mic" id="skMic" title="speak">${icon("mic", 32)}</button><div class="heard" id="skHeard"></div>
+        <button class="btn small ghost" id="skNoSpeak" style="margin-top:8px">${icon("micOff", 17)} not right now — skip speaking</button></div>`));
       const mic = document.getElementById("skMic"), heard = document.getElementById("skHeard");
       document.getElementById("skNoSpeak").onclick = () => { S.speakingOn = false; save(); shadowFallback(); };
       mic.onclick = async () => {
         try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); st.getTracks().forEach(t => t.stop()); }
-        catch { toast("🎤 mic is blocked — tap the icon in the address bar and allow it"); return; }
+        catch { toast("🎤 mic is blocked — you can still speak along"); shadowFallback(); return; }
         const r = new SR(); r.lang = "zh-CN"; r.maxAlternatives = 3;
         let got = false;
         SFX.tap(); mic.classList.add("listening"); heard.textContent = "listening — say it now!";
@@ -538,7 +593,7 @@ const TASK_UI = {
           heard.textContent = "heard: " + alts[0];
           S.stats.spoken++; save();
           mic.classList.remove("listening");
-          hit ? s.hit(null) : s.miss(`listen 🐢 and try once more — or skip, no pressure!`);
+          hit ? s.hit(null) : s.miss(`play it slowly and try once more — or skip, no pressure!`);
         };
         r.onerror = e => {
           if (got) return;
@@ -548,7 +603,7 @@ const TASK_UI = {
           // give up on real mic checking when the mic access itself is broken.
           const fatal = e && (e.error === "not-allowed" || e.error === "service-not-allowed" || e.error === "audio-capture");
           if (fatal) {
-            missCue("mic access isn't working here — 🐢 shadow it out loud and tap 'said it'");
+            missCue("mic access isn't working here — play it slowly and shadow it out loud and tap 'said it'");
             setTimeout(shadowFallback, 350); // let the shake/sound land before the UI swaps
           } else if (e && e.error === "no-speech") {
             missCue("didn't hear anything — tap the mic and try again!");
@@ -563,8 +618,8 @@ const TASK_UI = {
     function shadowFallback() {
       if (document.getElementById("skSaid")) return;
       zone.innerHTML = "";
-      zone.append(el(`<div class="miczone"><div class="muted" style="margin:6px 0">no mic check here — play 🐢, repeat out loud 2×${S.speakingOn === false ? "<br>(speaking practice is off — switch it back on any time from your profile)" : ""}</div>
-        <button class="btn pink" id="skSaid">said it! 🌸</button></div>`));
+      zone.append(el(`<div class="miczone"><div class="muted" style="margin:6px 0">no mic check here — play it slowly, repeat out loud 2×${S.speakingOn === false ? "<br>(speaking practice is off — switch it back on any time from your profile)" : ""}</div>
+        <button class="btn pink" id="skSaid">said it!</button></div>`));
       document.getElementById("skSaid").onclick = () => { S.stats.spoken++; save(); s.hit(null); };
     }
   },
@@ -611,7 +666,8 @@ const TASK_UI = {
     };
     document.querySelectorAll("#gBank .tile").forEach(b => b.onclick = () => {
       if (b.classList.contains("used")) return;
-      SFX.tap(); speak(bank[+b.dataset.i]);
+      SFX.tap();
+      if (x.playTiles !== false) speak(bank[+b.dataset.i]);
       b.classList.add("used");
       chosen.push({ t: bank[+b.dataset.i], i: +b.dataset.i });
       redraw();
@@ -629,7 +685,7 @@ const TASK_UI = {
 function startNode(node, backTo, extra) {
   const host = node.host || (S.theme === "doraemon" ? "hachiware" : "chiikawa");
   if (node.kind === "words") {
-    runSession({ title: node.title, tasks: wordTasks(node.words, node.unitWords || node.words), nodeId: node.id, kind: "lesson", host, backTo, ...extra });
+    runSession({ title: node.title, tasks: wordTasks(node.words, node.unitWords || node.words, node.examples), nodeId: node.id, kind: "lesson", host, backTo, ...extra });
   } else if (node.kind === "phrases") {
     runSession({ title: node.title, tasks: phraseTasks(node.phrases), nodeId: node.id, kind: "lesson", host, backTo, ...extra });
   } else if (node.kind === "story") {
@@ -641,6 +697,10 @@ function startNode(node, backTo, extra) {
       shuffle(g.exercises || []).slice(0, 2).forEach(x => tasks.push({ t: "gbuild", x, hint: g.title }));
     });
     runSession({ title: node.title, tasks, nodeId: node.id, kind: "lesson", host, backTo, ...extra });
+  } else if (node.kind === "speaking") {
+    const { turns, learner } = node.dialogue;
+    const tasks = turns.flatMap((p, i) => p.who === learner ? [{ t: "speak", p, cue: turns[i - 1] }] : []);
+    runSession({ title: node.title, tasks, nodeId: node.id, kind: "speaking", host, backTo, ...extra });
   } else if (node.kind === "exam") {
     const tasks = node.unit.grammar
       ? shuffle(node.unit.grammar.flatMap(g => (g.exercises || []).map(x => ({ t: "gbuild", x })))).slice(0, 12)
@@ -660,6 +720,7 @@ function runStory(node, backTo) {
   const tray = el(`<div class="chattray"></div>`);
   view.append(wrap, tray);
   let alive = true;
+  window.__yahaKillSession = () => { alive = false; };
   document.getElementById("stQuit").onclick = () => { alive = false; speechSynthesis && speechSynthesis.cancel(); (backTo || renderPath)(); };
   let i = 0, right = 0, asked = 0;
   const step = () => {
@@ -708,7 +769,7 @@ function runStory(node, backTo) {
     tray.append(el(`<div class="sess-done" style="padding:12px">
       ${sclip ? `<div class="done-clip">${sclip}</div>` : `<div class="done-mascot bounce">${art(node.host || "hachiware", "cheer", 90)}</div>`}
       <div class="done-stars">${[1, 2, 3].map(n => `<span class="star ${n <= stars ? "on" : ""}">★</span>`).join("")}</div>
-      <h3>story done! 📖✨</h3>
+      <h3 style="display:flex;align-items:center;gap:6px">${icon("book", 18)} story done!</h3>
       <button class="btn yellow" id="stOn">continue →</button></div>`));
     document.getElementById("stOn").onclick = () => { speechSynthesis && speechSynthesis.cancel(); (backTo || renderPath)(); };
   };

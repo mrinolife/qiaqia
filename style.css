@@ -192,8 +192,15 @@ h2 { font-size: 1.25rem; }
   display: flex; align-items: center; justify-content: space-between;
 }
 #brand { display: flex; align-items: center; gap: 8px; }
+.topbar-controls { display: flex; gap: 6px; align-items: center; }
+@media (max-width: 430px) {
+  #topbarInner { flex-wrap: wrap; gap: 8px; }
+  .topbar-controls { flex: 1 0 100%; justify-content: space-between; }
+  .topbar-controls .iconbtn { min-width: 44px; min-height: 44px; }
+}
+
 .brand-mascot svg, .brand-mascot img { display: block; }
-.brand-name { font-weight: 800; font-size: 1.05rem; letter-spacing: .01em; }
+.brand-name { font-weight: 800; font-size: 1.05rem; letter-spacing: .01em; white-space: nowrap; }
 .brand-cn { color: var(--rose); }
 .chip {
   display: inline-flex; align-items: center; gap: 4px;
@@ -242,6 +249,33 @@ button.chip-due { background: var(--pink); animation: nudge 2.4s ease-in-out 3; 
 .iconbtn.xl { width: 72px; height: 72px; font-size: 1.9rem; background: var(--blue); }
 .iconbtn.spin-refresh { animation: refresh-spin .6s linear infinite; }
 @keyframes refresh-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* ---------- ink icons ----------
+   One stroke system for every piece of interface chrome. Emoji were doing this
+   job before; they arrive in the OS's own house style at a weight nothing else
+   here shares, and iPhone and desktop draw them differently, so the app was a
+   different design per platform. These inherit currentColor, which is why the
+   per-tab active colours and the Doraemon palette swap keep working untouched. */
+.ic {
+  display: inline-block; vertical-align: -.18em;
+  fill: none; stroke: currentColor;
+  stroke-linecap: round; stroke-linejoin: round;
+  overflow: visible; flex: none;
+}
+/* One optical weight for the whole set. Without non-scaling-stroke the same
+   24-unit viewBox drawn at 14px and at 30px yields visibly different line
+   weights, which reads as two icon families on one screen. Pinned to 2.4 so an
+   icon sits at the same ink weight as the 2.5px button/card outlines and the
+   character art it lives beside. */
+.ic path, .ic circle { vector-effect: non-scaling-stroke; }
+.ic { stroke-width: 2.4; }
+.ic.ic-s { stroke-width: 2; }
+.ic .d { fill: currentColor; stroke: none; }
+/* nothing in this app is square — the whole glyph sits slightly off-axis, same
+   as the wobbly borders and the washi tape */
+.ic > g { transform: rotate(-2deg); transform-origin: 12px 12px; }
+.iconbtn .ic, .tab .ic { vertical-align: 0; }
+.chip .ic { vertical-align: -.2em; }
 
 /* ---------- cards & text ---------- */
 .card { padding: 14px; margin: 8px 0; }
@@ -772,14 +806,16 @@ button.chip-due { background: var(--pink); animation: nudge 2.4s ease-in-out 3; 
   padding: 4px 2px; border-radius: 16px;
   transition: transform .1s;
 }
-.tab span { font-size: 1.35rem; line-height: 1.15; filter: grayscale(.6) opacity(.7); transition: filter .15s, transform .15s; }
+.tab span { display: flex; line-height: 1.15; opacity: .55; transition: opacity .15s, transform .15s; }
+.tab span .ic { width: 25px; height: 25px; }
 .tab.active { color: var(--ink); background: linear-gradient(180deg, #f4e5c0, #eeda9f); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .6), 0 2px 0 rgba(123, 95, 60, .3); }
 .tab[data-tab="home"].active    { color: var(--blue-deep); }
 .tab[data-tab="cards"].active   { color: var(--rose); }
 .tab[data-tab="quiz"].active    { color: #a86e0c; }
 .tab[data-tab="phrases"].active { color: #4a9d63; }
 .tab[data-tab="talk"].active    { color: var(--teal-deep); }
-.tab.active span { filter: none; transform: scale(1.12) translateY(-1px); }
+.tab.active span { opacity: 1; transform: scale(1.1) translateY(-1px); }
+.tab.active span .ic { stroke-width: 2.9; }
 .tab:active { transform: scale(.92); }
 
 /* ---------- toast & confetti & overlays ---------- */
@@ -1022,7 +1058,7 @@ button.chip-due { background: var(--pink); animation: nudge 2.4s ease-in-out 3; 
   .iconbtn.xl { width: 90px; height: 90px; font-size: 2.37rem; }
   .chip { padding: 4px 13px; font-size: 1rem; }
   #tabs .tab { max-width: 120px; font-size: .85rem; }
-  #tabs .tab span { font-size: 1.69rem; }
+  #tabs .tab span .ic { width: 30px; height: 30px; }
   .lesson { padding: 13px 18px; }
   .lemoji { width: 58px; height: 58px; font-size: 1.63rem; }
   .lic-photo { width: 140px; height: 140px; }
@@ -1118,12 +1154,13 @@ button.chip-due { background: var(--pink); animation: nudge 2.4s ease-in-out 3; 
     border-radius: var(--wob-r); box-shadow: none;
     text-align: left; color: var(--ink-soft); transition: background .12s, border-color .12s;
   }
-  #sideNav .tab span { font-size: 1.3rem; filter: grayscale(.5) opacity(.75); transition: filter .12s; }
+  #sideNav .tab span { display: flex; opacity: .6; transition: opacity .12s; }
+  #sideNav .tab span .ic { width: 23px; height: 23px; }
   #sideNav .tab:hover:not(.active) { background: rgba(74, 63, 53, .05); }
   #sideNav .tab.active {
     background: var(--card); border-color: var(--ink); box-shadow: var(--shadow); color: var(--ink);
   }
-  #sideNav .tab.active span { filter: none; }
+  #sideNav .tab.active span { opacity: 1; }
   #sideNav .tab:active { transform: none; }
 
   #sideStats {

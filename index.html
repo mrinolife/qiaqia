@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>YaHa 呀哈 · Chinese for the Trip</title>
+<title>YaHa 呀哈 · HSK 2 (3.0)</title>
 <meta name="theme-color" content="#fff7ec">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -19,37 +19,37 @@
   <div id="topbarInner">
     <div id="brand">
       <span class="brand-mascot" id="brandMascot"></span>
-      <button id="themeToggle" class="iconbtn" title="switch world" style="width:28px;height:28px;font-size:.85rem">🐱</button>
+      <button id="themeToggle" class="iconbtn" title="switch world" style="width:28px;height:28px"><span data-ic="cat" data-ic-size="15"></span></button>
       <span class="brand-name">YaHa <span class="brand-cn">呀哈</span></span>
     </div>
-    <div style="display:flex;gap:8px;align-items:center">
-      <button id="dictBtn" class="iconbtn" title="dictionary" style="width:34px;height:34px">🔍</button>
-      <button id="refreshBtn" class="iconbtn" title="get the latest update" style="width:34px;height:34px">🔄</button>
+    <div class="topbar-controls">
+      <button id="dictBtn" class="iconbtn" title="dictionary" style="width:34px;height:34px"><span data-ic="search" data-ic-size="19"></span></button>
+      <button id="refreshBtn" class="iconbtn" title="get the latest update" style="width:34px;height:34px"><span data-ic="refresh" data-ic-size="19"></span></button>
       <button id="pinBtn" class="iconbtn" title="show/hide pinyin" style="width:34px;height:34px;font-size:.8rem;font-weight:800">拼</button>
-      <div id="streakChip" class="chip" title="day streak">🔥 <b id="streakN">0</b></div>
-      <button id="profileBtn" class="iconbtn" title="Rachel's page" style="width:34px;height:34px">🌸</button>
+      <div id="streakChip" class="chip" title="day streak"><span data-ic="flame" data-ic-size="15"></span> <b id="streakN">0</b></div>
+      <button id="profileBtn" class="iconbtn" title="Rachel's page" style="width:34px;height:34px"><span data-ic="bloom" data-ic-size="19"></span></button>
     </div>
   </div>
 </header>
 
 <div id="appShell">
   <nav id="sideNav">
-    <button data-tab="home"    class="tab active"><span>🗺️</span>Path</button>
-    <button data-tab="cards"   class="tab"><span>🎴</span>Review</button>
-    <button data-tab="quiz"    class="tab"><span>⭐</span>Practice</button>
-    <button data-tab="phrases" class="tab"><span>🧳</span>Travel</button>
-    <button data-tab="talk"    class="tab"><span>💬</span>Talk</button>
+    <button data-tab="home"    class="tab active"><span data-ic="map"></span>Path</button>
+    <button data-tab="cards"   class="tab"><span data-ic="cards"></span>Review</button>
+    <button data-tab="quiz"    class="tab"><span data-ic="star"></span>Practice</button>
+    <button data-tab="phrases" class="tab"><span data-ic="case"></span>Phrases</button>
+    <button data-tab="talk"    class="tab"><span data-ic="talk"></span>Talk</button>
   </nav>
   <main id="view"></main>
   <aside id="sideStats"></aside>
 </div>
 
 <nav id="tabs">
-  <button data-tab="home"    class="tab active"><span>🗺️</span>Path</button>
-  <button data-tab="cards"   class="tab"><span>🎴</span>Review</button>
-  <button data-tab="quiz"    class="tab"><span>⭐</span>Practice</button>
-  <button data-tab="phrases" class="tab"><span>🧳</span>Travel</button>
-  <button data-tab="talk"    class="tab"><span>💬</span>Talk</button>
+  <button data-tab="home"    class="tab active"><span data-ic="map"></span>Path</button>
+  <button data-tab="cards"   class="tab"><span data-ic="cards"></span>Review</button>
+  <button data-tab="quiz"    class="tab"><span data-ic="star"></span>Practice</button>
+  <button data-tab="phrases" class="tab"><span data-ic="case"></span>Phrases</button>
+  <button data-tab="talk"    class="tab"><span data-ic="talk"></span>Talk</button>
 </nav>
 
 <div id="toast"></div>
@@ -60,6 +60,7 @@
 <script src="hsk2x.js"></script>
 <script src="taiwan.js"></script>
 <script src="chats.js"></script>
+<script src="mainland.js"></script>
 <script src="trad.js"></script>
 <script src="strokes.js"></script>
 <script src="vendor-hanzi-writer.js"></script>
