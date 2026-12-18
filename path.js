@@ -221,6 +221,7 @@ function renderFocusedPath() {
   const due = dueCards().length;
   const learned = learnedWordCount();
   const data = window.QQLearning?.summary || {};
+  const streakStart = data.learner?.streak_started_on || DEFAULT_TRIP;
   const serverRec = data.recommendation;
   const rec = PRIVATE_MODE && serverRec && (data.learner?.exam_version === "2.0") ? serverRec : (due || weakWords().length ? {kind:"review", reason:due?"Ôn các từ đến hạn trước khi học từ mới.":"Luyện lại những từ bạn hay nhầm."} : null);
   const next = rec?.reason || "Luyện một nhóm từ trong đề thi HSK 3 (2.0).";
@@ -231,6 +232,7 @@ function renderFocusedPath() {
     <progress class="vi-progress-bar" value="${learned}" max="${courseWordTotal()}" aria-label="Tiến độ từ vựng"></progress>
     <div><b>Hôm nay</b><span>${due} thẻ đến hạn</span></div>
     <div><b>Mục tiêu</b><span>HSK 3 (2.0)</span></div>
+    <div class="vi-trip-streak"><b>🔥 ${tripStreakDays(streakStart)} ngày</b><span>Chuỗi từ chuyến Đài Loan · ${esc(streakStart.split("-").reverse().join("/"))}</span></div>
   </section><section class="vi-focus-hero card wob">
     <div class="vi-focus-mascot">${mascot}</div>
     <div class="muted small">HSK 3 (2.0) · Qia Qia</div>

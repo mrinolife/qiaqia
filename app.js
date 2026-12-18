@@ -110,6 +110,12 @@ window.addEventListener("pageshow", e => { if (e.persisted) resyncFromStorage();
 window.addEventListener("focus", resyncFromStorage);
 window.addEventListener("storage", e => { if (e.key === (PRIVATE_MODE ? PRIVATE_STORAGE_KEY : stateKey(activeProfileName()))) resyncFromStorage(); });
 function today() { return new Date().toISOString().slice(0, 10); }
+// The learner's trip anniversary counts calendar days in the current local timezone.
+function tripStreakDays(startDate, now = new Date()) {
+  const localDay = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.max(0, Math.floor((localDay - Date.parse(startDate)) / 864e5) + 1);
+}
+
 /* streak milestone toasts — big named days get their own line, everything
    else in between still gets a bit of rotating flavor instead of silence */
 const STREAK_MILESTONES = {
