@@ -1,8 +1,8 @@
 /* yaha sw — stale-while-revalidate: instant load from cache offline.
    Silently refetches in the background so the next open gets updates.
    No version bumps or reinstalls needed when files change on the server. */
-const CACHE = "yaha-v23";
-importScripts("mainland.js");
+const CACHE = "yaha-v25";
+importScripts("mainland.js", "hsk20-exam.js");
 /* Opportunistically-fetched media (1300+ audio clips, character art, show GIFs)
    lives in its OWN unversioned cache. It used to share the versioned shell
    cache, so every version bump deleted ~38MB the user had already downloaded
@@ -15,7 +15,7 @@ const MEDIA_RE = /\.(mp3|gif|png|jpe?g|webp|woff2?)(\?|$)/i;
    voice-cloned takes were unintelligible), so drop them on activate. */
 const MEDIA_STALE_RE = /\/audio\/cast\//i;
 const ASSETS = ["./", "index.html", "style.css", "app.js", "engine.js", "path.js",
-                "data.js", "hsk2.js", "hsk2x.js", "taiwan.js", "chats.js", "mainland.js",
+                "learning-sync.js", "hsk20-exam.js", "data.js", "hsk2.js", "hsk2x.js", "taiwan.js", "chats.js", "mainland.js",
                 "trad.js", "strokes.js", "vendor-hanzi-writer.js", "manifest.webmanifest",
                 "icon-180.png", "icon-512.png", "icon-512-maskable.png", "audio/index.json", "audio/cast/index.json",
                 "chars/manifest.json", "chars/chiikawa.png", "chars/hachiware.png", "chars/usagi.png", "chars/momonga.png", "chars/rakko.png", "chars/kurimanju.png", "chars/shisa.png", "chars/yoroi.png", "chars/kani.png", "chars/chimera.png",
@@ -25,8 +25,9 @@ self.addEventListener("install", e => {
     const shell = await caches.open(CACHE);
     await shell.addAll(ASSETS);
     const index = await (await shell.match("audio/index.json")).json();
-    const clips = new Set(YAHA_MAINLAND_AUDIO.map(text => index[text]));
-    if (clips.has(undefined)) throw new Error("Missing HSK 2 audio in the index");
+    const courseAudio = YAHA_MAINLAND_AUDIO.concat(YAHA_HSK20_VOCAB.map(word => word.audioText || word.hanzi));
+    const clips = new Set(courseAudio.map(text => index[text]));
+    if (clips.has(undefined)) throw new Error("Missing course audio in the index");
     await shell.addAll([...clips].map(file => "audio/" + file));
     await self.skipWaiting();
   })());

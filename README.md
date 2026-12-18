@@ -1,3 +1,11 @@
+# YaHa HSK exam practice
+
+The current default course covers the 600 legacy HSK 3 (2.0) syllabus entries, with separate vocabulary and review checks, Mandarin audio, stroke-order practice, and original sentence-order drills. The 33 HSK 2 (3.0) conversational scenarios and previous course remain selectable in Profile.
+
+The legacy vocabulary data and source English glosses are adapted from the [HSK Vocabulary Dataset](https://github.com/marpalo/hsk-vocabulary-dataset) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [official legacy HSK 3 sample paper](https://old.chinesetest.cn/userfiles/file/HSK/level3/H31001.pdf) for the test format.
+
+---
+
 # YaHa 呀哈 🌸 — Chinese for the Trip
 
 Chiikawa-themed HSK 1 Chinese learning PWA, built for a first trip to Taiwan.

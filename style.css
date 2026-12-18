@@ -958,6 +958,8 @@ button.chip-due { background: var(--pink); animation: nudge 2.4s ease-in-out 3; 
 }
 .hide-pinyin .pinyin:not(button *) { cursor: pointer; }
 .hide-pinyin .pinyin.reveal, .hide-pinyin .ch-pin.reveal { filter: none; opacity: 1; }
+.learning-recommendation,.learning-connect{margin:14px auto;padding:14px;max-width:560px;text-align:left}
+.learning-recommendation h3,.learning-connect h3{margin:5px 0}.learning-recommendation p,.learning-connect p{margin:4px 0 10px}
 #pinBtn.off { background: var(--paper2); color: var(--ink-soft); text-decoration: line-through; }
 
 /* ---------- grammar tasks ---------- */

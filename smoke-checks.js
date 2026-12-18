@@ -168,8 +168,13 @@
     const out = [];
     const ok = (c, m) => out.push((c ? "PASS " : "FAIL ") + m);
     try {
+      const exam = window.ALL_NODES;
+      ok(isExamCourse() && HSK20_VOCAB.length === 600 && exam.length === hsk20Units.length * 2, "legacy HSK 3 (2.0) exam course opens by default");
+      ok(hsk20Units.every(u => u.nodes.map(n => n.kind).join(",") === "words,exam" && u.words.every(w => vocabById(w.id) === w)), "legacy HSK3 vocabulary packs and checks resolve");
+      ok(YAHA_HSK20_WRITING.length === 12, "original sentence-order drills available");
+      S.course = "mainland"; renderPath(false);
       const mainland = window.ALL_NODES;
-      ok(isMainlandCourse() && mainland.length === 60, "mainland course opens by default");
+      ok(isMainlandCourse() && mainland.length === 165 && MAINLAND_VOCAB.length === 200, "mainland course opens by default");
       ok(mainlandUnits.every(u => u.nodes.map(n => n.kind).join(",") === "words,grammar,story,exam,speaking"),
         "each mainland scenario has all five lesson stages");
       ok(mainlandUnits.every(u => u.words.every(w => vocabById(w.id) === w) &&

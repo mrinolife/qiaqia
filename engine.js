@@ -97,6 +97,7 @@ function srsTouch(id, right) {
   // SRS_STEPS[0] unreachable dead code and let a missed word vanish for a day.
   c.box = right ? Math.min(SRS_STEPS.length - 1, (c.box || 0) + 1) : 0;
   c.due = Date.now() + SRS_STEPS[c.box];
+  c.reviewed_at = Date.now();
   S.srs[id] = c; save();
 }
 function srsAdd(id) {

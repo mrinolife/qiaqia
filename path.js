@@ -162,7 +162,15 @@ const mainlandUnits = MAINLAND.map(unit => {
     ],
   };
 });
-function activeUnits() { return isMainlandCourse() ? mainlandUnits : UNITS.filter(u => u.lvl !== 2 || S.hsk2Open); }
+const hsk20Units = (window.YAHA_HSK20_UNITS || []).map(unit => {
+  const words = unit.words || [];
+  const base = { title: unit.title, host: unit.host || "usagi", topic: unit.topic, level: unit.level };
+  return { ...unit, words, nodes: [
+    { ...base, id: unit.id + "-words", kind: "words", label: "词", words, unitWords: words },
+    { ...base, id: unit.id + "-check", kind: "exam", label: "试", unit: { words, phrases: [] }, title: unit.title + " · exam" },
+  ] };
+}).sort((a, b) => Number(b.level || 0) - Number(a.level || 0));
+function activeUnits() { return isExamCourse() ? hsk20Units : isMainlandCourse() ? mainlandUnits : UNITS.filter(u => u.lvl !== 2 || S.hsk2Open); }
 function allNodes() { return activeUnits().flatMap(u => u.nodes.map(n => ({ ...n, unitRef: u }))); }
 // live getter keeps external references (tests, console) working
 Object.defineProperty(window, "ALL_NODES", { get: allNodes });
@@ -179,7 +187,7 @@ function currentNodeIdx(nodes) {
   return i === -1 ? nodes.length - 1 : i;
 }
 function learnedWordCount() {
-  if (isMainlandCourse()) return MAINLAND_VOCAB.filter(w => S.srs[w.id]).length;
+  if (isExamCourse() || isMainlandCourse()) return activeCourseVocab().filter(w => S.srs[w.id]).length;
   const ids = new Set();
   activeUnits().forEach(u => u.nodes.forEach(n => {
     if (n.kind === "words" && nodeStars(n.id)) n.words.forEach(w => ids.add(w.id));
@@ -187,7 +195,7 @@ function learnedWordCount() {
   return ids.size;
 }
 function courseWordTotal() {
-  return isMainlandCourse() ? MAINLAND_VOCAB.length : D.vocab.length + (S.hsk2Open ? (window.YAHA_HSK2 || []).length : 0);
+  return isExamCourse() || isMainlandCourse() ? activeCourseVocab().length : D.vocab.length + (S.hsk2Open ? (window.YAHA_HSK2 || []).length : 0);
 }
 
 /* ---------- trip countdown ---------- */
@@ -224,14 +232,15 @@ function renderPath(autoScroll = true) {
       <div class="hero-bubble wob">${esc(line)}</div>
       <div class="hero-chips">
         <span class="chip">${icon("medal", 15)} LV${levelInfo(S.xp).lv}</span>
-        <span class="chip ${todayXP() >= DAY_GOAL ? "chip-done" : ""}">${icon("spark", 15)} ${Math.min(todayXP(), DAY_GOAL)}/${DAY_GOAL} today</span>
-        ${isMainlandCourse() ? `<span class="chip">${icon("book", 15)} HSK 2 (3.0)</span><button class="chip" id="heroPinyin">Pinyin</button>` : `<span class="chip">${icon("plane", 15)} ${tripDays()}d to Taiwan</span>`}
-        <span class="chip">${icon("book", 15)} ${learned}/${courseWordTotal()} words</span>
+        <span class="chip ${todayXP() >= DAY_GOAL ? "chip-done" : ""}">${icon("spark", 15)} ${Math.min(todayXP(), DAY_GOAL)}/${DAY_GOAL} ${PRIVATE_MODE?"hôm nay":"today"}</span>
+        ${isExamCourse() ? `<span class="chip">${icon("book", 15)} HSK 3 (2.0) exam</span>` : isMainlandCourse() ? `<span class="chip">${icon("book", 15)} HSK 2 (3.0)</span><button class="chip" id="heroPinyin">Pinyin</button>` : `<span class="chip">${icon("plane", 15)} ${tripDays()}d to Taiwan</span>`}
+        <span class="chip">${icon("book", 15)} ${learned}/${courseWordTotal()} ${PRIVATE_MODE?"mục từ":"words"}</span>
         ${due ? `<button class="chip chip-due" id="heroDue">${icon("cards", 16)} ${due} due</button>` : ""}
       </div>
-      <button class="btn big pink" id="heroGo">${startIcon} ${nodeStars(cur.id) ? "keep going" : curIdx === 0 ? "start your journey!" : "continue"} · ${esc(cur.unitRef.title.split(" ").slice(1).join(" ") || cur.unitRef.title)}${isMainlandCourse() ? " · " + nodeKindLabel(cur.kind) : ""}</button>
+      <button class="btn big pink" id="heroGo">${startIcon} ${PRIVATE_MODE ? (curIdx===0?"Bắt đầu":"Tiếp tục") : (nodeStars(cur.id) ? "keep going" : curIdx === 0 ? "start your journey!" : "continue")} · ${esc(isExamCourse()?cur.unitRef.title:cur.unitRef.title.split(" ").slice(1).join(" ") || cur.unitRef.title)}${isExamCourse() || isMainlandCourse() ? " · " + nodeKindLabel(cur.kind) : ""}</button>
     </div>`));
   document.getElementById("heroGo").onclick = () => startNode(cur, renderPath);
+  if (window.QQ_PRIVATE_MODE && window.QQLearning) renderLearningRecommendation();
   const hp = document.getElementById("heroPinyin");
   if (hp) hp.onclick = renderMainlandPinyin;
   const hd = document.getElementById("heroDue");
@@ -385,7 +394,7 @@ function renderPath(autoScroll = true) {
     });
     map.append(group);
   });
-  if (!isMainlandCourse() && (window.YAHA_HSK2 || []).length && !S.hsk2Open) {
+  if (!isExamCourse() && !isMainlandCourse() && (window.YAHA_HSK2 || []).length && !S.hsk2Open) {
     const gate = el(`<div class="unit-banner wob" style="background:var(--yellow)">
         <span class="unit-host">${art("rakko", "think", 46)}</span>
         <span class="unit-name">🔓 <b>HSK 2 · the next level</b><br>
@@ -393,7 +402,7 @@ function renderPath(autoScroll = true) {
         <button class="btn small pink" id="hsk2Go">open</button></div>`);
     gate.querySelector("#hsk2Go").onclick = () => { S.hsk2Open = true; save(); confetti(); SFX.fanfare(); toast("HSK 2 unlocked!! 加油!! 🎉"); renderPath(false); };
     map.append(gate);
-  } else if (!isMainlandCourse() && S.hsk2Open) {
+  } else if (!isExamCourse() && !isMainlandCourse() && S.hsk2Open) {
     const off = el(`<button class="btn small ghost" style="margin:6px auto;display:block;position:relative;z-index:1">fold HSK 2 away for now</button>`);
     off.onclick = () => { S.hsk2Open = false; save(); renderPath(false); };
     map.append(off);
@@ -402,7 +411,7 @@ function renderPath(autoScroll = true) {
       <div class="polaroid">
         <div class="bob">${art("chiikawa", "cheer", 54)}${isDoraemon ? art("hachiware", "cheer", 76) + art("usagi", "cheer", 54) : art("usagi", "cheer", 76) + art("hachiware", "cheer", 54)}</div>
       </div>
-      <div class="polaroid-caption muted">${isMainlandCourse() ? "继续练习！Keep practicing!" : "台湾见! see you in Taiwan! 🇹🇼"}</div></div>`));
+      <div class="polaroid-caption muted">${isExamCourse() ? "备考加油！Keep preparing!" : isMainlandCourse() ? "继续练习！Keep practicing!" : "台湾见! see you in Taiwan! 🇹🇼"}</div></div>`));
   view.append(map);
 
   // scroll the current node into view (below the hero card)
@@ -428,6 +437,39 @@ function renderPath(autoScroll = true) {
   });
 }
 
+function renderLearningRecommendation() {
+  const data = window.QQLearning && window.QQLearning.summary;
+  if (data && data.error === "access_ended") {
+    const ended = el(`<section class="card wob learning-recommendation" lang="vi">
+      <h3>Phiên Usagi đã hết hạn</h3>
+      <p>Hãy mở lại Qia Qia từ hồ sơ Usagi của bạn.</p><a class="btn small blue" href="/?study=1">Mở Usagi</a>
+    </section>`);
+    view.replaceChildren(ended);
+    document.querySelectorAll("#topbar button, #tabs button, #sideNav button").forEach(button => { if (button.id !== "refreshBtn") button.disabled = true; });
+    return;
+  }
+  const rec = data && data.recommendation;
+  if (!rec || document.querySelector(".learning-recommendation")) return;
+  const focusLabels={travel:"du lịch",directions:"hỏi đường",shopping:"mua sắm",food:"ăn uống",school:"học tập",family:"gia đình",health:"sức khỏe",routine:"sinh hoạt",hobbies:"sở thích",work:"công việc",technology:"công nghệ",social:"giao tiếp",tones:"thanh điệu",listening:"nghe",reading:"đọc",writing:"viết",speaking:"nói",grammar:"ngữ pháp",vocabulary:"từ vựng"};
+  const focusText=(data.learner?.focus||[]).map(item=>focusLabels[item]||item).join(", ")||"tùy bài";
+  const card = el(`<section class="card wob learning-recommendation" lang="vi">
+    <div class="muted small">Gợi ý của Usagi</div>
+    <div class="muted small">Cấp độ: ${esc(data.learner?.level ? "HSK " + data.learner.level : data.learner?.suggested_level ? "gợi ý HSK " + data.learner.suggested_level : "chưa xác định")} · Mục tiêu: ${esc(data.learner?.target_level?"HSK "+data.learner.target_level+" ("+data.learner.exam_version+")":"chưa chọn")} · Trọng tâm: ${esc(focusText)}</div>
+    <h3>${rec.kind === "review" ? "Ôn lại phần đang yếu" : rec.kind === "placement" ? "Xác định cấp độ trước" : "Bài tiếp theo phù hợp"}</h3>
+    <p>${esc(rec.node_title ? rec.node_title + " · " + rec.reason : rec.reason || "Mình sẽ chọn bài dựa trên phần bạn đã luyện.")}</p>
+    <button class="btn small blue" id="learningRecommendationGo">Bắt đầu</button> <a class="btn small ghost" href="/?study=1">Học với Usagi</a>
+  </section>`);
+  view.insertBefore(card, view.querySelector(".path-map") || view.firstChild);
+  card.querySelector("#learningRecommendationGo").onclick = () => {
+    if (rec.kind === "review") { if (dueCards().length) startReview(renderPath); else if (rec.node_id) go("cards"); else location.href="/?study=1"; }
+    else if (rec.node_id) {
+      const node = allNodes().find(item => item.id === rec.node_id);
+      if (node) startNode(node, renderPath);
+      else go("home");
+    } else location.href="/?study=1";
+  };
+}
+
 function renderMainlandPinyin() {
   view.innerHTML = "";
   view.append(el(`<div class="backrow"><button class="iconbtn" id="pinyinBack" aria-label="Back to course">←</button>
@@ -447,7 +489,7 @@ function renderMainlandPinyin() {
 
 /* node preview sheet (Super-Chinese style tap-then-start) */
 function nodeKindLabel(kind) {
-  return { words: "Vocabulary", grammar: "Grammar", phrases: "Phrases", story: "Dialogue", exam: "Lesson check", speaking: "Speaking" }[kind];
+  return (PRIVATE_MODE ? { words:"Từ vựng",grammar:"Ngữ pháp",phrases:"Câu mẫu",story:"Hội thoại",exam:"Kiểm tra",speaking:"Nói" } : { words:"Vocabulary",grammar:"Grammar",phrases:"Phrases",story:"Dialogue",exam:"Lesson check",speaking:"Speaking" })[kind];
 }
 function nodeSheet(node) {
   const stars = nodeStars(node.id);
@@ -543,10 +585,10 @@ function testOutUnit(u) {
 function renderReview() {
   view.innerHTML = "";
   const due = dueCards();
-  const deck = Object.keys(S.srs || {}).length;
+  const deck = Object.keys(S.srs || {}).map(vocabById).filter(w => w && activeCourseVocab().some(v => v.id === w.id)).length;
   const weak = weakWords();
   view.append(el(`<h2 class="page-title">Review</h2>`));
-  const studied = isMainlandCourse() ? mainlandUnits.filter(u => nodeStars(u.nodes[1].id)) : [];
+  const studied = isExamCourse() ? hsk20Units.filter(u => nodeStars(u.nodes[0].id)) : isMainlandCourse() ? mainlandUnits.filter(u => nodeStars(u.nodes[1].id)) : [];
   if (studied.length) {
     const card = el(`<div class="card wob"><h3>Lesson review</h3>
       <label for="rvLesson">Scenario</label>
@@ -554,8 +596,8 @@ function renderReview() {
       <div class="cardrow"><button class="btn small blue" id="rvGrammar">Grammar</button>
       <button class="btn small pink" id="rvCheck">Lesson check</button></div></div>`);
     const unit = () => studied[Number(card.querySelector("select").value)];
-    card.querySelector("#rvGrammar").onclick = () => startNode(unit().nodes[1], renderReview, { nodeId: undefined });
-    card.querySelector("#rvCheck").onclick = () => startNode(unit().nodes[3], renderReview, { nodeId: undefined });
+    card.querySelector("#rvGrammar").onclick = () => startNode(unit().nodes[isExamCourse() ? 0 : 1], renderReview, { nodeId: undefined });
+    card.querySelector("#rvCheck").onclick = () => startNode(unit().nodes[isExamCourse() ? 1 : 3], renderReview, { nodeId: undefined });
     view.append(card);
   }
   if (!deck) {
@@ -603,15 +645,13 @@ function renderReview() {
 /* ---------- wordbook: every word, grouped, with learn status ---------- */
 function renderWordbook() {
   view.innerHTML = "";
-  const all = MAINLAND_VOCAB.concat(D.vocab, window.YAHA_HSK2 || []);
+  const all = activeCourseVocab();
   const learned = w => (S.srs || {})[w.id];
   const weakSet = new Set(weakWords().map(w => w.hanzi));
   const nL = all.filter(learned).length;
   view.append(el(`<div class="backrow"><button class="iconbtn" id="wbBk">←</button>
     <h3 style="margin:0;display:flex;align-items:center;gap:6px">${icon("book", 18)} Wordbook <span class="muted">${nL}/${all.length} learned</span></h3></div>`));
-  const groups = [["HSK 1", D.vocab]];
-  if (MAINLAND_VOCAB.length) groups.unshift(["HSK 2 (3.0)", MAINLAND_VOCAB]);
-  if ((window.YAHA_HSK2 || []).length) groups.push(["HSK 2", window.YAHA_HSK2]);
+  const groups = [[isExamCourse() ? "HSK 3 (2.0)" : isMainlandCourse() ? "HSK 2 (3.0)" : "Previous course", all]];
   groups.forEach(([lvl, words]) => {
     const byCat = {};
     words.forEach(w => (byCat[w.cat] = byCat[w.cat] || []).push(w));
@@ -632,6 +672,27 @@ function renderWordbook() {
     });
   });
   document.getElementById("wbBk").onclick = () => go("cards");
+}
+
+// A deliberate course switch may carry over only unambiguous word evidence.
+// Node stars are edition-specific, so they are intentionally never copied.
+function mapLegacyProgressToExam(oldWords) {
+  if (!HSK20_VOCAB.length) return;
+  const bySurface = new Map();
+  HSK20_VOCAB.forEach(word => {
+    const key = `${word.hanzi}\u0000${String(word.pinyin || "").toLowerCase()}`;
+    const list = bySurface.get(key) || []; list.push(word); bySurface.set(key, list);
+  });
+  S.srs ||= {}; S.wrong ||= {}; S.wrong_updated ||= {};
+  oldWords.forEach(old => {
+    const key = `${old.hanzi}\u0000${String(old.pinyin || "").toLowerCase()}`;
+    const matches = bySurface.get(key) || [];
+    if (matches.length !== 1 || !S.srs[old.id]) return;
+    const next = matches[0];
+    if (!S.srs[next.id]) S.srs[next.id] = { ...S.srs[old.id] };
+    if (S.wrong[old.id] != null && S.wrong[next.id] == null) S.wrong[next.id] = S.wrong[old.id];
+    if (S.wrong_updated[old.id] && !S.wrong_updated[next.id]) S.wrong_updated[next.id] = S.wrong_updated[old.id];
+  });
 }
 
 /* ---------- food gallery: showcase every real show-art food image large,
@@ -746,25 +807,55 @@ function renderProfile() {
   view.innerHTML = "";
   const learned = learnedWordCount();
   const mainland = isMainlandCourse();
+  const exam20 = isExamCourse();
   const progress = Math.round(learned / Math.max(1, courseWordTotal()) * 100);
   const starSum = Object.values(S.stars || {}).reduce((a, b) => a + b, 0);
   const others = allProfileNames().filter(n => n !== activeProfileName());
-  view.append(el(`<div class="profile-switch wob">
+  const profileSwitch = el(`<div class="profile-switch wob">
       <span>👤 <b>${esc(activeProfileName())}</b>${S.fullAccess ? ' <span class="badge">full access</span>' : ""}</span>
       ${others.map(n => `<button class="btn small ghost" data-switch="${esc(n)}">switch to ${esc(n)}</button>`).join("")}
-    </div>`));
-  view.querySelectorAll("[data-switch]").forEach(b => b.onclick = () => switchProfile(b.dataset.switch));
+    </div>`);
+  if (!window.QQ_PRIVATE_MODE) {
+    view.append(profileSwitch);
+    view.querySelectorAll("[data-switch]").forEach(b => b.onclick = () => switchProfile(b.dataset.switch));
+  }
   view.append(el(`<h2 class="page-title" style="display:flex;align-items:center;gap:8px">${icon("bloom", 22)} ${esc(activeProfileName())}'s page</h2>`));
-  if (MAINLAND.length) {
-    const course = el(`<div class="card wob"><h3>Course · ${mainland ? "HSK 2 (3.0)" : "Previous course"}</h3>
-      <button class="btn small blue" id="courseSwitch">${mainland ? "Open previous course" : "Open HSK 2 (3.0)"}</button></div>`);
-    course.querySelector("button").onclick = () => {
-      S.course = mainland ? "legacy" : "mainland";
+  if (MAINLAND.length || HSK20_VOCAB.length) {
+    const course = el(`<div class="card wob"><h3>Course · ${exam20 ? "HSK 3 (2.0) exam" : mainland ? "HSK 2 (3.0)" : "Previous archive"}</h3>
+      <div class="course-choices" role="group" aria-label="Choose course">
+        ${HSK20_VOCAB.length ? `<button class="btn small ${exam20 ? "blue" : "ghost"}" data-course="hsk20">HSK 3 (2.0)</button>` : ""}
+        ${MAINLAND.length ? `<button class="btn small ${mainland ? "blue" : "ghost"}" data-course="mainland">HSK 2 (3.0)</button>` : ""}
+        <button class="btn small ${!exam20 && !mainland ? "blue" : "ghost"}" data-course="legacy">Previous archive</button>
+      </div></div>`);
+    course.querySelectorAll("[data-course]").forEach(button => button.onclick = () => {
+      const oldWords = button.dataset.course === "hsk20" && !isExamCourse() ? activeCourseVocab().slice() : [];
+      if (oldWords.length) mapLegacyProgressToExam(oldWords);
+      S.course = button.dataset.course;
       save();
       if ("speechSynthesis" in window) pickVoice();
       go("home");
-    };
+    });
     view.append(course);
+  }
+  if (!window.QQ_PRIVATE_MODE) {
+    const connect = el(`<div class="card wob learning-connect" lang="en">
+      <h3>Connect progress to Usagi</h3>
+      <p class="muted">Let Usagi use your Qia Qia lesson results to choose review and next lessons. Only stars, review cards and wrong-answer counts are shared.</p>
+      <button class="btn small blue" id="connectUsagiLearning">Connect progress</button>
+      <p class="muted small" id="connectUsagiStatus" role="status"></p>
+    </div>`);
+    view.append(connect);
+    connect.querySelector("#connectUsagiLearning").onclick = () => {
+      window.QQLearning?.connect();
+      connect.querySelector("#connectUsagiStatus").textContent = "Usagi opened in a new window. Keep this page open while it connects.";
+    };
+    window.addEventListener("message", event => {
+      if (event.origin === "https://fvs-watch.tail065eca.ts.net:8443" && event.data?.type === "QQ_PROGRESS_IMPORTED") {
+        connect.querySelector("#connectUsagiStatus").textContent = event.data.pending
+          ? "Progress received; Usagi is finishing the sync now."
+          : "Progress connected. You can close the Usagi window.";
+      }
+    }, { once: true });
   }
   const li = levelInfo(S.xp);
   // Doraemon world: the license itself headlines Doraemon (not Gian) and reskins
@@ -806,7 +897,7 @@ function renderProfile() {
         <span>📖<br><b>${learned}</b><br><span class="muted">words</span></span>
       </div>
       <div class="hskbar"><div class="hskfill" style="width:${progress}%"></div></div>
-      <div class="muted center">${progress}% of ${mainland ? "Mainland course vocabulary" : "HSK vocabulary"}</div></div>`));
+      <div class="muted center">${progress}% of ${exam20 ? "HSK 3 (2.0) exam vocabulary" : mainland ? "Mainland course vocabulary" : "HSK vocabulary"}</div></div>`));
   const tripDate = new Date((S.tripDate || DEFAULT_TRIP) + "T00:00:00");
   const tripFmt = tripDate.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
   const tripTitle = icon(isDoraemon ? "door" : "plane", 18) + (isDoraemon ? " Anywhere Door to Taiwan" : " Taiwan trip");
@@ -891,7 +982,7 @@ function renderProfile() {
     };
     backup.append(btn);
   };
-  view.append(backup);
+  if (!window.QQ_PRIVATE_MODE) view.append(backup);
   const statsView = el(`<div class="card wob">
       <h3>${icon("chart", 17)} What she's done — plain numbers</h3>
       <div class="muted" style="font-size:.82rem;line-height:1.7">
@@ -936,10 +1027,32 @@ if (!D.vocab.length) {
   view.append(el(`<div class="card yellow center"><div class="mascot-inline">${art("chiikawa", "sad", 72)}</div>
     <h3>Content pack missing!</h3><div class="muted">data.js didn't load — refresh once online.</div></div>`));
 } else {
+  if (isExamCourse()) { mapLegacyProgressToExam(D.vocab.concat(window.YAHA_HSK2 || [], MAINLAND_VOCAB)); save(false); }
   renderStreak();
   go("home");
+  if (window.QQ_PRIVATE_MODE && window.QQLearning) {
+    const labels = {home:"Lộ trình",cards:"Ôn tập",quiz:"Luyện tập",phrases:"Câu mẫu",talk:"Hội thoại"};
+    document.querySelectorAll("#tabs [data-tab], #sideNav [data-tab]").forEach(button => { if (labels[button.dataset.tab]) button.lastChild.textContent = labels[button.dataset.tab]; });
+    window.addEventListener("qq-learning-summary", () => {
+      const edition=window.QQLearning.summary?.learner?.exam_version;
+      if (edition && S.exam_version_synced !== edition) {
+        S.exam_version_synced=edition;
+        S.course=edition === "2.0" ? "hsk20" : "mainland";
+        if (isExamCourse()) mapLegacyProgressToExam(D.vocab.concat(window.YAHA_HSK2 || [], MAINLAND_VOCAB));
+        save();
+        if (document.querySelector(".path-hero")) { renderPath(false); return; }
+      }
+      if (window.QQLearning.summary?.error || document.querySelector(".path-hero")) {
+        document.querySelector(".learning-recommendation")?.remove();
+        renderLearningRecommendation();
+      }
+    });
+    window.QQLearning.refresh(S).then(() => {
+      if (!window.QQLearning.summary?.error) { if (isExamCourse()) mapLegacyProgressToExam(D.vocab.concat(window.YAHA_HSK2 || [], MAINLAND_VOCAB)); save(); renderPath(false); }
+    });
+  }
 }
-if ("serviceWorker" in navigator) {
+if (!window.QQ_PRIVATE_MODE && "serviceWorker" in navigator) {
   // when a new sw takes over an already-controlled page, reload once so a
   // deploy lands on the FIRST open instead of the second
   const hadController = !!navigator.serviceWorker.controller;

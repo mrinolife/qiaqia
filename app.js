@@ -7,6 +7,12 @@
 
 /* ================= state ================= */
 const QQ_BUILD = "b13-chibi-voices";
+const PRIVATE_MODE = Boolean(document.documentElement.dataset.usagiUser);
+// The Usagi route is profile-scoped. Keep each signed-in numeric identity in a
+// separate local record so a reused browser never exposes another learner's Qia
+// progress after an account switch.
+const PRIVATE_PROFILE_ID = String(document.documentElement.dataset.usagiUser || "").replace(/[^0-9]/g, "");
+const PRIVATE_STORAGE_KEY = `qq-private-state::${PRIVATE_PROFILE_ID || "unknown"}`;
 const LS_KEY = "qq_state_v1";
 const PROFILES_KEY = "qq_profiles_v1";
 const DEFAULT_TRIP = "2026-08-25";
@@ -19,6 +25,7 @@ const JZN_SEED = { name: "jzn", fullAccess: true, hsk2Open: true };
 
 function stateKey(name) { return LS_KEY + "::" + name; }
 function loadProfiles() {
+  if (PRIVATE_MODE) return { names: ["Usagi"], active: "Usagi" };
   let idx;
   try { idx = JSON.parse(localStorage.getItem(PROFILES_KEY)); } catch { idx = null; }
   if (idx && idx.names && idx.names.length) return idx;
@@ -41,20 +48,41 @@ function switchProfile(name) {
 }
 
 function loadState() {
-  try { return Object.assign(blankState(), JSON.parse(localStorage.getItem(stateKey(activeProfileName())) || "{}")); }
+  if (PRIVATE_MODE) {
+    try {
+      const loaded = Object.assign(blankState(), JSON.parse(localStorage.getItem(PRIVATE_STORAGE_KEY) || "{}"));
+      if (!loaded.course) loaded.course = "hsk20";
+      return loaded;
+    }
+    catch { return blankState(); }
+  }
+  try {
+    const loaded = Object.assign(blankState(), JSON.parse(localStorage.getItem(stateKey(activeProfileName())) || "{}"));
+    if (!loaded.course) loaded.course = window.YAHA_HSK20_UNITS?.length ? "hsk20" : "mainland";
+    return loaded;
+  }
   catch { return blankState(); }
 }
 function blankState() {
   return { doneLessons: {}, srs: {}, xp: 0, streak: { last: "", count: 0 }, tripDate: DEFAULT_TRIP,
            stats: { quiz: 0, correct: 0, spoken: 0, written: 0 }, snacks: {}, metFriends: {},
-           activeDays: {}, daily: {}, name: "Rachel", wrong: {}, speakingOn: true, theme: "chiikawa" };
+           activeDays: {}, daily: {}, name: "Rachel", wrong: {}, wrong_updated: {}, speakingOn: true, theme: "chiikawa", course: "hsk20" };
 }
 const S = loadState();
+window.QQ_STATE = S;
+window.QQ_SAVE = save;
 const MAINLAND = window.YAHA_MAINLAND || [];
 const MAINLAND_VOCAB = window.YAHA_MAINLAND_VOCAB || [];
-function isMainlandCourse() { return MAINLAND.length > 0 && S.course !== "legacy"; }
+const HSK20_VOCAB = window.YAHA_HSK20_VOCAB || [];
+function isExamCourse() { return HSK20_VOCAB.length > 0 && S.course === "hsk20"; }
+function isMainlandCourse() { return MAINLAND.length > 0 && S.course === "mainland"; }
+function activeCourseVocab() { return isExamCourse() ? HSK20_VOCAB : isMainlandCourse() ? MAINLAND_VOCAB : (S.course === "legacy" ? D.vocab.concat(window.YAHA_HSK2 || []) : D.vocab); }
 S.tripDate = "2026-08-25"; // set in stone — the date picker is gone, this can no longer drift
-function save() { S._v = (S._v || 0) + 1; localStorage.setItem(stateKey(activeProfileName()), JSON.stringify(S)); }
+function save(sync = true) {
+  S._v = (S._v || 0) + 1;
+  localStorage.setItem(PRIVATE_MODE ? PRIVATE_STORAGE_KEY : stateKey(activeProfileName()), JSON.stringify(S));
+  if (sync && window.QQLearning) window.QQLearning.queue(S);
+}
 
 /* resync guard: fixes progress "resetting" after backgrounding/resuming the app.
    S lives in memory for the whole page lifetime; iOS Safari (and any browser's
@@ -65,7 +93,7 @@ function save() { S._v = (S._v || 0) + 1; localStorage.setItem(stateKey(activePr
    clobber the other. */
 function resyncFromStorage() {
   let fresh;
-  try { fresh = JSON.parse(localStorage.getItem(stateKey(activeProfileName())) || "{}"); } catch { return; }
+  try { fresh = JSON.parse(localStorage.getItem(PRIVATE_MODE ? PRIVATE_STORAGE_KEY : stateKey(activeProfileName())) || "{}"); } catch { return; }
   if ((fresh._v || 0) <= (S._v || 0)) return;
   for (const k of Object.keys(S)) delete S[k];
   Object.assign(S, blankState(), fresh);
@@ -77,7 +105,7 @@ function resyncFromStorage() {
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") resyncFromStorage(); });
 window.addEventListener("pageshow", e => { if (e.persisted) resyncFromStorage(); });
 window.addEventListener("focus", resyncFromStorage);
-window.addEventListener("storage", e => { if (e.key === LS_KEY) resyncFromStorage(); });
+window.addEventListener("storage", e => { if (e.key === (PRIVATE_MODE ? PRIVATE_STORAGE_KEY : stateKey(activeProfileName()))) resyncFromStorage(); });
 function today() { return new Date().toISOString().slice(0, 10); }
 /* streak milestone toasts — big named days get their own line, everything
    else in between still gets a bit of rotating flavor instead of silence */
@@ -215,6 +243,7 @@ function doneCount() { return LESSONS.filter(l => S.doneLessons[l.id]).length; }
    lookup used to search D.vocab only, so `.filter(Boolean)` silently dropped
    every HSK2 card: HSK2 words went into the review deck and never came out. */
 function vocabById(id) {
+  if (typeof id === "string" && id.startsWith("cn-hsk20-")) return HSK20_VOCAB.find(v => v.id === id) || null;
   if (typeof id === "string" && id.startsWith("cn-")) return MAINLAND_VOCAB.find(v => v.id === id) || null;
   if (typeof id === "string" && id.charAt(0) === "h") {
     const H2 = window.YAHA_HSK2 || [];
@@ -230,16 +259,16 @@ function learnedWords() {
   return Object.keys(S.srs || {}).map(vocabById).filter(Boolean);
 }
 function quizPool() {
-  const words = learnedWords().filter(w => w.id.startsWith("cn-") === isMainlandCourse());
-  return words.length >= 8 ? words : (isMainlandCourse() ? MAINLAND_VOCAB : D.vocab).slice(0, 30);
+  const words = learnedWords().filter(w => activeCourseVocab().some(v => v.id === w.id));
+  return words.length >= 8 ? words : activeCourseVocab().slice(0, 30);
 }
 
 /* weak-word tracking: misses raise a word's heat, hits cool it down */
-function noteWrong(id) { S.wrong = S.wrong || {}; S.wrong[id] = (S.wrong[id] || 0) + 2; save(); }
-function noteRight(id) { S.wrong = S.wrong || {}; if (S.wrong[id]) { S.wrong[id] = Math.max(0, S.wrong[id] - 1); save(); } }
+function noteWrong(id) { S.wrong = S.wrong || {}; S.wrong_updated = S.wrong_updated || {}; S.wrong[id] = (S.wrong[id] || 0) + 2; S.wrong_updated[id] = Date.now(); save(); }
+function noteRight(id) { S.wrong = S.wrong || {}; S.wrong_updated = S.wrong_updated || {}; if (S.wrong[id]) { S.wrong[id] = Math.max(0, S.wrong[id] - 1); S.wrong_updated[id] = Date.now(); save(); } }
 function weakWords() {
   return Object.entries(S.wrong || {}).filter(([, n]) => n >= 2)
-    .map(([id, n]) => ({ w: vocabById(id), n })).filter(x => x.w)
+    .map(([id, n]) => ({ w: vocabById(id), n })).filter(x => x.w && activeCourseVocab().some(v => v.id === x.w.id))
     .sort((a, b) => b.n - a.n).map(x => x.w);
 }
 
@@ -248,7 +277,7 @@ let VOICE = null;
 function pickVoice() {
   const vs = speechSynthesis.getVoices().filter(v => /^zh([-_]|$)/i.test(v.lang));
   const mainland = vs.filter(v => /^(zh[-_]cn|zh[-_]hans)/i.test(v.lang));
-  const pool = isMainlandCourse() && mainland.length ? mainland : vs;
+  const pool = (isMainlandCourse() || isExamCourse()) && mainland.length ? mainland : vs;
   VOICE = pool.find(v => /xiaoxiao|ting|huihui|yaoyao|google/i.test(v.name)) || pool[0] || null;
 }
 if ("speechSynthesis" in window) {
@@ -627,6 +656,7 @@ document.getElementById("brandMascot").innerHTML = mascotSVG(S.theme === "doraem
 const tabs = document.querySelectorAll("#tabs .tab, #sideNav .tab");
 tabs.forEach(b => b.addEventListener("click", () => go(b.dataset.tab)));
 function go(tab) {
+  if (PRIVATE_MODE && window.QQLearning?.summary?.error === "access_ended") return;
   tabs.forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   // kill any in-flight lesson so its pending auto-advance can't fire into a
   // screen that no longer exists
@@ -1003,12 +1033,28 @@ function progressDots(total, doneCount) {
 function dueCards() {
   const now = Date.now();
   return Object.entries(S.srs).filter(([, c]) => c.due <= now)
-    .map(([id]) => vocabById(id)).filter(Boolean);
+    .map(([id]) => vocabById(id)).filter(w => w && activeCourseVocab().some(v => v.id === w.id));
 }
 /* ================= practice hub (quiz/listen/speak/write/tones) ================= */
 function renderPractice() {
   view.innerHTML = "";
   view.append(el(`<h2>Practice <span class="muted">討伐 time!</span></h2>`));
+  if (isExamCourse()) {
+    const firstExam = (window.ALL_NODES ? window.ALL_NODES.filter(n => n.kind === "exam" && Number(n.unitRef?.level) === 3) : [])[0];
+    const mock = el(`<section class="card wob exam-shortcut" lang="en"><h3>HSK 3 (2.0) exam drill</h3>
+      <p class="muted">Vocabulary meaning, pinyin and listening practice for the selected unit.</p>
+      <button class="btn small pink">Start direct exam practice</button></section>`);
+    mock.querySelector("button").onclick = () => firstExam && startNode(firstExam, renderPractice);
+    view.append(mock);
+    const writing = window.YAHA_HSK20_WRITING || [];
+    if (writing.length) {
+      const drill = el(`<section class="card wob exam-shortcut" lang="en"><h3>句子排序 · Sentence order</h3>
+        <p class="muted">Practice the legacy HSK 3 sentence-order format with feedback.</p>
+        <button class="btn small blue">Start writing drill</button></section>`);
+      drill.querySelector("button").onclick = () => runSession({ title: "HSK 3 (2.0) sentence order", tasks: shuffle(writing.slice()).slice(0, 10).map(x => ({ t: "gbuild", x })), kind: "exam", host: "yoroi", backTo: renderPractice });
+      view.append(drill);
+    }
+  }
   const modes = [
     ["quiz", "star", "Quiz", "hanzi → meaning & pinyin", "pink"],
     ["listen", "ear", "Listening", "hear it, pick the hanzi", "blue"],
@@ -1403,8 +1449,8 @@ function phraseCard(p) {
 
 function renderTravel() {
   view.innerHTML = "";
-  if (isMainlandCourse()) {
-    view.append(el(`<h2 class="page-title">Mainland phrasebook</h2>`));
+  if (isMainlandCourse() || isExamCourse()) {
+    view.append(el(`<h2 class="page-title">${PRIVATE_MODE?"Câu mẫu giao tiếp":"Mainland phrasebook"}</h2><p class="muted">${isExamCourse()?(PRIVATE_MODE?"33 tình huống luyện thêm ngoài lộ trình thi HSK 3 (2.0).":"33 supplemental scenarios alongside HSK 3 (2.0) exam prep."):""}</p>`));
     MAINLAND.forEach(unit => {
       const entry = el(`<details class="card wob"><summary>${icon(unit.icon, 18)} ${esc(unit.title)}</summary></details>`);
       unit.dialogue.turns.forEach(line => entry.append(phraseCard(line)));
@@ -1466,7 +1512,7 @@ function renderTravel() {
 /* ================= talk (chats + dialogues) ================= */
 function renderTalk() {
   view.innerHTML = "";
-  if (isMainlandCourse()) {
+  if (isMainlandCourse() || isExamCourse()) {
     view.append(el(`<h2 class="page-title">Mainland conversations</h2>`),
       el(`<div class="muted" style="margin:0 4px 8px">Replay a dialogue or practice saying your part.</div>`));
     MAINLAND.forEach(unit => {
@@ -1728,7 +1774,7 @@ function chaosMode() {
   });
 })();
 
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+if (!PRIVATE_MODE && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 
 /* cute manual "get the latest update" button — force the SW to refetch every
    asset (bypassing its normal stale-while-revalidate lag), then reload */
@@ -1737,6 +1783,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
   if (!btn) return;
   let busy = false;
   btn.onclick = async () => {
+    if (PRIVATE_MODE) { location.reload(); return; }
     if (busy || !("serviceWorker" in navigator)) return;
     busy = true;
     btn.classList.add("spin-refresh");

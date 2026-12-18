@@ -1,0 +1,7797 @@
+{
+  "version": "hsk20-plus-hsk30",
+  "units": [
+    {
+      "id": "cn-hsk20-l3-travel-1",
+      "title": "HSK 3 · Du lịch 1",
+      "title_vi": "HSK 3 · Du lịch 1",
+      "topic": "travel",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1296",
+        "cn-hsk20-word-1316",
+        "cn-hsk20-word-1147",
+        "cn-hsk20-word-1321",
+        "cn-hsk20-word-1335",
+        "cn-hsk20-word-1338",
+        "cn-hsk20-word-1339",
+        "cn-hsk20-word-1368",
+        "cn-hsk20-word-1375"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1296",
+          "hanzi": "北方",
+          "pinyin": "běifāng"
+        },
+        {
+          "id": "cn-hsk20-word-1316",
+          "hanzi": "城市",
+          "pinyin": "chéngshì"
+        },
+        {
+          "id": "cn-hsk20-word-1147",
+          "hanzi": "船",
+          "pinyin": "chuán"
+        },
+        {
+          "id": "cn-hsk20-word-1321",
+          "hanzi": "春",
+          "pinyin": "chūn"
+        },
+        {
+          "id": "cn-hsk20-word-1335",
+          "hanzi": "地图",
+          "pinyin": "dìtú"
+        },
+        {
+          "id": "cn-hsk20-word-1338",
+          "hanzi": "东",
+          "pinyin": "dōng"
+        },
+        {
+          "id": "cn-hsk20-word-1339",
+          "hanzi": "冬",
+          "pinyin": "dōng"
+        },
+        {
+          "id": "cn-hsk20-word-1368",
+          "hanzi": "国家",
+          "pinyin": "guójiā"
+        },
+        {
+          "id": "cn-hsk20-word-1375",
+          "hanzi": "护照",
+          "pinyin": "hùzhào"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-travel-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-travel-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-travel-2",
+      "title": "HSK 3 · Du lịch 2",
+      "title_vi": "HSK 3 · Du lịch 2",
+      "topic": "travel",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-5680",
+        "cn-hsk20-word-1433",
+        "cn-hsk20-word-1438",
+        "cn-hsk20-word-1448",
+        "cn-hsk20-word-1460",
+        "cn-hsk20-word-1898",
+        "cn-hsk20-word-1466",
+        "cn-hsk20-word-1479",
+        "cn-hsk20-word-1488"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-5680",
+          "hanzi": "黄河",
+          "pinyin": "huánghé"
+        },
+        {
+          "id": "cn-hsk20-word-1433",
+          "hanzi": "辆",
+          "pinyin": "liàng"
+        },
+        {
+          "id": "cn-hsk20-word-1438",
+          "hanzi": "马",
+          "pinyin": "mǎ"
+        },
+        {
+          "id": "cn-hsk20-word-1448",
+          "hanzi": "南",
+          "pinyin": "nán"
+        },
+        {
+          "id": "cn-hsk20-word-1460",
+          "hanzi": "骑",
+          "pinyin": "qí"
+        },
+        {
+          "id": "cn-hsk20-word-1898",
+          "hanzi": "起飞",
+          "pinyin": "qǐfēi"
+        },
+        {
+          "id": "cn-hsk20-word-1466",
+          "hanzi": "秋",
+          "pinyin": "qiū"
+        },
+        {
+          "id": "cn-hsk20-word-1479",
+          "hanzi": "世界",
+          "pinyin": "shìjiè"
+        },
+        {
+          "id": "cn-hsk20-word-1488",
+          "hanzi": "司机",
+          "pinyin": "sījī"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-travel-2-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-travel-2-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-travel-3",
+      "title": "HSK 3 · Du lịch 3",
+      "title_vi": "HSK 3 · Du lịch 3",
+      "topic": "travel",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1490",
+        "cn-hsk20-word-1512",
+        "cn-hsk20-word-1516",
+        "cn-hsk20-word-1528",
+        "cn-hsk20-word-1557",
+        "cn-hsk20-word-1278"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1490",
+          "hanzi": "太阳",
+          "pinyin": "tàiyáng"
+        },
+        {
+          "id": "cn-hsk20-word-1512",
+          "hanzi": "西",
+          "pinyin": "xī"
+        },
+        {
+          "id": "cn-hsk20-word-1516",
+          "hanzi": "夏",
+          "pinyin": "xià"
+        },
+        {
+          "id": "cn-hsk20-word-1528",
+          "hanzi": "行李箱",
+          "pinyin": "xínglixiāng"
+        },
+        {
+          "id": "cn-hsk20-word-1557",
+          "hanzi": "月亮",
+          "pinyin": "yuèliang"
+        },
+        {
+          "id": "cn-hsk20-word-1278",
+          "hanzi": "自行车",
+          "pinyin": "zìxíngchē"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-travel-3-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-travel-3-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-directions-1",
+      "title": "HSK 3 · Hỏi đường 1",
+      "title_vi": "HSK 3 · Hỏi đường 1",
+      "topic": "directions",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1311",
+        "cn-hsk20-word-1333",
+        "cn-hsk20-word-1334",
+        "cn-hsk20-word-1336",
+        "cn-hsk20-word-1350",
+        "cn-hsk20-word-1400",
+        "cn-hsk20-word-1409",
+        "cn-hsk20-word-1436",
+        "cn-hsk20-word-1514"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1311",
+          "hanzi": "层",
+          "pinyin": "céng"
+        },
+        {
+          "id": "cn-hsk20-word-1333",
+          "hanzi": "地方",
+          "pinyin": "dìfang"
+        },
+        {
+          "id": "cn-hsk20-word-1334",
+          "hanzi": "地铁",
+          "pinyin": "dìtiě"
+        },
+        {
+          "id": "cn-hsk20-word-1336",
+          "hanzi": "电梯",
+          "pinyin": "diàntī"
+        },
+        {
+          "id": "cn-hsk20-word-1350",
+          "hanzi": "方便",
+          "pinyin": "fāngbiàn"
+        },
+        {
+          "id": "cn-hsk20-word-1400",
+          "hanzi": "街道",
+          "pinyin": "jiēdào"
+        },
+        {
+          "id": "cn-hsk20-word-1409",
+          "hanzi": "经过",
+          "pinyin": "jīngguò"
+        },
+        {
+          "id": "cn-hsk20-word-1436",
+          "hanzi": "楼",
+          "pinyin": "lóu"
+        },
+        {
+          "id": "cn-hsk20-word-1514",
+          "hanzi": "洗手间",
+          "pinyin": "xǐshǒujiān"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-directions-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-directions-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-directions-2",
+      "title": "HSK 3 · Hỏi đường 2",
+      "title_vi": "HSK 3 · Hỏi đường 2",
+      "topic": "directions",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1521",
+        "cn-hsk20-word-1559",
+        "cn-hsk20-word-1566"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1521",
+          "hanzi": "向",
+          "pinyin": "xiàng"
+        },
+        {
+          "id": "cn-hsk20-word-1559",
+          "hanzi": "站",
+          "pinyin": "zhàn"
+        },
+        {
+          "id": "cn-hsk20-word-1566",
+          "hanzi": "中间",
+          "pinyin": "zhōngjiān"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-directions-2-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-directions-2-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-shopping-1",
+      "title": "HSK 3 · Mua sắm 1",
+      "title_vi": "HSK 3 · Mua sắm 1",
+      "topic": "shopping",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1313",
+        "cn-hsk20-word-1314",
+        "cn-hsk20-word-1168",
+        "cn-hsk20-word-5677",
+        "cn-hsk20-word-1381",
+        "cn-hsk20-word-1398",
+        "cn-hsk20-word-1412",
+        "cn-hsk20-word-1424",
+        "cn-hsk20-word-1426"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1313",
+          "hanzi": "超市",
+          "pinyin": "chāoshì"
+        },
+        {
+          "id": "cn-hsk20-word-1314",
+          "hanzi": "衬衫",
+          "pinyin": "chènshān"
+        },
+        {
+          "id": "cn-hsk20-word-1168",
+          "hanzi": "公斤",
+          "pinyin": "gōngjīn"
+        },
+        {
+          "id": "cn-hsk20-word-5677",
+          "hanzi": "花",
+          "pinyin": "huā"
+        },
+        {
+          "id": "cn-hsk20-word-1381",
+          "hanzi": "换",
+          "pinyin": "huàn"
+        },
+        {
+          "id": "cn-hsk20-word-1398",
+          "hanzi": "角",
+          "pinyin": "jiǎo"
+        },
+        {
+          "id": "cn-hsk20-word-1412",
+          "hanzi": "旧",
+          "pinyin": "jiù"
+        },
+        {
+          "id": "cn-hsk20-word-1424",
+          "hanzi": "裤子",
+          "pinyin": "kùzi"
+        },
+        {
+          "id": "cn-hsk20-word-1426",
+          "hanzi": "蓝",
+          "pinyin": "lán"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-shopping-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-shopping-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-shopping-2",
+      "title": "HSK 3 · Mua sắm 2",
+      "title_vi": "HSK 3 · Mua sắm 2",
+      "topic": "shopping",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1437",
+        "cn-hsk20-word-1440",
+        "cn-hsk20-word-2885",
+        "cn-hsk20-word-1893",
+        "cn-hsk20-word-1467",
+        "cn-hsk20-word-1486",
+        "cn-hsk20-word-1497",
+        "cn-hsk20-word-1506",
+        "cn-hsk20-word-2042"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1437",
+          "hanzi": "绿",
+          "pinyin": "lǜ"
+        },
+        {
+          "id": "cn-hsk20-word-1440",
+          "hanzi": "帽子",
+          "pinyin": "màozi"
+        },
+        {
+          "id": "cn-hsk20-word-2885",
+          "hanzi": "皮鞋",
+          "pinyin": "píxié"
+        },
+        {
+          "id": "cn-hsk20-word-1893",
+          "hanzi": "瓶子",
+          "pinyin": "píngzi"
+        },
+        {
+          "id": "cn-hsk20-word-1467",
+          "hanzi": "裙子",
+          "pinyin": "qúnzi"
+        },
+        {
+          "id": "cn-hsk20-word-1486",
+          "hanzi": "双",
+          "pinyin": "shuāng"
+        },
+        {
+          "id": "cn-hsk20-word-1497",
+          "hanzi": "条",
+          "pinyin": "tiáo"
+        },
+        {
+          "id": "cn-hsk20-word-1506",
+          "hanzi": "万",
+          "pinyin": "wàn"
+        },
+        {
+          "id": "cn-hsk20-word-2042",
+          "hanzi": "信用卡",
+          "pinyin": "xìnyòngkǎ"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-shopping-2-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-shopping-2-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-shopping-3",
+      "title": "HSK 3 · Mua sắm 3",
+      "title_vi": "HSK 3 · Mua sắm 3",
+      "topic": "shopping",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1547",
+        "cn-hsk20-word-2098",
+        "cn-hsk20-word-1271",
+        "cn-hsk20-word-5686"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1547",
+          "hanzi": "银行",
+          "pinyin": "yínháng"
+        },
+        {
+          "id": "cn-hsk20-word-2098",
+          "hanzi": "元",
+          "pinyin": "yuán"
+        },
+        {
+          "id": "cn-hsk20-word-1271",
+          "hanzi": "张",
+          "pinyin": "zhāng"
+        },
+        {
+          "id": "cn-hsk20-word-5686",
+          "hanzi": "种",
+          "pinyin": "zhǒng"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-shopping-3-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-shopping-3-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-food-1",
+      "title": "HSK 3 · Ăn uống 1",
+      "title_vi": "HSK 3 · Ăn uống 1",
+      "topic": "food",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1294",
+        "cn-hsk20-word-1295",
+        "cn-hsk20-word-1306",
+        "cn-hsk20-word-1308",
+        "cn-hsk20-word-1616",
+        "cn-hsk20-word-1328",
+        "cn-hsk20-word-1345",
+        "cn-hsk20-word-1425",
+        "cn-hsk20-word-1441"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1294",
+          "hanzi": "包",
+          "pinyin": "bāo"
+        },
+        {
+          "id": "cn-hsk20-word-1295",
+          "hanzi": "饱",
+          "pinyin": "bǎo"
+        },
+        {
+          "id": "cn-hsk20-word-1306",
+          "hanzi": "冰箱",
+          "pinyin": "bīngxiāng"
+        },
+        {
+          "id": "cn-hsk20-word-1308",
+          "hanzi": "菜单",
+          "pinyin": "càidān"
+        },
+        {
+          "id": "cn-hsk20-word-1616",
+          "hanzi": "尝",
+          "pinyin": "cháng"
+        },
+        {
+          "id": "cn-hsk20-word-1328",
+          "hanzi": "蛋糕",
+          "pinyin": "dàngāo"
+        },
+        {
+          "id": "cn-hsk20-word-1345",
+          "hanzi": "饿",
+          "pinyin": "è"
+        },
+        {
+          "id": "cn-hsk20-word-1425",
+          "hanzi": "筷子",
+          "pinyin": "kuàizi"
+        },
+        {
+          "id": "cn-hsk20-word-1441",
+          "hanzi": "米",
+          "pinyin": "mǐ"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-food-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-food-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-food-2",
+      "title": "HSK 3 · Ăn uống 2",
+      "title_vi": "HSK 3 · Ăn uống 2",
+      "topic": "food",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1442",
+        "cn-hsk20-word-1455",
+        "cn-hsk20-word-1457",
+        "cn-hsk20-word-1496",
+        "cn-hsk20-word-1505",
+        "cn-hsk20-word-1518",
+        "cn-hsk20-word-1526",
+        "cn-hsk20-word-2076"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1442",
+          "hanzi": "面包",
+          "pinyin": "miànbāo"
+        },
+        {
+          "id": "cn-hsk20-word-1455",
+          "hanzi": "盘子",
+          "pinyin": "pánzi"
+        },
+        {
+          "id": "cn-hsk20-word-1457",
+          "hanzi": "啤酒",
+          "pinyin": "píjiǔ"
+        },
+        {
+          "id": "cn-hsk20-word-1496",
+          "hanzi": "甜",
+          "pinyin": "tián"
+        },
+        {
+          "id": "cn-hsk20-word-1505",
+          "hanzi": "碗",
+          "pinyin": "wǎn"
+        },
+        {
+          "id": "cn-hsk20-word-1518",
+          "hanzi": "香蕉",
+          "pinyin": "xiāngjiāo"
+        },
+        {
+          "id": "cn-hsk20-word-1526",
+          "hanzi": "新鲜",
+          "pinyin": "xīnxiān"
+        },
+        {
+          "id": "cn-hsk20-word-2076",
+          "hanzi": "饮料",
+          "pinyin": "yǐnliào"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-food-2-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-food-2-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-school-1",
+      "title": "HSK 3 · Học tập 1",
+      "title_vi": "HSK 3 · Học tập 1",
+      "topic": "school",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1289",
+        "cn-hsk20-word-1596",
+        "cn-hsk20-word-1300",
+        "cn-hsk20-word-1309",
+        "cn-hsk20-word-1315",
+        "cn-hsk20-word-1634",
+        "cn-hsk20-word-1342",
+        "cn-hsk20-word-1355",
+        "cn-hsk20-word-1374"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1289",
+          "hanzi": "班",
+          "pinyin": "bān"
+        },
+        {
+          "id": "cn-hsk20-word-1596",
+          "hanzi": "笔记本",
+          "pinyin": "bǐjìběn"
+        },
+        {
+          "id": "cn-hsk20-word-1300",
+          "hanzi": "比赛",
+          "pinyin": "bǐsài"
+        },
+        {
+          "id": "cn-hsk20-word-1309",
+          "hanzi": "参加",
+          "pinyin": "cānjiā"
+        },
+        {
+          "id": "cn-hsk20-word-1315",
+          "hanzi": "成绩",
+          "pinyin": "chéngjì"
+        },
+        {
+          "id": "cn-hsk20-word-1634",
+          "hanzi": "词典",
+          "pinyin": "cídiǎn"
+        },
+        {
+          "id": "cn-hsk20-word-1342",
+          "hanzi": "段",
+          "pinyin": "duàn"
+        },
+        {
+          "id": "cn-hsk20-word-1355",
+          "hanzi": "复习",
+          "pinyin": "fùxí"
+        },
+        {
+          "id": "cn-hsk20-word-1374",
+          "hanzi": "黑板",
+          "pinyin": "hēibǎn"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-school-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-school-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-school-2",
+      "title": "HSK 3 · Học tập 2",
+      "title_vi": "HSK 3 · Học tập 2",
+      "topic": "school",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1395",
+        "cn-hsk20-word-1396",
+        "cn-hsk20-word-1414",
+        "cn-hsk20-word-1432",
+        "cn-hsk20-word-1859",
+        "cn-hsk20-word-1450",
+        "cn-hsk20-word-1471",
+        "cn-hsk20-word-1484",
+        "cn-hsk20-word-1487"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1395",
+          "hanzi": "讲",
+          "pinyin": "jiǎng"
+        },
+        {
+          "id": "cn-hsk20-word-1396",
+          "hanzi": "教",
+          "pinyin": "jiāo"
+        },
+        {
+          "id": "cn-hsk20-word-1414",
+          "hanzi": "句子",
+          "pinyin": "jùzi"
+        },
+        {
+          "id": "cn-hsk20-word-1432",
+          "hanzi": "练习",
+          "pinyin": "liànxí"
+        },
+        {
+          "id": "cn-hsk20-word-1859",
+          "hanzi": "留学",
+          "pinyin": "liúxué"
+        },
+        {
+          "id": "cn-hsk20-word-1450",
+          "hanzi": "年级",
+          "pinyin": "niánjí"
+        },
+        {
+          "id": "cn-hsk20-word-1471",
+          "hanzi": "认真",
+          "pinyin": "rènzhēn"
+        },
+        {
+          "id": "cn-hsk20-word-1484",
+          "hanzi": "数学",
+          "pinyin": "shùxué"
+        },
+        {
+          "id": "cn-hsk20-word-1487",
+          "hanzi": "水平",
+          "pinyin": "shuǐpíng"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-school-2-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-school-2-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-school-3",
+      "title": "HSK 3 · Học tập 3",
+      "title_vi": "HSK 3 · Học tập 3",
+      "topic": "school",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1495",
+        "cn-hsk20-word-1502",
+        "cn-hsk20-word-1523",
+        "cn-hsk20-word-2135",
+        "cn-hsk20-word-1578"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1495",
+          "hanzi": "体育",
+          "pinyin": "tǐyù"
+        },
+        {
+          "id": "cn-hsk20-word-1502",
+          "hanzi": "图书馆",
+          "pinyin": "túshūguǎn"
+        },
+        {
+          "id": "cn-hsk20-word-1523",
+          "hanzi": "校长",
+          "pinyin": "xiàozhǎng"
+        },
+        {
+          "id": "cn-hsk20-word-2135",
+          "hanzi": "中文",
+          "pinyin": "zhōngwén"
+        },
+        {
+          "id": "cn-hsk20-word-1578",
+          "hanzi": "作业",
+          "pinyin": "zuòyè"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-school-3-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-school-3-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-family-1",
+      "title": "HSK 3 · Gia đình 1",
+      "title_vi": "HSK 3 · Gia đình 1",
+      "topic": "family",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1282",
+        "cn-hsk20-word-1365",
+        "cn-hsk20-word-1366",
+        "cn-hsk20-word-1401",
+        "cn-hsk20-word-1435",
+        "cn-hsk20-word-1446",
+        "cn-hsk20-word-1482",
+        "cn-hsk20-word-1535",
+        "cn-hsk20-word-5683"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1282",
+          "hanzi": "阿姨",
+          "pinyin": "āyí"
+        },
+        {
+          "id": "cn-hsk20-word-1365",
+          "hanzi": "关系",
+          "pinyin": "guānxì"
+        },
+        {
+          "id": "cn-hsk20-word-1366",
+          "hanzi": "关心",
+          "pinyin": "guānxīn"
+        },
+        {
+          "id": "cn-hsk20-word-1401",
+          "hanzi": "结婚",
+          "pinyin": "jiéhūn"
+        },
+        {
+          "id": "cn-hsk20-word-1435",
+          "hanzi": "邻居",
+          "pinyin": "línjū"
+        },
+        {
+          "id": "cn-hsk20-word-1446",
+          "hanzi": "奶奶",
+          "pinyin": "nǎinai"
+        },
+        {
+          "id": "cn-hsk20-word-1482",
+          "hanzi": "叔叔",
+          "pinyin": "shūshu"
+        },
+        {
+          "id": "cn-hsk20-word-1535",
+          "hanzi": "爷爷",
+          "pinyin": "yéye"
+        },
+        {
+          "id": "cn-hsk20-word-5683",
+          "hanzi": "长",
+          "pinyin": "zhǎng"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-family-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-family-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-family-2",
+      "title": "HSK 3 · Gia đình 2",
+      "title_vi": "HSK 3 · Gia đình 2",
+      "topic": "family",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1562"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1562",
+          "hanzi": "照顾",
+          "pinyin": "zhàogu"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-family-2-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-family-2-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-health-1",
+      "title": "HSK 3 · Sức khỏe 1",
+      "title_vi": "HSK 3 · Sức khỏe 1",
+      "topic": "health",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1284",
+        "cn-hsk20-word-1298",
+        "cn-hsk20-word-1327",
+        "cn-hsk20-word-1343",
+        "cn-hsk20-word-1347",
+        "cn-hsk20-word-1348",
+        "cn-hsk20-word-1354",
+        "cn-hsk20-word-1358",
+        "cn-hsk20-word-1372"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1284",
+          "hanzi": "矮",
+          "pinyin": "ǎi"
+        },
+        {
+          "id": "cn-hsk20-word-1298",
+          "hanzi": "鼻子",
+          "pinyin": "bízi"
+        },
+        {
+          "id": "cn-hsk20-word-1327",
+          "hanzi": "担心",
+          "pinyin": "dānxīn"
+        },
+        {
+          "id": "cn-hsk20-word-1343",
+          "hanzi": "锻炼",
+          "pinyin": "duànliàn"
+        },
+        {
+          "id": "cn-hsk20-word-1347",
+          "hanzi": "耳朵",
+          "pinyin": "ěrduo"
+        },
+        {
+          "id": "cn-hsk20-word-1348",
+          "hanzi": "发烧",
+          "pinyin": "fāshāo"
+        },
+        {
+          "id": "cn-hsk20-word-1354",
+          "hanzi": "附近",
+          "pinyin": "fùjìn"
+        },
+        {
+          "id": "cn-hsk20-word-1358",
+          "hanzi": "感冒",
+          "pinyin": "gǎnmào"
+        },
+        {
+          "id": "cn-hsk20-word-1372",
+          "hanzi": "害怕",
+          "pinyin": "hàipà"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-health-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-health-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-health-2",
+      "title": "HSK 3 · Sức khỏe 2",
+      "title_vi": "HSK 3 · Sức khỏe 2",
+      "topic": "health",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1391",
+        "cn-hsk20-word-1393",
+        "cn-hsk20-word-1397",
+        "cn-hsk20-word-1422",
+        "cn-hsk20-word-1423",
+        "cn-hsk20-word-1449",
+        "cn-hsk20-word-1456",
+        "cn-hsk20-word-1465",
+        "cn-hsk20-word-1476"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1391",
+          "hanzi": "检查",
+          "pinyin": "jiǎnchá"
+        },
+        {
+          "id": "cn-hsk20-word-1393",
+          "hanzi": "健康",
+          "pinyin": "jiànkāng"
+        },
+        {
+          "id": "cn-hsk20-word-1397",
+          "hanzi": "脚",
+          "pinyin": "jiǎo"
+        },
+        {
+          "id": "cn-hsk20-word-1422",
+          "hanzi": "口",
+          "pinyin": "kǒu"
+        },
+        {
+          "id": "cn-hsk20-word-1423",
+          "hanzi": "哭",
+          "pinyin": "kū"
+        },
+        {
+          "id": "cn-hsk20-word-1449",
+          "hanzi": "难过",
+          "pinyin": "nánguò"
+        },
+        {
+          "id": "cn-hsk20-word-1456",
+          "hanzi": "胖",
+          "pinyin": "pàng"
+        },
+        {
+          "id": "cn-hsk20-word-1465",
+          "hanzi": "清楚",
+          "pinyin": "qīngchu"
+        },
+        {
+          "id": "cn-hsk20-word-1476",
+          "hanzi": "生气",
+          "pinyin": "shēngqì"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-health-2-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-health-2-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-health-3",
+      "title": "HSK 3 · Sức khỏe 3",
+      "title_vi": "HSK 3 · Sức khỏe 3",
+      "topic": "health",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1477",
+        "cn-hsk20-word-1480",
+        "cn-hsk20-word-1481",
+        "cn-hsk20-word-1485",
+        "cn-hsk20-word-1493",
+        "cn-hsk20-word-1500",
+        "cn-hsk20-word-1503",
+        "cn-hsk20-word-1522",
+        "cn-hsk20-word-1561"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1477",
+          "hanzi": "声音",
+          "pinyin": "shēngyīn"
+        },
+        {
+          "id": "cn-hsk20-word-1480",
+          "hanzi": "瘦",
+          "pinyin": "shòu"
+        },
+        {
+          "id": "cn-hsk20-word-1481",
+          "hanzi": "舒服",
+          "pinyin": "shūfu"
+        },
+        {
+          "id": "cn-hsk20-word-1485",
+          "hanzi": "刷牙",
+          "pinyin": "shuāyá"
+        },
+        {
+          "id": "cn-hsk20-word-1493",
+          "hanzi": "疼",
+          "pinyin": "téng"
+        },
+        {
+          "id": "cn-hsk20-word-1500",
+          "hanzi": "头发",
+          "pinyin": "tóufa"
+        },
+        {
+          "id": "cn-hsk20-word-1503",
+          "hanzi": "腿",
+          "pinyin": "tuǐ"
+        },
+        {
+          "id": "cn-hsk20-word-1522",
+          "hanzi": "小心",
+          "pinyin": "xiǎoxīn"
+        },
+        {
+          "id": "cn-hsk20-word-1561",
+          "hanzi": "着急",
+          "pinyin": "zháojí"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-health-3-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-health-3-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-health-4",
+      "title": "HSK 3 · Sức khỏe 4",
+      "title_vi": "HSK 3 · Sức khỏe 4",
+      "topic": "health",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-2157"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-2157",
+          "hanzi": "嘴",
+          "pinyin": "zuǐ"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-health-4-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-health-4-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-routine-1",
+      "title": "HSK 3 · Sinh hoạt 1",
+      "title_vi": "HSK 3 · Sinh hoạt 1",
+      "topic": "routine",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1286",
+        "cn-hsk20-word-1287",
+        "cn-hsk20-word-1288",
+        "cn-hsk20-word-1290",
+        "cn-hsk20-word-1291",
+        "cn-hsk20-word-1593",
+        "cn-hsk20-word-1299",
+        "cn-hsk20-word-1301",
+        "cn-hsk20-word-1302"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1286",
+          "hanzi": "安静",
+          "pinyin": "ānjìng"
+        },
+        {
+          "id": "cn-hsk20-word-1287",
+          "hanzi": "把",
+          "pinyin": "bǎ"
+        },
+        {
+          "id": "cn-hsk20-word-1288",
+          "hanzi": "搬",
+          "pinyin": "bān"
+        },
+        {
+          "id": "cn-hsk20-word-1290",
+          "hanzi": "半",
+          "pinyin": "bàn"
+        },
+        {
+          "id": "cn-hsk20-word-1291",
+          "hanzi": "办法",
+          "pinyin": "bànfǎ"
+        },
+        {
+          "id": "cn-hsk20-word-1593",
+          "hanzi": "被",
+          "pinyin": "bèi"
+        },
+        {
+          "id": "cn-hsk20-word-1299",
+          "hanzi": "比较",
+          "pinyin": "bǐjiào"
+        },
+        {
+          "id": "cn-hsk20-word-1301",
+          "hanzi": "必须",
+          "pinyin": "bìxū"
+        },
+        {
+          "id": "cn-hsk20-word-1302",
+          "hanzi": "变化",
+          "pinyin": "biànhuà"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-routine-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-routine-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-routine-2",
+      "title": "HSK 3 · Sinh hoạt 2",
+      "title_vi": "HSK 3 · Sinh hoạt 2",
+      "topic": "routine",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-5673",
+        "cn-hsk20-word-1312",
+        "cn-hsk20-word-1317",
+        "cn-hsk20-word-1320",
+        "cn-hsk20-word-1323",
+        "cn-hsk20-word-1324",
+        "cn-hsk20-word-1325",
+        "cn-hsk20-word-1326",
+        "cn-hsk20-word-5674"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-5673",
+          "hanzi": "不但……而且……",
+          "pinyin": "bù dàn ér qiě"
+        },
+        {
+          "id": "cn-hsk20-word-1312",
+          "hanzi": "差",
+          "pinyin": "chà"
+        },
+        {
+          "id": "cn-hsk20-word-1317",
+          "hanzi": "迟到",
+          "pinyin": "chídào"
+        },
+        {
+          "id": "cn-hsk20-word-1320",
+          "hanzi": "除了",
+          "pinyin": "chúle"
+        },
+        {
+          "id": "cn-hsk20-word-1323",
+          "hanzi": "聪明",
+          "pinyin": "cōngming"
+        },
+        {
+          "id": "cn-hsk20-word-1324",
+          "hanzi": "打扫",
+          "pinyin": "dǎsǎo"
+        },
+        {
+          "id": "cn-hsk20-word-1325",
+          "hanzi": "打算",
+          "pinyin": "dǎsuàn"
+        },
+        {
+          "id": "cn-hsk20-word-1326",
+          "hanzi": "带",
+          "pinyin": "dài"
+        },
+        {
+          "id": "cn-hsk20-word-5674",
+          "hanzi": "地",
+          "pinyin": "de"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-routine-2-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-routine-2-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-routine-3",
+      "title": "HSK 3 · Sinh hoạt 3",
+      "title_vi": "HSK 3 · Sinh hoạt 3",
+      "topic": "routine",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1331",
+        "cn-hsk20-word-1341",
+        "cn-hsk20-word-1344",
+        "cn-hsk20-word-1349",
+        "cn-hsk20-word-1351",
+        "cn-hsk20-word-1352",
+        "cn-hsk20-word-1353",
+        "cn-hsk20-word-1356",
+        "cn-hsk20-word-5675"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1331",
+          "hanzi": "灯",
+          "pinyin": "dēng"
+        },
+        {
+          "id": "cn-hsk20-word-1341",
+          "hanzi": "短",
+          "pinyin": "duǎn"
+        },
+        {
+          "id": "cn-hsk20-word-1344",
+          "hanzi": "多么",
+          "pinyin": "duōme"
+        },
+        {
+          "id": "cn-hsk20-word-1349",
+          "hanzi": "发现",
+          "pinyin": "fāxiàn"
+        },
+        {
+          "id": "cn-hsk20-word-1351",
+          "hanzi": "放",
+          "pinyin": "fàng"
+        },
+        {
+          "id": "cn-hsk20-word-1352",
+          "hanzi": "放心",
+          "pinyin": "fàngxīn"
+        },
+        {
+          "id": "cn-hsk20-word-1353",
+          "hanzi": "分",
+          "pinyin": "fēn"
+        },
+        {
+          "id": "cn-hsk20-word-1356",
+          "hanzi": "干净",
+          "pinyin": "gānjìng"
+        },
+        {
+          "id": "cn-hsk20-word-5675",
+          "hanzi": "感兴趣",
+          "pinyin": "gǎnxìngqù"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-routine-3-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-routine-3-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-routine-4",
+      "title": "HSK 3 · Sinh hoạt 4",
+      "title_vi": "HSK 3 · Sinh hoạt 4",
+      "topic": "routine",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1359",
+        "cn-hsk20-word-1711",
+        "cn-hsk20-word-1360",
+        "cn-hsk20-word-1361",
+        "cn-hsk20-word-2493",
+        "cn-hsk20-word-1363",
+        "cn-hsk20-word-1364",
+        "cn-hsk20-word-1367",
+        "cn-hsk20-word-5676"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1359",
+          "hanzi": "刚才",
+          "pinyin": "gāngcái"
+        },
+        {
+          "id": "cn-hsk20-word-1711",
+          "hanzi": "个子",
+          "pinyin": "gèzi"
+        },
+        {
+          "id": "cn-hsk20-word-1360",
+          "hanzi": "跟",
+          "pinyin": "gēn"
+        },
+        {
+          "id": "cn-hsk20-word-1361",
+          "hanzi": "根据",
+          "pinyin": "gēnjù"
+        },
+        {
+          "id": "cn-hsk20-word-2493",
+          "hanzi": "更",
+          "pinyin": "gèng"
+        },
+        {
+          "id": "cn-hsk20-word-1363",
+          "hanzi": "刮风",
+          "pinyin": "guāfēng"
+        },
+        {
+          "id": "cn-hsk20-word-1364",
+          "hanzi": "关",
+          "pinyin": "guān"
+        },
+        {
+          "id": "cn-hsk20-word-1367",
+          "hanzi": "关于",
+          "pinyin": "guānyú"
+        },
+        {
+          "id": "cn-hsk20-word-5676",
+          "hanzi": "过",
+          "pinyin": "guò"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-routine-4-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-routine-4-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-routine-5",
+      "title": "HSK 3 · Sinh hoạt 5",
+      "title_vi": "HSK 3 · Sinh hoạt 5",
+      "topic": "routine",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1370",
+        "cn-hsk20-word-1371",
+        "cn-hsk20-word-1750",
+        "cn-hsk20-word-1379",
+        "cn-hsk20-word-5679",
+        "cn-hsk20-word-1380",
+        "cn-hsk20-word-1179",
+        "cn-hsk20-word-1384",
+        "cn-hsk20-word-1385"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1370",
+          "hanzi": "过去",
+          "pinyin": "guòqu"
+        },
+        {
+          "id": "cn-hsk20-word-1371",
+          "hanzi": "还是",
+          "pinyin": "háishì"
+        },
+        {
+          "id": "cn-hsk20-word-1750",
+          "hanzi": "后来",
+          "pinyin": "hòulái"
+        },
+        {
+          "id": "cn-hsk20-word-1379",
+          "hanzi": "坏",
+          "pinyin": "huài"
+        },
+        {
+          "id": "cn-hsk20-word-5679",
+          "hanzi": "还",
+          "pinyin": "huán"
+        },
+        {
+          "id": "cn-hsk20-word-1380",
+          "hanzi": "环境",
+          "pinyin": "huánjìng"
+        },
+        {
+          "id": "cn-hsk20-word-1179",
+          "hanzi": "回答",
+          "pinyin": "huídá"
+        },
+        {
+          "id": "cn-hsk20-word-1384",
+          "hanzi": "或者",
+          "pinyin": "huòzhě"
+        },
+        {
+          "id": "cn-hsk20-word-1385",
+          "hanzi": "几乎",
+          "pinyin": "jīhū"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-routine-5-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-routine-5-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-routine-6",
+      "title": "HSK 3 · Sinh hoạt 6",
+      "title_vi": "HSK 3 · Sinh hoạt 6",
+      "topic": "routine",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1387",
+        "cn-hsk20-word-1389",
+        "cn-hsk20-word-1390",
+        "cn-hsk20-word-1392",
+        "cn-hsk20-word-1403",
+        "cn-hsk20-word-1404",
+        "cn-hsk20-word-1406",
+        "cn-hsk20-word-1408",
+        "cn-hsk20-word-1411"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1387",
+          "hanzi": "极",
+          "pinyin": "jí"
+        },
+        {
+          "id": "cn-hsk20-word-1389",
+          "hanzi": "记得",
+          "pinyin": "jìde"
+        },
+        {
+          "id": "cn-hsk20-word-1390",
+          "hanzi": "季节",
+          "pinyin": "jìjié"
+        },
+        {
+          "id": "cn-hsk20-word-1392",
+          "hanzi": "简单",
+          "pinyin": "jiǎndān"
+        },
+        {
+          "id": "cn-hsk20-word-1403",
+          "hanzi": "节日",
+          "pinyin": "jiérì"
+        },
+        {
+          "id": "cn-hsk20-word-1404",
+          "hanzi": "结束",
+          "pinyin": "jiéshù"
+        },
+        {
+          "id": "cn-hsk20-word-1406",
+          "hanzi": "借",
+          "pinyin": "jiè"
+        },
+        {
+          "id": "cn-hsk20-word-1408",
+          "hanzi": "经常",
+          "pinyin": "jīngcháng"
+        },
+        {
+          "id": "cn-hsk20-word-1411",
+          "hanzi": "久",
+          "pinyin": "jiǔ"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-routine-6-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-routine-6-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-routine-7",
+      "title": "HSK 3 · Sinh hoạt 7",
+      "title_vi": "HSK 3 · Sinh hoạt 7",
+      "topic": "routine",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1415",
+        "cn-hsk20-word-1417",
+        "cn-hsk20-word-1419",
+        "cn-hsk20-word-1421",
+        "cn-hsk20-word-1427",
+        "cn-hsk20-word-1428",
+        "cn-hsk20-word-1429",
+        "cn-hsk20-word-1430",
+        "cn-hsk20-word-1431"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1415",
+          "hanzi": "决定",
+          "pinyin": "juédìng"
+        },
+        {
+          "id": "cn-hsk20-word-1417",
+          "hanzi": "渴",
+          "pinyin": "kě"
+        },
+        {
+          "id": "cn-hsk20-word-1419",
+          "hanzi": "刻",
+          "pinyin": "kè"
+        },
+        {
+          "id": "cn-hsk20-word-1421",
+          "hanzi": "空调",
+          "pinyin": "kōngtiáo"
+        },
+        {
+          "id": "cn-hsk20-word-1427",
+          "hanzi": "老",
+          "pinyin": "lǎo"
+        },
+        {
+          "id": "cn-hsk20-word-1428",
+          "hanzi": "离开",
+          "pinyin": "líkāi"
+        },
+        {
+          "id": "cn-hsk20-word-1429",
+          "hanzi": "礼物",
+          "pinyin": "lǐwù"
+        },
+        {
+          "id": "cn-hsk20-word-1430",
+          "hanzi": "历史",
+          "pinyin": "lìshǐ"
+        },
+        {
+          "id": "cn-hsk20-word-1431",
+          "hanzi": "脸",
+          "pinyin": "liǎn"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-routine-7-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-routine-7-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-routine-8",
+      "title": "HSK 3 · Sinh hoạt 8",
+      "title_vi": "HSK 3 · Sinh hoạt 8",
+      "topic": "routine",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1434",
+        "cn-hsk20-word-1201",
+        "cn-hsk20-word-1439",
+        "cn-hsk20-word-1444",
+        "cn-hsk20-word-1445",
+        "cn-hsk20-word-1447",
+        "cn-hsk20-word-1451",
+        "cn-hsk20-word-1453",
+        "cn-hsk20-word-1461"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1434",
+          "hanzi": "了解",
+          "pinyin": "liǎojiě"
+        },
+        {
+          "id": "cn-hsk20-word-1201",
+          "hanzi": "马上",
+          "pinyin": "mǎshàng"
+        },
+        {
+          "id": "cn-hsk20-word-1439",
+          "hanzi": "满意",
+          "pinyin": "mǎnyì"
+        },
+        {
+          "id": "cn-hsk20-word-1444",
+          "hanzi": "明白",
+          "pinyin": "míngbai"
+        },
+        {
+          "id": "cn-hsk20-word-1445",
+          "hanzi": "拿",
+          "pinyin": "ná"
+        },
+        {
+          "id": "cn-hsk20-word-1447",
+          "hanzi": "难",
+          "pinyin": "nán"
+        },
+        {
+          "id": "cn-hsk20-word-1451",
+          "hanzi": "年轻",
+          "pinyin": "niánqīng"
+        },
+        {
+          "id": "cn-hsk20-word-1453",
+          "hanzi": "努力",
+          "pinyin": "nǔlì"
+        },
+        {
+          "id": "cn-hsk20-word-1461",
+          "hanzi": "奇怪",
+          "pinyin": "qíguài"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-routine-8-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-routine-8-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-routine-9",
+      "title": "HSK 3 · Sinh hoạt 9",
+      "title_vi": "HSK 3 · Sinh hoạt 9",
+      "topic": "routine",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-2910",
+        "cn-hsk20-word-1910",
+        "cn-hsk20-word-1468",
+        "cn-hsk20-word-1472",
+        "cn-hsk20-word-1473",
+        "cn-hsk20-word-1474",
+        "cn-hsk20-word-1954",
+        "cn-hsk20-word-1501",
+        "cn-hsk20-word-1507"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-2910",
+          "hanzi": "起来",
+          "pinyin": "qǐlái"
+        },
+        {
+          "id": "cn-hsk20-word-1910",
+          "hanzi": "请假",
+          "pinyin": "qǐngjià"
+        },
+        {
+          "id": "cn-hsk20-word-1468",
+          "hanzi": "然后",
+          "pinyin": "ránhòu"
+        },
+        {
+          "id": "cn-hsk20-word-1472",
+          "hanzi": "容易",
+          "pinyin": "róngyì"
+        },
+        {
+          "id": "cn-hsk20-word-1473",
+          "hanzi": "如果",
+          "pinyin": "rúguǒ"
+        },
+        {
+          "id": "cn-hsk20-word-1474",
+          "hanzi": "伞",
+          "pinyin": "sǎn"
+        },
+        {
+          "id": "cn-hsk20-word-1954",
+          "hanzi": "试",
+          "pinyin": "shì"
+        },
+        {
+          "id": "cn-hsk20-word-1501",
+          "hanzi": "突然",
+          "pinyin": "tūrán"
+        },
+        {
+          "id": "cn-hsk20-word-1507",
+          "hanzi": "忘记",
+          "pinyin": "wàngjì"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-routine-9-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-routine-9-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-routine-10",
+      "title": "HSK 3 · Sinh hoạt 10",
+      "title_vi": "HSK 3 · Sinh hoạt 10",
+      "topic": "routine",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1508",
+        "cn-hsk20-word-1509",
+        "cn-hsk20-word-1510",
+        "cn-hsk20-word-1511",
+        "cn-hsk20-word-1513",
+        "cn-hsk20-word-1515",
+        "cn-hsk20-word-1517",
+        "cn-hsk20-word-1520",
+        "cn-hsk20-word-3219"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1508",
+          "hanzi": "位",
+          "pinyin": "wèi"
+        },
+        {
+          "id": "cn-hsk20-word-1509",
+          "hanzi": "为",
+          "pinyin": "wèi"
+        },
+        {
+          "id": "cn-hsk20-word-1510",
+          "hanzi": "为了",
+          "pinyin": "wèile"
+        },
+        {
+          "id": "cn-hsk20-word-1511",
+          "hanzi": "文化",
+          "pinyin": "wénhuà"
+        },
+        {
+          "id": "cn-hsk20-word-1513",
+          "hanzi": "习惯",
+          "pinyin": "xíguàn"
+        },
+        {
+          "id": "cn-hsk20-word-1515",
+          "hanzi": "洗澡",
+          "pinyin": "xǐzǎo"
+        },
+        {
+          "id": "cn-hsk20-word-1517",
+          "hanzi": "先",
+          "pinyin": "xiān"
+        },
+        {
+          "id": "cn-hsk20-word-1520",
+          "hanzi": "相信",
+          "pinyin": "xiāngxìn"
+        },
+        {
+          "id": "cn-hsk20-word-3219",
+          "hanzi": "像",
+          "pinyin": "xiàng"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-routine-10-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-routine-10-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-routine-11",
+      "title": "HSK 3 · Sinh hoạt 11",
+      "title_vi": "HSK 3 · Sinh hoạt 11",
+      "topic": "routine",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1531",
+        "cn-hsk20-word-5682",
+        "cn-hsk20-word-1544",
+        "cn-hsk20-word-1545",
+        "cn-hsk20-word-1537",
+        "cn-hsk20-word-1538",
+        "cn-hsk20-word-1539",
+        "cn-hsk20-word-1540",
+        "cn-hsk20-word-1536"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1531",
+          "hanzi": "需要",
+          "pinyin": "xūyào"
+        },
+        {
+          "id": "cn-hsk20-word-5682",
+          "hanzi": "越",
+          "pinyin": "è"
+        },
+        {
+          "id": "cn-hsk20-word-1544",
+          "hanzi": "一般",
+          "pinyin": "yībān"
+        },
+        {
+          "id": "cn-hsk20-word-1545",
+          "hanzi": "一边",
+          "pinyin": "yībiān"
+        },
+        {
+          "id": "cn-hsk20-word-1537",
+          "hanzi": "一定",
+          "pinyin": "yīdìng"
+        },
+        {
+          "id": "cn-hsk20-word-1538",
+          "hanzi": "一共",
+          "pinyin": "yīgòng"
+        },
+        {
+          "id": "cn-hsk20-word-1539",
+          "hanzi": "一会儿",
+          "pinyin": "yīhuìr"
+        },
+        {
+          "id": "cn-hsk20-word-1540",
+          "hanzi": "一样",
+          "pinyin": "yīyàng"
+        },
+        {
+          "id": "cn-hsk20-word-1536",
+          "hanzi": "一直",
+          "pinyin": "yīzhí"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-routine-11-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-routine-11-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-routine-12",
+      "title": "HSK 3 · Sinh hoạt 12",
+      "title_vi": "HSK 3 · Sinh hoạt 12",
+      "topic": "routine",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1542",
+        "cn-hsk20-word-1548",
+        "cn-hsk20-word-1550",
+        "cn-hsk20-word-1553",
+        "cn-hsk20-word-1563",
+        "cn-hsk20-word-5684",
+        "cn-hsk20-word-5685",
+        "cn-hsk20-word-1567",
+        "cn-hsk20-word-1569"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1542",
+          "hanzi": "以前",
+          "pinyin": "yǐqián"
+        },
+        {
+          "id": "cn-hsk20-word-1548",
+          "hanzi": "应该",
+          "pinyin": "yīnggāi"
+        },
+        {
+          "id": "cn-hsk20-word-1550",
+          "hanzi": "用",
+          "pinyin": "yòng"
+        },
+        {
+          "id": "cn-hsk20-word-1553",
+          "hanzi": "又",
+          "pinyin": "yòu"
+        },
+        {
+          "id": "cn-hsk20-word-1563",
+          "hanzi": "照片",
+          "pinyin": "zhàopiàn"
+        },
+        {
+          "id": "cn-hsk20-word-5684",
+          "hanzi": "只",
+          "pinyin": "zhǐ"
+        },
+        {
+          "id": "cn-hsk20-word-5685",
+          "hanzi": "只有……才……",
+          "pinyin": "zhǐ yǒu cái"
+        },
+        {
+          "id": "cn-hsk20-word-1567",
+          "hanzi": "终于",
+          "pinyin": "zhōngyú"
+        },
+        {
+          "id": "cn-hsk20-word-1569",
+          "hanzi": "重要",
+          "pinyin": "zhòngyào"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-routine-12-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-routine-12-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-routine-13",
+      "title": "HSK 3 · Sinh hoạt 13",
+      "title_vi": "HSK 3 · Sinh hoạt 13",
+      "topic": "routine",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1570",
+        "cn-hsk20-word-1571",
+        "cn-hsk20-word-1573",
+        "cn-hsk20-word-1576",
+        "cn-hsk20-word-2159",
+        "cn-hsk20-word-1577"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1570",
+          "hanzi": "周末",
+          "pinyin": "zhōumò"
+        },
+        {
+          "id": "cn-hsk20-word-1571",
+          "hanzi": "主要",
+          "pinyin": "zhǔyào"
+        },
+        {
+          "id": "cn-hsk20-word-1573",
+          "hanzi": "注意",
+          "pinyin": "zhùyì"
+        },
+        {
+          "id": "cn-hsk20-word-1576",
+          "hanzi": "总是",
+          "pinyin": "zǒngshì"
+        },
+        {
+          "id": "cn-hsk20-word-2159",
+          "hanzi": "最后",
+          "pinyin": "zuìhòu"
+        },
+        {
+          "id": "cn-hsk20-word-1577",
+          "hanzi": "最近",
+          "pinyin": "zuìjìn"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-routine-13-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-routine-13-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-hobbies-1",
+      "title": "HSK 3 · Sở thích 1",
+      "title_vi": "HSK 3 · Sở thích 1",
+      "topic": "hobbies",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1285",
+        "cn-hsk20-word-1310",
+        "cn-hsk20-word-1340",
+        "cn-hsk20-word-1362",
+        "cn-hsk20-word-2519",
+        "cn-hsk20-word-5678",
+        "cn-hsk20-word-1378",
+        "cn-hsk20-word-1402",
+        "cn-hsk20-word-1452"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1285",
+          "hanzi": "爱好",
+          "pinyin": "àihào"
+        },
+        {
+          "id": "cn-hsk20-word-1310",
+          "hanzi": "草",
+          "pinyin": "cǎo"
+        },
+        {
+          "id": "cn-hsk20-word-1340",
+          "hanzi": "动物",
+          "pinyin": "dòngwù"
+        },
+        {
+          "id": "cn-hsk20-word-1362",
+          "hanzi": "公园",
+          "pinyin": "gōngyuán"
+        },
+        {
+          "id": "cn-hsk20-word-2519",
+          "hanzi": "故事",
+          "pinyin": "gùshi"
+        },
+        {
+          "id": "cn-hsk20-word-5678",
+          "hanzi": "花",
+          "pinyin": "huā"
+        },
+        {
+          "id": "cn-hsk20-word-1378",
+          "hanzi": "画",
+          "pinyin": "huà"
+        },
+        {
+          "id": "cn-hsk20-word-1402",
+          "hanzi": "节目",
+          "pinyin": "jiémù"
+        },
+        {
+          "id": "cn-hsk20-word-1452",
+          "hanzi": "鸟",
+          "pinyin": "niǎo"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-hobbies-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-hobbies-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-hobbies-2",
+      "title": "HSK 3 · Sở thích 2",
+      "title_vi": "HSK 3 · Sở thích 2",
+      "topic": "hobbies",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1454",
+        "cn-hsk20-word-1483",
+        "cn-hsk20-word-1530",
+        "cn-hsk20-word-1546",
+        "cn-hsk20-word-1551"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1454",
+          "hanzi": "爬山",
+          "pinyin": "páshān"
+        },
+        {
+          "id": "cn-hsk20-word-1483",
+          "hanzi": "树",
+          "pinyin": "shù"
+        },
+        {
+          "id": "cn-hsk20-word-1530",
+          "hanzi": "熊猫",
+          "pinyin": "xióngmāo"
+        },
+        {
+          "id": "cn-hsk20-word-1546",
+          "hanzi": "音乐",
+          "pinyin": "yīnyuè"
+        },
+        {
+          "id": "cn-hsk20-word-1551",
+          "hanzi": "游戏",
+          "pinyin": "yóuxì"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-hobbies-2-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-hobbies-2-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-work-1",
+      "title": "HSK 3 · Công việc 1",
+      "title_vi": "HSK 3 · Công việc 1",
+      "topic": "work",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1292",
+        "cn-hsk20-word-1383",
+        "cn-hsk20-word-1386",
+        "cn-hsk20-word-1405",
+        "cn-hsk20-word-1410",
+        "cn-hsk20-word-1494",
+        "cn-hsk20-word-1498",
+        "cn-hsk20-word-1504",
+        "cn-hsk20-word-1534"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1292",
+          "hanzi": "办公室",
+          "pinyin": "bàngōngshì"
+        },
+        {
+          "id": "cn-hsk20-word-1383",
+          "hanzi": "会议",
+          "pinyin": "huìyì"
+        },
+        {
+          "id": "cn-hsk20-word-1386",
+          "hanzi": "机会",
+          "pinyin": "jīhuì"
+        },
+        {
+          "id": "cn-hsk20-word-1405",
+          "hanzi": "解决",
+          "pinyin": "jiějué"
+        },
+        {
+          "id": "cn-hsk20-word-1410",
+          "hanzi": "经理",
+          "pinyin": "jīnglǐ"
+        },
+        {
+          "id": "cn-hsk20-word-1494",
+          "hanzi": "提高",
+          "pinyin": "tígāo"
+        },
+        {
+          "id": "cn-hsk20-word-1498",
+          "hanzi": "同事",
+          "pinyin": "tóngshì"
+        },
+        {
+          "id": "cn-hsk20-word-1504",
+          "hanzi": "完成",
+          "pinyin": "wánchéng"
+        },
+        {
+          "id": "cn-hsk20-word-1534",
+          "hanzi": "要求",
+          "pinyin": "yāoqiú"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-work-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-work-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-work-2",
+      "title": "HSK 3 · Công việc 2",
+      "title_vi": "HSK 3 · Công việc 2",
+      "topic": "work",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1549"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1549",
+          "hanzi": "影响",
+          "pinyin": "yǐngxiǎng"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-work-2-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-work-2-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-technology-1",
+      "title": "HSK 3 · Công nghệ 1",
+      "title_vi": "HSK 3 · Công nghệ 1",
+      "topic": "technology",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1337",
+        "cn-hsk20-word-1676",
+        "cn-hsk20-word-1399",
+        "cn-hsk20-word-1475",
+        "cn-hsk20-word-1525",
+        "cn-hsk20-word-1564"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1337",
+          "hanzi": "电子邮件",
+          "pinyin": "diànzǐyóujiàn"
+        },
+        {
+          "id": "cn-hsk20-word-1676",
+          "hanzi": "发",
+          "pinyin": "fā"
+        },
+        {
+          "id": "cn-hsk20-word-1399",
+          "hanzi": "接",
+          "pinyin": "jiē"
+        },
+        {
+          "id": "cn-hsk20-word-1475",
+          "hanzi": "上网",
+          "pinyin": "shàngwǎng"
+        },
+        {
+          "id": "cn-hsk20-word-1525",
+          "hanzi": "新闻",
+          "pinyin": "xīnwén"
+        },
+        {
+          "id": "cn-hsk20-word-1564",
+          "hanzi": "照相机",
+          "pinyin": "zhàoxiàngjī"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-technology-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-technology-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-social-1",
+      "title": "HSK 3 · Giao tiếp 1",
+      "title_vi": "HSK 3 · Giao tiếp 1",
+      "topic": "social",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1283",
+        "cn-hsk20-word-1293",
+        "cn-hsk20-word-3613",
+        "cn-hsk20-word-1329",
+        "cn-hsk20-word-1178",
+        "cn-hsk20-word-1394",
+        "cn-hsk20-word-1418",
+        "cn-hsk20-word-1420",
+        "cn-hsk20-word-1853"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1283",
+          "hanzi": "啊",
+          "pinyin": "a"
+        },
+        {
+          "id": "cn-hsk20-word-1293",
+          "hanzi": "帮忙",
+          "pinyin": "bāngmáng"
+        },
+        {
+          "id": "cn-hsk20-word-3613",
+          "hanzi": "别人",
+          "pinyin": "biéren"
+        },
+        {
+          "id": "cn-hsk20-word-1329",
+          "hanzi": "当然",
+          "pinyin": "dāngrán"
+        },
+        {
+          "id": "cn-hsk20-word-1178",
+          "hanzi": "欢迎",
+          "pinyin": "huānyíng"
+        },
+        {
+          "id": "cn-hsk20-word-1394",
+          "hanzi": "见面",
+          "pinyin": "jiànmiàn"
+        },
+        {
+          "id": "cn-hsk20-word-1418",
+          "hanzi": "可爱",
+          "pinyin": "kěài"
+        },
+        {
+          "id": "cn-hsk20-word-1420",
+          "hanzi": "客人",
+          "pinyin": "kèrén"
+        },
+        {
+          "id": "cn-hsk20-word-1853",
+          "hanzi": "聊天",
+          "pinyin": "liáotiān"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-social-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-social-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-social-2",
+      "title": "HSK 3 · Giao tiếp 2",
+      "title_vi": "HSK 3 · Giao tiếp 2",
+      "topic": "social",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1462",
+        "cn-hsk20-word-1463",
+        "cn-hsk20-word-5681",
+        "cn-hsk20-word-1470",
+        "cn-hsk20-word-1492",
+        "cn-hsk20-word-1499",
+        "cn-hsk20-word-1532",
+        "cn-hsk20-word-1552",
+        "cn-hsk20-word-1554"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1462",
+          "hanzi": "其实",
+          "pinyin": "qíshí"
+        },
+        {
+          "id": "cn-hsk20-word-1463",
+          "hanzi": "其他",
+          "pinyin": "qítā"
+        },
+        {
+          "id": "cn-hsk20-word-5681",
+          "hanzi": "热情",
+          "pinyin": "rèqíng"
+        },
+        {
+          "id": "cn-hsk20-word-1470",
+          "hanzi": "认为",
+          "pinyin": "rènwéi"
+        },
+        {
+          "id": "cn-hsk20-word-1492",
+          "hanzi": "特别",
+          "pinyin": "tèbié"
+        },
+        {
+          "id": "cn-hsk20-word-1499",
+          "hanzi": "同意",
+          "pinyin": "tóngyì"
+        },
+        {
+          "id": "cn-hsk20-word-1532",
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé"
+        },
+        {
+          "id": "cn-hsk20-word-1552",
+          "hanzi": "有名",
+          "pinyin": "yǒumíng"
+        },
+        {
+          "id": "cn-hsk20-word-1554",
+          "hanzi": "遇到",
+          "pinyin": "yùdào"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-social-2-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-social-2-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l3-social-3",
+      "title": "HSK 3 · Giao tiếp 3",
+      "title_vi": "HSK 3 · Giao tiếp 3",
+      "topic": "social",
+      "edition": "2.0",
+      "level": 3,
+      "word_ids": [
+        "cn-hsk20-word-1555",
+        "cn-hsk20-word-1575"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1555",
+          "hanzi": "愿意",
+          "pinyin": "yuànyì"
+        },
+        {
+          "id": "cn-hsk20-word-1575",
+          "hanzi": "自己",
+          "pinyin": "zìjǐ"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l3-social-3-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l3-social-3-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l2-travel-1",
+      "title": "HSK 2 · Du lịch 1",
+      "title_vi": "HSK 2 · Du lịch 1",
+      "topic": "travel",
+      "edition": "2.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk20-word-1305",
+        "cn-hsk20-word-1167",
+        "cn-hsk20-word-1029",
+        "cn-hsk20-word-1180",
+        "cn-hsk20-word-1199",
+        "cn-hsk20-word-1200",
+        "cn-hsk20-word-1215"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1305",
+          "hanzi": "宾馆",
+          "pinyin": "bīnguǎn"
+        },
+        {
+          "id": "cn-hsk20-word-1167",
+          "hanzi": "公共汽车",
+          "pinyin": "gōnggòngqìchē"
+        },
+        {
+          "id": "cn-hsk20-word-1029",
+          "hanzi": "火车站",
+          "pinyin": "huǒchēzhàn"
+        },
+        {
+          "id": "cn-hsk20-word-1180",
+          "hanzi": "机场",
+          "pinyin": "jīchǎng"
+        },
+        {
+          "id": "cn-hsk20-word-1199",
+          "hanzi": "路",
+          "pinyin": "lù"
+        },
+        {
+          "id": "cn-hsk20-word-1200",
+          "hanzi": "旅游",
+          "pinyin": "lǚyóu"
+        },
+        {
+          "id": "cn-hsk20-word-1215",
+          "hanzi": "票",
+          "pinyin": "piào"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l2-travel-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l2-travel-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l2-directions-1",
+      "title": "HSK 2 · Hỏi đường 1",
+      "title_vi": "HSK 2 · Hỏi đường 1",
+      "topic": "directions",
+      "edition": "2.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk20-word-1145",
+        "cn-hsk20-word-2325",
+        "cn-hsk20-word-1153",
+        "cn-hsk20-word-1407",
+        "cn-hsk20-word-1186",
+        "cn-hsk20-word-1197",
+        "cn-hsk20-word-1212",
+        "cn-hsk20-word-1236",
+        "cn-hsk20-word-2009"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1145",
+          "hanzi": "出",
+          "pinyin": "chū"
+        },
+        {
+          "id": "cn-hsk20-word-2325",
+          "hanzi": "从",
+          "pinyin": "cóng"
+        },
+        {
+          "id": "cn-hsk20-word-1153",
+          "hanzi": "到",
+          "pinyin": "dào"
+        },
+        {
+          "id": "cn-hsk20-word-1407",
+          "hanzi": "近",
+          "pinyin": "jìn"
+        },
+        {
+          "id": "cn-hsk20-word-1186",
+          "hanzi": "进",
+          "pinyin": "jìn"
+        },
+        {
+          "id": "cn-hsk20-word-1197",
+          "hanzi": "离",
+          "pinyin": "lí"
+        },
+        {
+          "id": "cn-hsk20-word-1212",
+          "hanzi": "旁边",
+          "pinyin": "pángbiān"
+        },
+        {
+          "id": "cn-hsk20-word-1236",
+          "hanzi": "外",
+          "pinyin": "wài"
+        },
+        {
+          "id": "cn-hsk20-word-2009",
+          "hanzi": "往",
+          "pinyin": "wǎng"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l2-directions-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l2-directions-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l2-directions-2",
+      "title": "HSK 2 · Hỏi đường 2",
+      "title_vi": "HSK 2 · Hỏi đường 2",
+      "topic": "directions",
+      "edition": "2.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk20-word-1264",
+        "cn-hsk20-word-1267",
+        "cn-hsk20-word-1281"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1264",
+          "hanzi": "右边",
+          "pinyin": "yòubian"
+        },
+        {
+          "id": "cn-hsk20-word-1267",
+          "hanzi": "远",
+          "pinyin": "yuǎn"
+        },
+        {
+          "id": "cn-hsk20-word-1281",
+          "hanzi": "左边",
+          "pinyin": "zuǒbian"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l2-directions-2-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l2-directions-2-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l2-shopping-1",
+      "title": "HSK 2 · Mua sắm 1",
+      "title_vi": "HSK 2 · Mua sắm 1",
+      "topic": "shopping",
+      "edition": "2.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk20-word-1170",
+        "cn-hsk20-word-1182",
+        "cn-hsk20-word-1202",
+        "cn-hsk20-word-1214",
+        "cn-hsk20-word-1252"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1170",
+          "hanzi": "贵",
+          "pinyin": "guì"
+        },
+        {
+          "id": "cn-hsk20-word-1182",
+          "hanzi": "件",
+          "pinyin": "jiàn"
+        },
+        {
+          "id": "cn-hsk20-word-1202",
+          "hanzi": "卖",
+          "pinyin": "mài"
+        },
+        {
+          "id": "cn-hsk20-word-1214",
+          "hanzi": "便宜",
+          "pinyin": "piányi"
+        },
+        {
+          "id": "cn-hsk20-word-1252",
+          "hanzi": "颜色",
+          "pinyin": "yánsè"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l2-shopping-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l2-shopping-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l2-food-1",
+      "title": "HSK 2 · Ăn uống 1",
+      "title_vi": "HSK 2 · Ăn uống 1",
+      "topic": "food",
+      "edition": "2.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk20-word-1174",
+        "cn-hsk20-word-1181",
+        "cn-hsk20-word-1189",
+        "cn-hsk20-word-1443",
+        "cn-hsk20-word-1210",
+        "cn-hsk20-word-1243",
+        "cn-hsk20-word-1254",
+        "cn-hsk20-word-1265"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1174",
+          "hanzi": "好吃",
+          "pinyin": "hǎochī"
+        },
+        {
+          "id": "cn-hsk20-word-1181",
+          "hanzi": "鸡蛋",
+          "pinyin": "jīdàn"
+        },
+        {
+          "id": "cn-hsk20-word-1189",
+          "hanzi": "咖啡",
+          "pinyin": "kāfēi"
+        },
+        {
+          "id": "cn-hsk20-word-1443",
+          "hanzi": "面条",
+          "pinyin": "miàntiáo"
+        },
+        {
+          "id": "cn-hsk20-word-1210",
+          "hanzi": "牛奶",
+          "pinyin": "niúnǎi"
+        },
+        {
+          "id": "cn-hsk20-word-1243",
+          "hanzi": "西瓜",
+          "pinyin": "xīguā"
+        },
+        {
+          "id": "cn-hsk20-word-1254",
+          "hanzi": "羊肉",
+          "pinyin": "yángròu"
+        },
+        {
+          "id": "cn-hsk20-word-1265",
+          "hanzi": "鱼",
+          "pinyin": "yú"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l2-food-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l2-food-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l2-school-1",
+      "title": "HSK 2 · Học tập 1",
+      "title_vi": "HSK 2 · Học tập 1",
+      "topic": "school",
+      "edition": "2.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk20-word-1183",
+        "cn-hsk20-word-1191",
+        "cn-hsk20-word-1194",
+        "cn-hsk20-word-1464",
+        "cn-hsk20-word-1234"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1183",
+          "hanzi": "教室",
+          "pinyin": "jiàoshì"
+        },
+        {
+          "id": "cn-hsk20-word-1191",
+          "hanzi": "考试",
+          "pinyin": "kǎoshì"
+        },
+        {
+          "id": "cn-hsk20-word-1194",
+          "hanzi": "课",
+          "pinyin": "kè"
+        },
+        {
+          "id": "cn-hsk20-word-1464",
+          "hanzi": "铅笔",
+          "pinyin": "qiānbǐ"
+        },
+        {
+          "id": "cn-hsk20-word-1234",
+          "hanzi": "题",
+          "pinyin": "tí"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l2-school-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l2-school-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l2-family-1",
+      "title": "HSK 2 · Gia đình 1",
+      "title_vi": "HSK 2 · Gia đình 1",
+      "topic": "family",
+      "edition": "2.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk20-word-1156",
+        "cn-hsk20-word-1165",
+        "cn-hsk20-word-1173",
+        "cn-hsk20-word-1184",
+        "cn-hsk20-word-1206",
+        "cn-hsk20-word-1216",
+        "cn-hsk20-word-1272"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1156",
+          "hanzi": "弟弟",
+          "pinyin": "dìdi"
+        },
+        {
+          "id": "cn-hsk20-word-1165",
+          "hanzi": "哥哥",
+          "pinyin": "gēge"
+        },
+        {
+          "id": "cn-hsk20-word-1173",
+          "hanzi": "孩子",
+          "pinyin": "háizi"
+        },
+        {
+          "id": "cn-hsk20-word-1184",
+          "hanzi": "姐姐",
+          "pinyin": "jiějie"
+        },
+        {
+          "id": "cn-hsk20-word-1206",
+          "hanzi": "妹妹",
+          "pinyin": "mèimei"
+        },
+        {
+          "id": "cn-hsk20-word-1216",
+          "hanzi": "妻子",
+          "pinyin": "qīzi"
+        },
+        {
+          "id": "cn-hsk20-word-1272",
+          "hanzi": "丈夫",
+          "pinyin": "zhàngfu"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l2-family-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l2-family-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l2-health-1",
+      "title": "HSK 2 · Sức khỏe 1",
+      "title_vi": "HSK 2 · Sức khỏe 1",
+      "topic": "health",
+      "edition": "2.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk20-word-2761",
+        "cn-hsk20-word-1223",
+        "cn-hsk20-word-1224",
+        "cn-hsk20-word-1250",
+        "cn-hsk20-word-1253",
+        "cn-hsk20-word-1256"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-2761",
+          "hanzi": "累",
+          "pinyin": "lèi"
+        },
+        {
+          "id": "cn-hsk20-word-1223",
+          "hanzi": "身体",
+          "pinyin": "shēntǐ"
+        },
+        {
+          "id": "cn-hsk20-word-1224",
+          "hanzi": "生病",
+          "pinyin": "shēngbìng"
+        },
+        {
+          "id": "cn-hsk20-word-1250",
+          "hanzi": "休息",
+          "pinyin": "xiūxi"
+        },
+        {
+          "id": "cn-hsk20-word-1253",
+          "hanzi": "眼睛",
+          "pinyin": "yǎnjing"
+        },
+        {
+          "id": "cn-hsk20-word-1256",
+          "hanzi": "药",
+          "pinyin": "yào"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l2-health-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l2-health-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l2-routine-1",
+      "title": "HSK 2 · Sinh hoạt 1",
+      "title_vi": "HSK 2 · Sinh hoạt 1",
+      "topic": "routine",
+      "edition": "2.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk20-word-1217",
+        "cn-hsk20-word-1073",
+        "cn-hsk20-word-1222",
+        "cn-hsk20-word-1226",
+        "cn-hsk20-word-1239",
+        "cn-hsk20-word-1246",
+        "cn-hsk20-word-1270"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1217",
+          "hanzi": "起床",
+          "pinyin": "qǐchuáng"
+        },
+        {
+          "id": "cn-hsk20-word-1073",
+          "hanzi": "日",
+          "pinyin": "rì"
+        },
+        {
+          "id": "cn-hsk20-word-1222",
+          "hanzi": "上班",
+          "pinyin": "shàngbān"
+        },
+        {
+          "id": "cn-hsk20-word-1226",
+          "hanzi": "时间",
+          "pinyin": "shíjiān"
+        },
+        {
+          "id": "cn-hsk20-word-1239",
+          "hanzi": "晚上",
+          "pinyin": "wǎnshang"
+        },
+        {
+          "id": "cn-hsk20-word-1246",
+          "hanzi": "小时",
+          "pinyin": "xiǎoshí"
+        },
+        {
+          "id": "cn-hsk20-word-1270",
+          "hanzi": "早上",
+          "pinyin": "zǎoshang"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l2-routine-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l2-routine-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l2-hobbies-1",
+      "title": "HSK 2 · Sở thích 1",
+      "title_vi": "HSK 2 · Sở thích 1",
+      "topic": "hobbies",
+      "edition": "2.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk20-word-1144",
+        "cn-hsk20-word-1150",
+        "cn-hsk20-word-1213",
+        "cn-hsk20-word-1233",
+        "cn-hsk20-word-1235",
+        "cn-hsk20-word-1238",
+        "cn-hsk20-word-1263",
+        "cn-hsk20-word-1268"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1144",
+          "hanzi": "唱歌",
+          "pinyin": "chànggē"
+        },
+        {
+          "id": "cn-hsk20-word-1150",
+          "hanzi": "打篮球",
+          "pinyin": "dǎ lánqiú"
+        },
+        {
+          "id": "cn-hsk20-word-1213",
+          "hanzi": "跑步",
+          "pinyin": "pǎobù"
+        },
+        {
+          "id": "cn-hsk20-word-1233",
+          "hanzi": "踢足球",
+          "pinyin": "tī zúqiú"
+        },
+        {
+          "id": "cn-hsk20-word-1235",
+          "hanzi": "跳舞",
+          "pinyin": "tiàowǔ"
+        },
+        {
+          "id": "cn-hsk20-word-1238",
+          "hanzi": "玩",
+          "pinyin": "wán"
+        },
+        {
+          "id": "cn-hsk20-word-1263",
+          "hanzi": "游泳",
+          "pinyin": "yóuyǒng"
+        },
+        {
+          "id": "cn-hsk20-word-1268",
+          "hanzi": "运动",
+          "pinyin": "yùndòng"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l2-hobbies-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l2-hobbies-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l2-work-1",
+      "title": "HSK 2 · Công việc 1",
+      "title_vi": "HSK 2 · Công việc 1",
+      "topic": "work",
+      "edition": "2.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk20-word-1139",
+        "cn-hsk20-word-1162",
+        "cn-hsk20-word-1164",
+        "cn-hsk20-word-1166",
+        "cn-hsk20-word-1169",
+        "cn-hsk20-word-1185"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1139",
+          "hanzi": "帮助",
+          "pinyin": "bāngzhù"
+        },
+        {
+          "id": "cn-hsk20-word-1162",
+          "hanzi": "服务员",
+          "pinyin": "fúwùyuán"
+        },
+        {
+          "id": "cn-hsk20-word-1164",
+          "hanzi": "告诉",
+          "pinyin": "gàosu"
+        },
+        {
+          "id": "cn-hsk20-word-1166",
+          "hanzi": "给",
+          "pinyin": "gěi"
+        },
+        {
+          "id": "cn-hsk20-word-1169",
+          "hanzi": "公司",
+          "pinyin": "gōngsī"
+        },
+        {
+          "id": "cn-hsk20-word-1185",
+          "hanzi": "介绍",
+          "pinyin": "jièshào"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l2-work-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l2-work-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l2-technology-1",
+      "title": "HSK 2 · Công nghệ 1",
+      "title_vi": "HSK 2 · Công nghệ 1",
+      "topic": "technology",
+      "edition": "2.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk20-word-1140",
+        "cn-hsk20-word-1227",
+        "cn-hsk20-word-1228"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1140",
+          "hanzi": "报纸",
+          "pinyin": "bàozhǐ"
+        },
+        {
+          "id": "cn-hsk20-word-1227",
+          "hanzi": "手表",
+          "pinyin": "shǒubiǎo"
+        },
+        {
+          "id": "cn-hsk20-word-1228",
+          "hanzi": "手机",
+          "pinyin": "shǒujī"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l2-technology-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l2-technology-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l2-social-1",
+      "title": "HSK 2 · Giao tiếp 1",
+      "title_vi": "HSK 2 · Giao tiếp 1",
+      "topic": "social",
+      "edition": "2.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk20-word-1136",
+        "cn-hsk20-word-1137",
+        "cn-hsk20-word-1138",
+        "cn-hsk20-word-1141",
+        "cn-hsk20-word-1142",
+        "cn-hsk20-word-5662",
+        "cn-hsk20-word-1146",
+        "cn-hsk20-word-1148",
+        "cn-hsk20-word-1149"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1136",
+          "hanzi": "吧",
+          "pinyin": "ba"
+        },
+        {
+          "id": "cn-hsk20-word-1137",
+          "hanzi": "白",
+          "pinyin": "bái"
+        },
+        {
+          "id": "cn-hsk20-word-1138",
+          "hanzi": "百",
+          "pinyin": "bǎi"
+        },
+        {
+          "id": "cn-hsk20-word-1141",
+          "hanzi": "比",
+          "pinyin": "bǐ"
+        },
+        {
+          "id": "cn-hsk20-word-1142",
+          "hanzi": "别",
+          "pinyin": "bié"
+        },
+        {
+          "id": "cn-hsk20-word-5662",
+          "hanzi": "长",
+          "pinyin": "cháng"
+        },
+        {
+          "id": "cn-hsk20-word-1146",
+          "hanzi": "穿",
+          "pinyin": "chuān"
+        },
+        {
+          "id": "cn-hsk20-word-1148",
+          "hanzi": "次",
+          "pinyin": "cì"
+        },
+        {
+          "id": "cn-hsk20-word-1149",
+          "hanzi": "错",
+          "pinyin": "cuò"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l2-social-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l2-social-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l2-social-2",
+      "title": "HSK 2 · Giao tiếp 2",
+      "title_vi": "HSK 2 · Giao tiếp 2",
+      "topic": "social",
+      "edition": "2.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk20-word-1151",
+        "cn-hsk20-word-5663",
+        "cn-hsk20-word-5664",
+        "cn-hsk20-word-1157",
+        "cn-hsk20-word-1158",
+        "cn-hsk20-word-1159",
+        "cn-hsk20-word-1160",
+        "cn-hsk20-word-1161",
+        "cn-hsk20-word-1163"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1151",
+          "hanzi": "大家",
+          "pinyin": "dàjiā"
+        },
+        {
+          "id": "cn-hsk20-word-5663",
+          "hanzi": "得",
+          "pinyin": "de"
+        },
+        {
+          "id": "cn-hsk20-word-5664",
+          "hanzi": "等",
+          "pinyin": "děng"
+        },
+        {
+          "id": "cn-hsk20-word-1157",
+          "hanzi": "第一",
+          "pinyin": "dìyī"
+        },
+        {
+          "id": "cn-hsk20-word-1158",
+          "hanzi": "懂",
+          "pinyin": "dǒng"
+        },
+        {
+          "id": "cn-hsk20-word-1159",
+          "hanzi": "对",
+          "pinyin": "duì"
+        },
+        {
+          "id": "cn-hsk20-word-1160",
+          "hanzi": "房间",
+          "pinyin": "fángjiān"
+        },
+        {
+          "id": "cn-hsk20-word-1161",
+          "hanzi": "非常",
+          "pinyin": "fēicháng"
+        },
+        {
+          "id": "cn-hsk20-word-1163",
+          "hanzi": "高",
+          "pinyin": "gāo"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l2-social-2-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l2-social-2-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l2-social-3",
+      "title": "HSK 2 · Giao tiếp 3",
+      "title_vi": "HSK 2 · Giao tiếp 3",
+      "topic": "social",
+      "edition": "2.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk20-word-5665",
+        "cn-hsk20-word-5666",
+        "cn-hsk20-word-1176",
+        "cn-hsk20-word-1177",
+        "cn-hsk20-word-1187",
+        "cn-hsk20-word-1188",
+        "cn-hsk20-word-1190",
+        "cn-hsk20-word-1192",
+        "cn-hsk20-word-1193"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-5665",
+          "hanzi": "过",
+          "pinyin": "guo"
+        },
+        {
+          "id": "cn-hsk20-word-5666",
+          "hanzi": "还",
+          "pinyin": "hái"
+        },
+        {
+          "id": "cn-hsk20-word-1176",
+          "hanzi": "黑",
+          "pinyin": "hēi"
+        },
+        {
+          "id": "cn-hsk20-word-1177",
+          "hanzi": "红",
+          "pinyin": "hóng"
+        },
+        {
+          "id": "cn-hsk20-word-1187",
+          "hanzi": "就",
+          "pinyin": "jiù"
+        },
+        {
+          "id": "cn-hsk20-word-1188",
+          "hanzi": "觉得",
+          "pinyin": "juéde"
+        },
+        {
+          "id": "cn-hsk20-word-1190",
+          "hanzi": "开始",
+          "pinyin": "kāishǐ"
+        },
+        {
+          "id": "cn-hsk20-word-1192",
+          "hanzi": "可能",
+          "pinyin": "kěnéng"
+        },
+        {
+          "id": "cn-hsk20-word-1193",
+          "hanzi": "可以",
+          "pinyin": "kěyǐ"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l2-social-3-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l2-social-3-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l2-social-4",
+      "title": "HSK 2 · Giao tiếp 4",
+      "title_vi": "HSK 2 · Giao tiếp 4",
+      "topic": "social",
+      "edition": "2.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk20-word-1195",
+        "cn-hsk20-word-1196",
+        "cn-hsk20-word-1198",
+        "cn-hsk20-word-1042",
+        "cn-hsk20-word-1203",
+        "cn-hsk20-word-1204",
+        "cn-hsk20-word-1205",
+        "cn-hsk20-word-1207",
+        "cn-hsk20-word-5667"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1195",
+          "hanzi": "快",
+          "pinyin": "kuài"
+        },
+        {
+          "id": "cn-hsk20-word-1196",
+          "hanzi": "快乐",
+          "pinyin": "kuàilè"
+        },
+        {
+          "id": "cn-hsk20-word-1198",
+          "hanzi": "两",
+          "pinyin": "liǎng"
+        },
+        {
+          "id": "cn-hsk20-word-1042",
+          "hanzi": "零",
+          "pinyin": "líng"
+        },
+        {
+          "id": "cn-hsk20-word-1203",
+          "hanzi": "慢",
+          "pinyin": "màn"
+        },
+        {
+          "id": "cn-hsk20-word-1204",
+          "hanzi": "忙",
+          "pinyin": "máng"
+        },
+        {
+          "id": "cn-hsk20-word-1205",
+          "hanzi": "每",
+          "pinyin": "měi"
+        },
+        {
+          "id": "cn-hsk20-word-1207",
+          "hanzi": "门",
+          "pinyin": "mén"
+        },
+        {
+          "id": "cn-hsk20-word-5667",
+          "hanzi": "男",
+          "pinyin": "nán"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l2-social-4-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l2-social-4-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l2-social-5",
+      "title": "HSK 2 · Giao tiếp 5",
+      "title_vi": "HSK 2 · Giao tiếp 5",
+      "topic": "social",
+      "edition": "2.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk20-word-1209",
+        "cn-hsk20-word-5668",
+        "cn-hsk20-word-1218",
+        "cn-hsk20-word-1219",
+        "cn-hsk20-word-1220",
+        "cn-hsk20-word-1221",
+        "cn-hsk20-word-1225",
+        "cn-hsk20-word-3045",
+        "cn-hsk20-word-1086"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1209",
+          "hanzi": "您",
+          "pinyin": "nín"
+        },
+        {
+          "id": "cn-hsk20-word-5668",
+          "hanzi": "女",
+          "pinyin": "nǚ"
+        },
+        {
+          "id": "cn-hsk20-word-1218",
+          "hanzi": "千",
+          "pinyin": "qiān"
+        },
+        {
+          "id": "cn-hsk20-word-1219",
+          "hanzi": "晴",
+          "pinyin": "qíng"
+        },
+        {
+          "id": "cn-hsk20-word-1220",
+          "hanzi": "去年",
+          "pinyin": "qùnián"
+        },
+        {
+          "id": "cn-hsk20-word-1221",
+          "hanzi": "让",
+          "pinyin": "ràng"
+        },
+        {
+          "id": "cn-hsk20-word-1225",
+          "hanzi": "生日",
+          "pinyin": "shēngrì"
+        },
+        {
+          "id": "cn-hsk20-word-3045",
+          "hanzi": "事情",
+          "pinyin": "shìqing"
+        },
+        {
+          "id": "cn-hsk20-word-1086",
+          "hanzi": "说话",
+          "pinyin": "shuōhuà"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l2-social-5-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l2-social-5-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l2-social-6",
+      "title": "HSK 2 · Giao tiếp 6",
+      "title_vi": "HSK 2 · Giao tiếp 6",
+      "topic": "social",
+      "edition": "2.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk20-word-1230",
+        "cn-hsk20-word-5669",
+        "cn-hsk20-word-1232",
+        "cn-hsk20-word-1237",
+        "cn-hsk20-word-1240",
+        "cn-hsk20-word-1241",
+        "cn-hsk20-word-1242",
+        "cn-hsk20-word-1244",
+        "cn-hsk20-word-1245"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1230",
+          "hanzi": "送",
+          "pinyin": "sòng"
+        },
+        {
+          "id": "cn-hsk20-word-5669",
+          "hanzi": "虽然……但是……",
+          "pinyin": "suī rán dàn shì"
+        },
+        {
+          "id": "cn-hsk20-word-1232",
+          "hanzi": "它",
+          "pinyin": "tā"
+        },
+        {
+          "id": "cn-hsk20-word-1237",
+          "hanzi": "完",
+          "pinyin": "wán"
+        },
+        {
+          "id": "cn-hsk20-word-1240",
+          "hanzi": "为什么",
+          "pinyin": "wèishénme"
+        },
+        {
+          "id": "cn-hsk20-word-1241",
+          "hanzi": "问",
+          "pinyin": "wèn"
+        },
+        {
+          "id": "cn-hsk20-word-1242",
+          "hanzi": "问题",
+          "pinyin": "wèntí"
+        },
+        {
+          "id": "cn-hsk20-word-1244",
+          "hanzi": "希望",
+          "pinyin": "xīwàng"
+        },
+        {
+          "id": "cn-hsk20-word-1245",
+          "hanzi": "洗",
+          "pinyin": "xǐ"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l2-social-6-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l2-social-6-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l2-social-7",
+      "title": "HSK 2 · Giao tiếp 7",
+      "title_vi": "HSK 2 · Giao tiếp 7",
+      "topic": "social",
+      "edition": "2.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk20-word-1247",
+        "cn-hsk20-word-1248",
+        "cn-hsk20-word-1249",
+        "cn-hsk20-word-1251",
+        "cn-hsk20-word-1255",
+        "cn-hsk20-word-1257",
+        "cn-hsk20-word-5670",
+        "cn-hsk20-word-1258",
+        "cn-hsk20-word-1259"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1247",
+          "hanzi": "笑",
+          "pinyin": "xiào"
+        },
+        {
+          "id": "cn-hsk20-word-1248",
+          "hanzi": "新",
+          "pinyin": "xīn"
+        },
+        {
+          "id": "cn-hsk20-word-1249",
+          "hanzi": "姓",
+          "pinyin": "xìng"
+        },
+        {
+          "id": "cn-hsk20-word-1251",
+          "hanzi": "雪",
+          "pinyin": "xuě"
+        },
+        {
+          "id": "cn-hsk20-word-1255",
+          "hanzi": "要",
+          "pinyin": "yào"
+        },
+        {
+          "id": "cn-hsk20-word-1257",
+          "hanzi": "也",
+          "pinyin": "yě"
+        },
+        {
+          "id": "cn-hsk20-word-5670",
+          "hanzi": "一下",
+          "pinyin": "yīxià"
+        },
+        {
+          "id": "cn-hsk20-word-1258",
+          "hanzi": "已经",
+          "pinyin": "yǐjīng"
+        },
+        {
+          "id": "cn-hsk20-word-1259",
+          "hanzi": "一起",
+          "pinyin": "yìqǐ"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l2-social-7-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l2-social-7-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l2-social-8",
+      "title": "HSK 2 · Giao tiếp 8",
+      "title_vi": "HSK 2 · Giao tiếp 8",
+      "topic": "social",
+      "edition": "2.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk20-word-1260",
+        "cn-hsk20-word-1261",
+        "cn-hsk20-word-5671",
+        "cn-hsk20-word-1269",
+        "cn-hsk20-word-1273",
+        "cn-hsk20-word-1274",
+        "cn-hsk20-word-1275",
+        "cn-hsk20-word-1276",
+        "cn-hsk20-word-5672"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1260",
+          "hanzi": "意思",
+          "pinyin": "yìsi"
+        },
+        {
+          "id": "cn-hsk20-word-1261",
+          "hanzi": "阴",
+          "pinyin": "yīn"
+        },
+        {
+          "id": "cn-hsk20-word-5671",
+          "hanzi": "因为……所以……",
+          "pinyin": "yīn wèi suǒ yǐ"
+        },
+        {
+          "id": "cn-hsk20-word-1269",
+          "hanzi": "再",
+          "pinyin": "zài"
+        },
+        {
+          "id": "cn-hsk20-word-1273",
+          "hanzi": "找",
+          "pinyin": "zhǎo"
+        },
+        {
+          "id": "cn-hsk20-word-1274",
+          "hanzi": "着",
+          "pinyin": "zhe"
+        },
+        {
+          "id": "cn-hsk20-word-1275",
+          "hanzi": "真",
+          "pinyin": "zhēn"
+        },
+        {
+          "id": "cn-hsk20-word-1276",
+          "hanzi": "正在",
+          "pinyin": "zhèngzài"
+        },
+        {
+          "id": "cn-hsk20-word-5672",
+          "hanzi": "只",
+          "pinyin": "zhī"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l2-social-8-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l2-social-8-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l2-social-9",
+      "title": "HSK 2 · Giao tiếp 9",
+      "title_vi": "HSK 2 · Giao tiếp 9",
+      "topic": "social",
+      "edition": "2.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk20-word-3395",
+        "cn-hsk20-word-1277",
+        "cn-hsk20-word-1279",
+        "cn-hsk20-word-1280"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-3395",
+          "hanzi": "知道",
+          "pinyin": "zhīdào"
+        },
+        {
+          "id": "cn-hsk20-word-1277",
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi"
+        },
+        {
+          "id": "cn-hsk20-word-1279",
+          "hanzi": "走",
+          "pinyin": "zǒu"
+        },
+        {
+          "id": "cn-hsk20-word-1280",
+          "hanzi": "最",
+          "pinyin": "zuì"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l2-social-9-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l2-social-9-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l1-travel-1",
+      "title": "HSK 1 · Du lịch 1",
+      "title_vi": "HSK 1 · Du lịch 1",
+      "topic": "travel",
+      "edition": "2.0",
+      "level": 1,
+      "word_ids": [
+        "cn-hsk20-word-992",
+        "cn-hsk20-word-999",
+        "cn-hsk20-word-5657",
+        "cn-hsk20-word-1016"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-992",
+          "hanzi": "北京",
+          "pinyin": "běijīng"
+        },
+        {
+          "id": "cn-hsk20-word-999",
+          "hanzi": "出租车",
+          "pinyin": "chūzūchē"
+        },
+        {
+          "id": "cn-hsk20-word-5657",
+          "hanzi": "饭店",
+          "pinyin": "fàndiàn"
+        },
+        {
+          "id": "cn-hsk20-word-1016",
+          "hanzi": "飞机",
+          "pinyin": "fēijī"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l1-travel-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l1-travel-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l1-directions-1",
+      "title": "HSK 1 · Hỏi đường 1",
+      "title_vi": "HSK 1 · Hỏi đường 1",
+      "topic": "directions",
+      "edition": "2.0",
+      "level": 1,
+      "word_ids": [
+        "cn-hsk20-word-4277",
+        "cn-hsk20-word-1041",
+        "cn-hsk20-word-1067",
+        "cn-hsk20-word-2996",
+        "cn-hsk20-word-1100"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-4277",
+          "hanzi": "后面",
+          "pinyin": "hòumiàn"
+        },
+        {
+          "id": "cn-hsk20-word-1041",
+          "hanzi": "里",
+          "pinyin": "lǐ"
+        },
+        {
+          "id": "cn-hsk20-word-1067",
+          "hanzi": "前面",
+          "pinyin": "qiánmiàn"
+        },
+        {
+          "id": "cn-hsk20-word-2996",
+          "hanzi": "上",
+          "pinyin": "shàng"
+        },
+        {
+          "id": "cn-hsk20-word-1100",
+          "hanzi": "下",
+          "pinyin": "xià"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l1-directions-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l1-directions-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l1-shopping-1",
+      "title": "HSK 1 · Mua sắm 1",
+      "title_vi": "HSK 1 · Mua sắm 1",
+      "topic": "shopping",
+      "edition": "2.0",
+      "level": 1,
+      "word_ids": [
+        "cn-hsk20-word-1036",
+        "cn-hsk20-word-1046",
+        "cn-hsk20-word-1066",
+        "cn-hsk20-word-1075",
+        "cn-hsk20-word-1116"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1036",
+          "hanzi": "块",
+          "pinyin": "kuài"
+        },
+        {
+          "id": "cn-hsk20-word-1046",
+          "hanzi": "买",
+          "pinyin": "mǎi"
+        },
+        {
+          "id": "cn-hsk20-word-1066",
+          "hanzi": "钱",
+          "pinyin": "qián"
+        },
+        {
+          "id": "cn-hsk20-word-1075",
+          "hanzi": "商店",
+          "pinyin": "shāngdiàn"
+        },
+        {
+          "id": "cn-hsk20-word-1116",
+          "hanzi": "衣服",
+          "pinyin": "yīfu"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l1-shopping-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l1-shopping-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l1-food-1",
+      "title": "HSK 1 · Ăn uống 1",
+      "title_vi": "HSK 1 · Ăn uống 1",
+      "topic": "food",
+      "edition": "2.0",
+      "level": 1,
+      "word_ids": [
+        "cn-hsk20-word-996",
+        "cn-hsk20-word-997",
+        "cn-hsk20-word-998",
+        "cn-hsk20-word-1024",
+        "cn-hsk20-word-1050",
+        "cn-hsk20-word-1064",
+        "cn-hsk20-word-1229"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-996",
+          "hanzi": "菜",
+          "pinyin": "cài"
+        },
+        {
+          "id": "cn-hsk20-word-997",
+          "hanzi": "茶",
+          "pinyin": "chá"
+        },
+        {
+          "id": "cn-hsk20-word-998",
+          "hanzi": "吃",
+          "pinyin": "chī"
+        },
+        {
+          "id": "cn-hsk20-word-1024",
+          "hanzi": "喝",
+          "pinyin": "hē"
+        },
+        {
+          "id": "cn-hsk20-word-1050",
+          "hanzi": "米饭",
+          "pinyin": "mǐfàn"
+        },
+        {
+          "id": "cn-hsk20-word-1064",
+          "hanzi": "苹果",
+          "pinyin": "píngguǒ"
+        },
+        {
+          "id": "cn-hsk20-word-1229",
+          "hanzi": "水果",
+          "pinyin": "shuǐguǒ"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l1-food-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l1-food-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l1-school-1",
+      "title": "HSK 1 · Học tập 1",
+      "title_vi": "HSK 1 · Học tập 1",
+      "topic": "school",
+      "edition": "2.0",
+      "level": 1,
+      "word_ids": [
+        "cn-hsk20-word-1009",
+        "cn-hsk20-word-1022",
+        "cn-hsk20-word-1038",
+        "cn-hsk20-word-1083",
+        "cn-hsk20-word-1094",
+        "cn-hsk20-word-1109",
+        "cn-hsk20-word-1112",
+        "cn-hsk20-word-1113",
+        "cn-hsk20-word-1114"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1009",
+          "hanzi": "读",
+          "pinyin": "dú"
+        },
+        {
+          "id": "cn-hsk20-word-1022",
+          "hanzi": "汉语",
+          "pinyin": "hànyǔ"
+        },
+        {
+          "id": "cn-hsk20-word-1038",
+          "hanzi": "老师",
+          "pinyin": "lǎoshī"
+        },
+        {
+          "id": "cn-hsk20-word-1083",
+          "hanzi": "书",
+          "pinyin": "shū"
+        },
+        {
+          "id": "cn-hsk20-word-1094",
+          "hanzi": "同学",
+          "pinyin": "tóngxué"
+        },
+        {
+          "id": "cn-hsk20-word-1109",
+          "hanzi": "写",
+          "pinyin": "xiě"
+        },
+        {
+          "id": "cn-hsk20-word-1112",
+          "hanzi": "学生",
+          "pinyin": "xuésheng"
+        },
+        {
+          "id": "cn-hsk20-word-1113",
+          "hanzi": "学习",
+          "pinyin": "xuéxí"
+        },
+        {
+          "id": "cn-hsk20-word-1114",
+          "hanzi": "学校",
+          "pinyin": "xuéxiào"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l1-school-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l1-school-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l1-school-2",
+      "title": "HSK 1 · Học tập 2",
+      "title_vi": "HSK 1 · Học tập 2",
+      "topic": "school",
+      "edition": "2.0",
+      "level": 1,
+      "word_ids": [
+        "cn-hsk20-word-1132"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1132",
+          "hanzi": "字",
+          "pinyin": "zì"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l1-school-2-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l1-school-2-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l1-family-1",
+      "title": "HSK 1 · Gia đình 1",
+      "title_vi": "HSK 1 · Gia đình 1",
+      "topic": "family",
+      "edition": "2.0",
+      "level": 1,
+      "word_ids": [
+        "cn-hsk20-word-990",
+        "cn-hsk20-word-1013",
+        "cn-hsk20-word-1030",
+        "cn-hsk20-word-1044",
+        "cn-hsk20-word-1061",
+        "cn-hsk20-word-1062"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-990",
+          "hanzi": "爸爸",
+          "pinyin": "bàba"
+        },
+        {
+          "id": "cn-hsk20-word-1013",
+          "hanzi": "儿子",
+          "pinyin": "érzi"
+        },
+        {
+          "id": "cn-hsk20-word-1030",
+          "hanzi": "家",
+          "pinyin": "jiā"
+        },
+        {
+          "id": "cn-hsk20-word-1044",
+          "hanzi": "妈妈",
+          "pinyin": "māma"
+        },
+        {
+          "id": "cn-hsk20-word-1061",
+          "hanzi": "女儿",
+          "pinyin": "nǚér"
+        },
+        {
+          "id": "cn-hsk20-word-1062",
+          "hanzi": "朋友",
+          "pinyin": "péngyou"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l1-family-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l1-family-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l1-health-1",
+      "title": "HSK 1 · Sức khỏe 1",
+      "title_vi": "HSK 1 · Sức khỏe 1",
+      "topic": "health",
+      "edition": "2.0",
+      "level": 1,
+      "word_ids": [
+        "cn-hsk20-word-1040",
+        "cn-hsk20-word-1070",
+        "cn-hsk20-word-1117",
+        "cn-hsk20-word-1118"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1040",
+          "hanzi": "冷",
+          "pinyin": "lěng"
+        },
+        {
+          "id": "cn-hsk20-word-1070",
+          "hanzi": "热",
+          "pinyin": "rè"
+        },
+        {
+          "id": "cn-hsk20-word-1117",
+          "hanzi": "医生",
+          "pinyin": "yīshēng"
+        },
+        {
+          "id": "cn-hsk20-word-1118",
+          "hanzi": "医院",
+          "pinyin": "yīyuàn"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l1-health-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l1-health-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l1-routine-1",
+      "title": "HSK 1 · Sinh hoạt 1",
+      "title_vi": "HSK 1 · Sinh hoạt 1",
+      "topic": "routine",
+      "edition": "2.0",
+      "level": 1,
+      "word_ids": [
+        "cn-hsk20-word-1017",
+        "cn-hsk20-word-1032",
+        "cn-hsk20-word-1051",
+        "cn-hsk20-word-1060",
+        "cn-hsk20-word-1076",
+        "cn-hsk20-word-1081",
+        "cn-hsk20-word-1085",
+        "cn-hsk20-word-1101",
+        "cn-hsk20-word-1104"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1017",
+          "hanzi": "分钟",
+          "pinyin": "fēnzhōng"
+        },
+        {
+          "id": "cn-hsk20-word-1032",
+          "hanzi": "今天",
+          "pinyin": "jīntiān"
+        },
+        {
+          "id": "cn-hsk20-word-1051",
+          "hanzi": "明天",
+          "pinyin": "míngtiān"
+        },
+        {
+          "id": "cn-hsk20-word-1060",
+          "hanzi": "年",
+          "pinyin": "nián"
+        },
+        {
+          "id": "cn-hsk20-word-1076",
+          "hanzi": "上午",
+          "pinyin": "shàngwǔ"
+        },
+        {
+          "id": "cn-hsk20-word-1081",
+          "hanzi": "时候",
+          "pinyin": "shíhou"
+        },
+        {
+          "id": "cn-hsk20-word-1085",
+          "hanzi": "睡觉",
+          "pinyin": "shuìjiào"
+        },
+        {
+          "id": "cn-hsk20-word-1101",
+          "hanzi": "下午",
+          "pinyin": "xiàwǔ"
+        },
+        {
+          "id": "cn-hsk20-word-1104",
+          "hanzi": "现在",
+          "pinyin": "xiànzài"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l1-routine-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l1-routine-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l1-routine-2",
+      "title": "HSK 1 · Sinh hoạt 2",
+      "title_vi": "HSK 1 · Sinh hoạt 2",
+      "topic": "routine",
+      "edition": "2.0",
+      "level": 1,
+      "word_ids": [
+        "cn-hsk20-word-1111",
+        "cn-hsk20-word-1121",
+        "cn-hsk20-word-1129",
+        "cn-hsk20-word-1133"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1111",
+          "hanzi": "星期",
+          "pinyin": "xīngqī"
+        },
+        {
+          "id": "cn-hsk20-word-1121",
+          "hanzi": "月",
+          "pinyin": "yuè"
+        },
+        {
+          "id": "cn-hsk20-word-1129",
+          "hanzi": "中午",
+          "pinyin": "zhōngwǔ"
+        },
+        {
+          "id": "cn-hsk20-word-1133",
+          "hanzi": "昨天",
+          "pinyin": "zuótiān"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l1-routine-2-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l1-routine-2-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l1-hobbies-1",
+      "title": "HSK 1 · Sở thích 1",
+      "title_vi": "HSK 1 · Sở thích 1",
+      "topic": "hobbies",
+      "edition": "2.0",
+      "level": 1,
+      "word_ids": [
+        "cn-hsk20-word-1005",
+        "cn-hsk20-word-1006"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1005",
+          "hanzi": "电视",
+          "pinyin": "diànshì"
+        },
+        {
+          "id": "cn-hsk20-word-1006",
+          "hanzi": "电影",
+          "pinyin": "diànyǐng"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l1-hobbies-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l1-hobbies-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l1-work-1",
+      "title": "HSK 1 · Công việc 1",
+      "title_vi": "HSK 1 · Công việc 1",
+      "topic": "work",
+      "edition": "2.0",
+      "level": 1,
+      "word_ids": [
+        "cn-hsk20-word-1020"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1020",
+          "hanzi": "工作",
+          "pinyin": "gōngzuò"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l1-work-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l1-work-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l1-technology-1",
+      "title": "HSK 1 · Công nghệ 1",
+      "title_vi": "HSK 1 · Công nghệ 1",
+      "topic": "technology",
+      "edition": "2.0",
+      "level": 1,
+      "word_ids": [
+        "cn-hsk20-word-1000",
+        "cn-hsk20-word-1004"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1000",
+          "hanzi": "打电话",
+          "pinyin": "dǎdiànhuà"
+        },
+        {
+          "id": "cn-hsk20-word-1004",
+          "hanzi": "电脑",
+          "pinyin": "diànnǎo"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l1-technology-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l1-technology-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l1-social-1",
+      "title": "HSK 1 · Giao tiếp 1",
+      "title_vi": "HSK 1 · Giao tiếp 1",
+      "topic": "social",
+      "edition": "2.0",
+      "level": 1,
+      "word_ids": [
+        "cn-hsk20-word-988",
+        "cn-hsk20-word-989",
+        "cn-hsk20-word-991",
+        "cn-hsk20-word-993",
+        "cn-hsk20-word-994",
+        "cn-hsk20-word-995",
+        "cn-hsk20-word-1001",
+        "cn-hsk20-word-1002",
+        "cn-hsk20-word-1003"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-988",
+          "hanzi": "爱",
+          "pinyin": "ài"
+        },
+        {
+          "id": "cn-hsk20-word-989",
+          "hanzi": "八",
+          "pinyin": "bā"
+        },
+        {
+          "id": "cn-hsk20-word-991",
+          "hanzi": "杯子",
+          "pinyin": "bēizi"
+        },
+        {
+          "id": "cn-hsk20-word-993",
+          "hanzi": "本",
+          "pinyin": "běn"
+        },
+        {
+          "id": "cn-hsk20-word-994",
+          "hanzi": "不客气",
+          "pinyin": "bùkèqi"
+        },
+        {
+          "id": "cn-hsk20-word-995",
+          "hanzi": "不",
+          "pinyin": "bù"
+        },
+        {
+          "id": "cn-hsk20-word-1001",
+          "hanzi": "大",
+          "pinyin": "dà"
+        },
+        {
+          "id": "cn-hsk20-word-1002",
+          "hanzi": "的",
+          "pinyin": "de"
+        },
+        {
+          "id": "cn-hsk20-word-1003",
+          "hanzi": "点",
+          "pinyin": "diǎn"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l1-social-1-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l1-social-1-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l1-social-2",
+      "title": "HSK 1 · Giao tiếp 2",
+      "title_vi": "HSK 1 · Giao tiếp 2",
+      "topic": "social",
+      "edition": "2.0",
+      "level": 1,
+      "word_ids": [
+        "cn-hsk20-word-1007",
+        "cn-hsk20-word-1008",
+        "cn-hsk20-word-1010",
+        "cn-hsk20-word-1011",
+        "cn-hsk20-word-1012",
+        "cn-hsk20-word-1014",
+        "cn-hsk20-word-1018",
+        "cn-hsk20-word-1019",
+        "cn-hsk20-word-1021"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1007",
+          "hanzi": "东西",
+          "pinyin": "dōngxi"
+        },
+        {
+          "id": "cn-hsk20-word-1008",
+          "hanzi": "都",
+          "pinyin": "dōu"
+        },
+        {
+          "id": "cn-hsk20-word-1010",
+          "hanzi": "对不起",
+          "pinyin": "duìbuqǐ"
+        },
+        {
+          "id": "cn-hsk20-word-1011",
+          "hanzi": "多",
+          "pinyin": "duō"
+        },
+        {
+          "id": "cn-hsk20-word-1012",
+          "hanzi": "多少",
+          "pinyin": "duōshǎo"
+        },
+        {
+          "id": "cn-hsk20-word-1014",
+          "hanzi": "二",
+          "pinyin": "èr"
+        },
+        {
+          "id": "cn-hsk20-word-1018",
+          "hanzi": "高兴",
+          "pinyin": "gāoxìng"
+        },
+        {
+          "id": "cn-hsk20-word-1019",
+          "hanzi": "个",
+          "pinyin": "gè"
+        },
+        {
+          "id": "cn-hsk20-word-1021",
+          "hanzi": "狗",
+          "pinyin": "gǒu"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l1-social-2-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l1-social-2-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l1-social-3",
+      "title": "HSK 1 · Giao tiếp 3",
+      "title_vi": "HSK 1 · Giao tiếp 3",
+      "topic": "social",
+      "edition": "2.0",
+      "level": 1,
+      "word_ids": [
+        "cn-hsk20-word-1023",
+        "cn-hsk20-word-1175",
+        "cn-hsk20-word-1025",
+        "cn-hsk20-word-1026",
+        "cn-hsk20-word-1027",
+        "cn-hsk20-word-1028",
+        "cn-hsk20-word-1388",
+        "cn-hsk20-word-1031",
+        "cn-hsk20-word-1033"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1023",
+          "hanzi": "好",
+          "pinyin": "hǎo"
+        },
+        {
+          "id": "cn-hsk20-word-1175",
+          "hanzi": "号",
+          "pinyin": "hào"
+        },
+        {
+          "id": "cn-hsk20-word-1025",
+          "hanzi": "和",
+          "pinyin": "hé"
+        },
+        {
+          "id": "cn-hsk20-word-1026",
+          "hanzi": "很",
+          "pinyin": "hěn"
+        },
+        {
+          "id": "cn-hsk20-word-1027",
+          "hanzi": "回",
+          "pinyin": "huí"
+        },
+        {
+          "id": "cn-hsk20-word-1028",
+          "hanzi": "会",
+          "pinyin": "huì"
+        },
+        {
+          "id": "cn-hsk20-word-1388",
+          "hanzi": "几",
+          "pinyin": "jǐ"
+        },
+        {
+          "id": "cn-hsk20-word-1031",
+          "hanzi": "叫",
+          "pinyin": "jiào"
+        },
+        {
+          "id": "cn-hsk20-word-1033",
+          "hanzi": "九",
+          "pinyin": "jiǔ"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l1-social-3-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l1-social-3-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l1-social-4",
+      "title": "HSK 1 · Giao tiếp 4",
+      "title_vi": "HSK 1 · Giao tiếp 4",
+      "topic": "social",
+      "edition": "2.0",
+      "level": 1,
+      "word_ids": [
+        "cn-hsk20-word-1034",
+        "cn-hsk20-word-1416",
+        "cn-hsk20-word-1035",
+        "cn-hsk20-word-1037",
+        "cn-hsk20-word-1039",
+        "cn-hsk20-word-1043",
+        "cn-hsk20-word-1045",
+        "cn-hsk20-word-1047",
+        "cn-hsk20-word-1049"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1034",
+          "hanzi": "开",
+          "pinyin": "kāi"
+        },
+        {
+          "id": "cn-hsk20-word-1416",
+          "hanzi": "看",
+          "pinyin": "kàn"
+        },
+        {
+          "id": "cn-hsk20-word-1035",
+          "hanzi": "看见",
+          "pinyin": "kànjiàn"
+        },
+        {
+          "id": "cn-hsk20-word-1037",
+          "hanzi": "来",
+          "pinyin": "lái"
+        },
+        {
+          "id": "cn-hsk20-word-1039",
+          "hanzi": "了",
+          "pinyin": "le"
+        },
+        {
+          "id": "cn-hsk20-word-1043",
+          "hanzi": "六",
+          "pinyin": "liù"
+        },
+        {
+          "id": "cn-hsk20-word-1045",
+          "hanzi": "吗",
+          "pinyin": "ma"
+        },
+        {
+          "id": "cn-hsk20-word-1047",
+          "hanzi": "猫",
+          "pinyin": "māo"
+        },
+        {
+          "id": "cn-hsk20-word-1049",
+          "hanzi": "没关系",
+          "pinyin": "méiguānxi"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l1-social-4-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l1-social-4-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l1-social-5",
+      "title": "HSK 1 · Giao tiếp 5",
+      "title_vi": "HSK 1 · Giao tiếp 5",
+      "topic": "social",
+      "edition": "2.0",
+      "level": 1,
+      "word_ids": [
+        "cn-hsk20-word-5658",
+        "cn-hsk20-word-1052",
+        "cn-hsk20-word-1053",
+        "cn-hsk20-word-1054",
+        "cn-hsk20-word-1055",
+        "cn-hsk20-word-1057",
+        "cn-hsk20-word-1058",
+        "cn-hsk20-word-1059",
+        "cn-hsk20-word-1063"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-5658",
+          "hanzi": "没有",
+          "pinyin": "méiyǒu"
+        },
+        {
+          "id": "cn-hsk20-word-1052",
+          "hanzi": "名字",
+          "pinyin": "míngzi"
+        },
+        {
+          "id": "cn-hsk20-word-1053",
+          "hanzi": "哪",
+          "pinyin": "nǎ"
+        },
+        {
+          "id": "cn-hsk20-word-1054",
+          "hanzi": "哪儿",
+          "pinyin": "nǎr"
+        },
+        {
+          "id": "cn-hsk20-word-1055",
+          "hanzi": "那",
+          "pinyin": "nà"
+        },
+        {
+          "id": "cn-hsk20-word-1057",
+          "hanzi": "呢",
+          "pinyin": "ne"
+        },
+        {
+          "id": "cn-hsk20-word-1058",
+          "hanzi": "能",
+          "pinyin": "néng"
+        },
+        {
+          "id": "cn-hsk20-word-1059",
+          "hanzi": "你",
+          "pinyin": "nǐ"
+        },
+        {
+          "id": "cn-hsk20-word-1063",
+          "hanzi": "漂亮",
+          "pinyin": "piàoliang"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l1-social-5-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l1-social-5-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l1-social-6",
+      "title": "HSK 1 · Giao tiếp 6",
+      "title_vi": "HSK 1 · Giao tiếp 6",
+      "topic": "social",
+      "edition": "2.0",
+      "level": 1,
+      "word_ids": [
+        "cn-hsk20-word-1065",
+        "cn-hsk20-word-1068",
+        "cn-hsk20-word-1069",
+        "cn-hsk20-word-1071",
+        "cn-hsk20-word-1072",
+        "cn-hsk20-word-1074",
+        "cn-hsk20-word-1077",
+        "cn-hsk20-word-1078",
+        "cn-hsk20-word-1079"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1065",
+          "hanzi": "七",
+          "pinyin": "qī"
+        },
+        {
+          "id": "cn-hsk20-word-1068",
+          "hanzi": "请",
+          "pinyin": "qǐng"
+        },
+        {
+          "id": "cn-hsk20-word-1069",
+          "hanzi": "去",
+          "pinyin": "qù"
+        },
+        {
+          "id": "cn-hsk20-word-1071",
+          "hanzi": "人",
+          "pinyin": "rén"
+        },
+        {
+          "id": "cn-hsk20-word-1072",
+          "hanzi": "认识",
+          "pinyin": "rènshi"
+        },
+        {
+          "id": "cn-hsk20-word-1074",
+          "hanzi": "三",
+          "pinyin": "sān"
+        },
+        {
+          "id": "cn-hsk20-word-1077",
+          "hanzi": "少",
+          "pinyin": "shǎo"
+        },
+        {
+          "id": "cn-hsk20-word-1078",
+          "hanzi": "谁",
+          "pinyin": "shéi"
+        },
+        {
+          "id": "cn-hsk20-word-1079",
+          "hanzi": "什么",
+          "pinyin": "shénme"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l1-social-6-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l1-social-6-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l1-social-7",
+      "title": "HSK 1 · Giao tiếp 7",
+      "title_vi": "HSK 1 · Giao tiếp 7",
+      "topic": "social",
+      "edition": "2.0",
+      "level": 1,
+      "word_ids": [
+        "cn-hsk20-word-1080",
+        "cn-hsk20-word-1082",
+        "cn-hsk20-word-1084",
+        "cn-hsk20-word-5659",
+        "cn-hsk20-word-1087",
+        "cn-hsk20-word-1088",
+        "cn-hsk20-word-1089",
+        "cn-hsk20-word-1090",
+        "cn-hsk20-word-1091"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1080",
+          "hanzi": "十",
+          "pinyin": "shí"
+        },
+        {
+          "id": "cn-hsk20-word-1082",
+          "hanzi": "是",
+          "pinyin": "shì"
+        },
+        {
+          "id": "cn-hsk20-word-1084",
+          "hanzi": "水",
+          "pinyin": "shuǐ"
+        },
+        {
+          "id": "cn-hsk20-word-5659",
+          "hanzi": "说",
+          "pinyin": "shuō"
+        },
+        {
+          "id": "cn-hsk20-word-1087",
+          "hanzi": "四",
+          "pinyin": "sì"
+        },
+        {
+          "id": "cn-hsk20-word-1088",
+          "hanzi": "岁",
+          "pinyin": "suì"
+        },
+        {
+          "id": "cn-hsk20-word-1089",
+          "hanzi": "他",
+          "pinyin": "tā"
+        },
+        {
+          "id": "cn-hsk20-word-1090",
+          "hanzi": "她",
+          "pinyin": "tā"
+        },
+        {
+          "id": "cn-hsk20-word-1091",
+          "hanzi": "太",
+          "pinyin": "tài"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l1-social-7-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l1-social-7-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l1-social-8",
+      "title": "HSK 1 · Giao tiếp 8",
+      "title_vi": "HSK 1 · Giao tiếp 8",
+      "topic": "social",
+      "edition": "2.0",
+      "level": 1,
+      "word_ids": [
+        "cn-hsk20-word-1092",
+        "cn-hsk20-word-1093",
+        "cn-hsk20-word-5660",
+        "cn-hsk20-word-1096",
+        "cn-hsk20-word-1097",
+        "cn-hsk20-word-1098",
+        "cn-hsk20-word-1099",
+        "cn-hsk20-word-1102",
+        "cn-hsk20-word-1103"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1092",
+          "hanzi": "天气",
+          "pinyin": "tiānqì"
+        },
+        {
+          "id": "cn-hsk20-word-1093",
+          "hanzi": "听",
+          "pinyin": "tīng"
+        },
+        {
+          "id": "cn-hsk20-word-5660",
+          "hanzi": "喂",
+          "pinyin": "wèi"
+        },
+        {
+          "id": "cn-hsk20-word-1096",
+          "hanzi": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "id": "cn-hsk20-word-1097",
+          "hanzi": "我们",
+          "pinyin": "wǒmen"
+        },
+        {
+          "id": "cn-hsk20-word-1098",
+          "hanzi": "五",
+          "pinyin": "wǔ"
+        },
+        {
+          "id": "cn-hsk20-word-1099",
+          "hanzi": "喜欢",
+          "pinyin": "xǐhuan"
+        },
+        {
+          "id": "cn-hsk20-word-1102",
+          "hanzi": "下雨",
+          "pinyin": "xiàyǔ"
+        },
+        {
+          "id": "cn-hsk20-word-1103",
+          "hanzi": "先生",
+          "pinyin": "xiānsheng"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l1-social-8-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l1-social-8-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l1-social-9",
+      "title": "HSK 1 · Giao tiếp 9",
+      "title_vi": "HSK 1 · Giao tiếp 9",
+      "topic": "social",
+      "edition": "2.0",
+      "level": 1,
+      "word_ids": [
+        "cn-hsk20-word-1105",
+        "cn-hsk20-word-1106",
+        "cn-hsk20-word-1107",
+        "cn-hsk20-word-1108",
+        "cn-hsk20-word-1110",
+        "cn-hsk20-word-1115",
+        "cn-hsk20-word-5661",
+        "cn-hsk20-word-1119",
+        "cn-hsk20-word-1120"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1105",
+          "hanzi": "想",
+          "pinyin": "xiǎng"
+        },
+        {
+          "id": "cn-hsk20-word-1106",
+          "hanzi": "小",
+          "pinyin": "xiǎo"
+        },
+        {
+          "id": "cn-hsk20-word-1107",
+          "hanzi": "小姐",
+          "pinyin": "xiǎojiě"
+        },
+        {
+          "id": "cn-hsk20-word-1108",
+          "hanzi": "些",
+          "pinyin": "xiē"
+        },
+        {
+          "id": "cn-hsk20-word-1110",
+          "hanzi": "谢谢",
+          "pinyin": "xièxie"
+        },
+        {
+          "id": "cn-hsk20-word-1115",
+          "hanzi": "一",
+          "pinyin": "yī"
+        },
+        {
+          "id": "cn-hsk20-word-5661",
+          "hanzi": "一点儿",
+          "pinyin": "yīdiǎnr"
+        },
+        {
+          "id": "cn-hsk20-word-1119",
+          "hanzi": "椅子",
+          "pinyin": "yǐzi"
+        },
+        {
+          "id": "cn-hsk20-word-1120",
+          "hanzi": "有",
+          "pinyin": "yǒu"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l1-social-9-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l1-social-9-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l1-social-10",
+      "title": "HSK 1 · Giao tiếp 10",
+      "title_vi": "HSK 1 · Giao tiếp 10",
+      "topic": "social",
+      "edition": "2.0",
+      "level": 1,
+      "word_ids": [
+        "cn-hsk20-word-1122",
+        "cn-hsk20-word-1123",
+        "cn-hsk20-word-1124",
+        "cn-hsk20-word-1125",
+        "cn-hsk20-word-1126",
+        "cn-hsk20-word-1128",
+        "cn-hsk20-word-1130",
+        "cn-hsk20-word-1131",
+        "cn-hsk20-word-1134"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1122",
+          "hanzi": "在",
+          "pinyin": "zài"
+        },
+        {
+          "id": "cn-hsk20-word-1123",
+          "hanzi": "再见",
+          "pinyin": "zàijiàn"
+        },
+        {
+          "id": "cn-hsk20-word-1124",
+          "hanzi": "怎么",
+          "pinyin": "zěnme"
+        },
+        {
+          "id": "cn-hsk20-word-1125",
+          "hanzi": "怎么样",
+          "pinyin": "zěnmeyàng"
+        },
+        {
+          "id": "cn-hsk20-word-1126",
+          "hanzi": "这",
+          "pinyin": "zhè"
+        },
+        {
+          "id": "cn-hsk20-word-1128",
+          "hanzi": "中国",
+          "pinyin": "zhōngguó"
+        },
+        {
+          "id": "cn-hsk20-word-1130",
+          "hanzi": "住",
+          "pinyin": "zhù"
+        },
+        {
+          "id": "cn-hsk20-word-1131",
+          "hanzi": "桌子",
+          "pinyin": "zhuōzi"
+        },
+        {
+          "id": "cn-hsk20-word-1134",
+          "hanzi": "坐",
+          "pinyin": "zuò"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l1-social-10-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l1-social-10-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk20-l1-social-11",
+      "title": "HSK 1 · Giao tiếp 11",
+      "title_vi": "HSK 1 · Giao tiếp 11",
+      "topic": "social",
+      "edition": "2.0",
+      "level": 1,
+      "word_ids": [
+        "cn-hsk20-word-1135"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk20-word-1135",
+          "hanzi": "做",
+          "pinyin": "zuò"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk20-l1-social-11-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk20-l1-social-11-check",
+          "kind": "exam"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-hobbies",
+      "title": "聊爱好 · Nói về sở thích",
+      "title_vi": "聊爱好 · Nói về sở thích",
+      "topic": "hobbies",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-爱好",
+        "cn-hsk2-word-从小",
+        "cn-hsk2-word-画",
+        "cn-hsk2-word-跳舞",
+        "cn-hsk2-word-过",
+        "cn-hsk2-word-运动"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-爱好",
+          "hanzi": "爱好",
+          "pinyin": "àihào"
+        },
+        {
+          "id": "cn-hsk2-word-从小",
+          "hanzi": "从小",
+          "pinyin": "cóngxiǎo"
+        },
+        {
+          "id": "cn-hsk2-word-画",
+          "hanzi": "画",
+          "pinyin": "huà"
+        },
+        {
+          "id": "cn-hsk2-word-跳舞",
+          "hanzi": "跳舞",
+          "pinyin": "tiàowǔ"
+        },
+        {
+          "id": "cn-hsk2-word-过",
+          "hanzi": "过",
+          "pinyin": "guo"
+        },
+        {
+          "id": "cn-hsk2-word-运动",
+          "hanzi": "运动",
+          "pinyin": "yùndòng"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-hobbies-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-hobbies-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-hobbies-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-hobbies-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-hobbies-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-shopping",
+      "title": "选书包 · So sánh hai chiếc cặp",
+      "title_vi": "选书包 · So sánh hai chiếc cặp",
+      "topic": "shopping",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-书包",
+        "cn-hsk2-word-颜色",
+        "cn-hsk2-word-红色",
+        "cn-hsk2-word-黑色",
+        "cn-hsk2-word-长",
+        "cn-hsk2-word-最"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-书包",
+          "hanzi": "书包",
+          "pinyin": "shūbāo"
+        },
+        {
+          "id": "cn-hsk2-word-颜色",
+          "hanzi": "颜色",
+          "pinyin": "yánsè"
+        },
+        {
+          "id": "cn-hsk2-word-红色",
+          "hanzi": "红色",
+          "pinyin": "hóngsè"
+        },
+        {
+          "id": "cn-hsk2-word-黑色",
+          "hanzi": "黑色",
+          "pinyin": "hēisè"
+        },
+        {
+          "id": "cn-hsk2-word-长",
+          "hanzi": "长",
+          "pinyin": "cháng"
+        },
+        {
+          "id": "cn-hsk2-word-最",
+          "hanzi": "最",
+          "pinyin": "zuì"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-shopping-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-shopping-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-shopping-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-shopping-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-shopping-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-class",
+      "title": "考完试 · Sau bài kiểm tra",
+      "title_vi": "考完试 · Sau bài kiểm tra",
+      "topic": "school",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-考试",
+        "cn-hsk2-word-题",
+        "cn-hsk2-word-词",
+        "cn-hsk2-word-懂",
+        "cn-hsk2-word-完",
+        "cn-hsk2-word-教室"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-考试",
+          "hanzi": "考试",
+          "pinyin": "kǎoshì"
+        },
+        {
+          "id": "cn-hsk2-word-题",
+          "hanzi": "题",
+          "pinyin": "tí"
+        },
+        {
+          "id": "cn-hsk2-word-词",
+          "hanzi": "词",
+          "pinyin": "cí"
+        },
+        {
+          "id": "cn-hsk2-word-懂",
+          "hanzi": "懂",
+          "pinyin": "dǒng"
+        },
+        {
+          "id": "cn-hsk2-word-完",
+          "hanzi": "完",
+          "pinyin": "wán"
+        },
+        {
+          "id": "cn-hsk2-word-教室",
+          "hanzi": "教室",
+          "pinyin": "jiàoshì"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-class-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-class-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-class-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-class-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-class-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-work",
+      "title": "聊工作 · Nói về công việc",
+      "title_vi": "聊工作 · Nói về công việc",
+      "topic": "work",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-已经",
+        "cn-hsk2-word-开始",
+        "cn-hsk2-word-准备",
+        "cn-hsk2-word-事情",
+        "cn-hsk2-word-忘",
+        "cn-hsk2-word-记得"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-已经",
+          "hanzi": "已经",
+          "pinyin": "yǐjīng"
+        },
+        {
+          "id": "cn-hsk2-word-开始",
+          "hanzi": "开始",
+          "pinyin": "kāishǐ"
+        },
+        {
+          "id": "cn-hsk2-word-准备",
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi"
+        },
+        {
+          "id": "cn-hsk2-word-事情",
+          "hanzi": "事情",
+          "pinyin": "shìqing"
+        },
+        {
+          "id": "cn-hsk2-word-忘",
+          "hanzi": "忘",
+          "pinyin": "wàng"
+        },
+        {
+          "id": "cn-hsk2-word-记得",
+          "hanzi": "记得",
+          "pinyin": "jìde"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-work-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-work-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-work-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-work-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-work-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-lunch",
+      "title": "午饭吃什么 · Ăn trưa gì đây",
+      "title_vi": "午饭吃什么 · Ăn trưa gì đây",
+      "topic": "food",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-饭馆",
+        "cn-hsk2-word-红茶",
+        "cn-hsk2-word-奶茶",
+        "cn-hsk2-word-咖啡",
+        "cn-hsk2-word-还是",
+        "cn-hsk2-word-不错"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-饭馆",
+          "hanzi": "饭馆",
+          "pinyin": "fànguǎn"
+        },
+        {
+          "id": "cn-hsk2-word-红茶",
+          "hanzi": "红茶",
+          "pinyin": "hóngchá"
+        },
+        {
+          "id": "cn-hsk2-word-奶茶",
+          "hanzi": "奶茶",
+          "pinyin": "nǎichá"
+        },
+        {
+          "id": "cn-hsk2-word-咖啡",
+          "hanzi": "咖啡",
+          "pinyin": "kāfēi"
+        },
+        {
+          "id": "cn-hsk2-word-还是",
+          "hanzi": "还是",
+          "pinyin": "háishi"
+        },
+        {
+          "id": "cn-hsk2-word-不错",
+          "hanzi": "不错",
+          "pinyin": "búcuò"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-lunch-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-lunch-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-lunch-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-lunch-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-lunch-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-room",
+      "title": "东西在哪儿 · Đồ vật ở đâu",
+      "title_vi": "东西在哪儿 · Đồ vật ở đâu",
+      "topic": "directions",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-门",
+        "cn-hsk2-word-门口",
+        "cn-hsk2-word-里面",
+        "cn-hsk2-word-左边",
+        "cn-hsk2-word-旁边",
+        "cn-hsk2-word-着"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-门",
+          "hanzi": "门",
+          "pinyin": "mén"
+        },
+        {
+          "id": "cn-hsk2-word-门口",
+          "hanzi": "门口",
+          "pinyin": "ménkǒu"
+        },
+        {
+          "id": "cn-hsk2-word-里面",
+          "hanzi": "里面",
+          "pinyin": "lǐmiàn"
+        },
+        {
+          "id": "cn-hsk2-word-左边",
+          "hanzi": "左边",
+          "pinyin": "zuǒbian"
+        },
+        {
+          "id": "cn-hsk2-word-旁边",
+          "hanzi": "旁边",
+          "pinyin": "pángbiān"
+        },
+        {
+          "id": "cn-hsk2-word-着",
+          "hanzi": "着",
+          "pinyin": "zhe"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-room-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-room-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-room-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-room-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-room-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-weather",
+      "title": "天气怎么样 · Thời tiết thế nào",
+      "title_vi": "天气怎么样 · Thời tiết thế nào",
+      "topic": "routine",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-晴",
+        "cn-hsk2-word-阴",
+        "cn-hsk2-word-可能",
+        "cn-hsk2-word-外面",
+        "cn-hsk2-word-虽然",
+        "cn-hsk2-word-但是"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-晴",
+          "hanzi": "晴",
+          "pinyin": "qíng"
+        },
+        {
+          "id": "cn-hsk2-word-阴",
+          "hanzi": "阴",
+          "pinyin": "yīn"
+        },
+        {
+          "id": "cn-hsk2-word-可能",
+          "hanzi": "可能",
+          "pinyin": "kěnéng"
+        },
+        {
+          "id": "cn-hsk2-word-外面",
+          "hanzi": "外面",
+          "pinyin": "wàimiàn"
+        },
+        {
+          "id": "cn-hsk2-word-虽然",
+          "hanzi": "虽然",
+          "pinyin": "suīrán"
+        },
+        {
+          "id": "cn-hsk2-word-但是",
+          "hanzi": "但是",
+          "pinyin": "dànshì"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-weather-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-weather-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-weather-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-weather-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-weather-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-health",
+      "title": "身体不舒服 · Cảm thấy không khỏe",
+      "title_vi": "身体不舒服 · Cảm thấy không khỏe",
+      "topic": "health",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-舒服",
+        "cn-hsk2-word-累",
+        "cn-hsk2-word-手",
+        "cn-hsk2-word-药",
+        "cn-hsk2-word-因为",
+        "cn-hsk2-word-所以"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-舒服",
+          "hanzi": "舒服",
+          "pinyin": "shūfu"
+        },
+        {
+          "id": "cn-hsk2-word-累",
+          "hanzi": "累",
+          "pinyin": "lèi"
+        },
+        {
+          "id": "cn-hsk2-word-手",
+          "hanzi": "手",
+          "pinyin": "shǒu"
+        },
+        {
+          "id": "cn-hsk2-word-药",
+          "hanzi": "药",
+          "pinyin": "yào"
+        },
+        {
+          "id": "cn-hsk2-word-因为",
+          "hanzi": "因为",
+          "pinyin": "yīnwèi"
+        },
+        {
+          "id": "cn-hsk2-word-所以",
+          "hanzi": "所以",
+          "pinyin": "suǒyǐ"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-health-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-health-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-health-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-health-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-health-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-commute",
+      "title": "赶公交 · Tìm trạm xe buýt",
+      "title_vi": "赶公交 · Tìm trạm xe buýt",
+      "topic": "directions",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-车站",
+        "cn-hsk2-word-公交车",
+        "cn-hsk2-word-打车",
+        "cn-hsk2-word-往",
+        "cn-hsk2-word-前面",
+        "cn-hsk2-word-路"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-车站",
+          "hanzi": "车站",
+          "pinyin": "chēzhàn"
+        },
+        {
+          "id": "cn-hsk2-word-公交车",
+          "hanzi": "公交车",
+          "pinyin": "gōngjiāochē"
+        },
+        {
+          "id": "cn-hsk2-word-打车",
+          "hanzi": "打车",
+          "pinyin": "dǎchē"
+        },
+        {
+          "id": "cn-hsk2-word-往",
+          "hanzi": "往",
+          "pinyin": "wǎng"
+        },
+        {
+          "id": "cn-hsk2-word-前面",
+          "hanzi": "前面",
+          "pinyin": "qiánmiàn"
+        },
+        {
+          "id": "cn-hsk2-word-路",
+          "hanzi": "路",
+          "pinyin": "lù"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-commute-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-commute-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-commute-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-commute-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-commute-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-family-time",
+      "title": "回家过生日 · Về nhà mừng sinh nhật",
+      "title_vi": "回家过生日 · Về nhà mừng sinh nhật",
+      "topic": "family",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-回来",
+        "cn-hsk2-word-小时候",
+        "cn-hsk2-word-爷爷",
+        "cn-hsk2-word-一起",
+        "cn-hsk2-word-生日",
+        "cn-hsk2-word-送"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-回来",
+          "hanzi": "回来",
+          "pinyin": "huílái"
+        },
+        {
+          "id": "cn-hsk2-word-小时候",
+          "hanzi": "小时候",
+          "pinyin": "xiǎoshíhou"
+        },
+        {
+          "id": "cn-hsk2-word-爷爷",
+          "hanzi": "爷爷",
+          "pinyin": "yéye"
+        },
+        {
+          "id": "cn-hsk2-word-一起",
+          "hanzi": "一起",
+          "pinyin": "yìqǐ"
+        },
+        {
+          "id": "cn-hsk2-word-生日",
+          "hanzi": "生日",
+          "pinyin": "shēngrì"
+        },
+        {
+          "id": "cn-hsk2-word-送",
+          "hanzi": "送",
+          "pinyin": "sòng"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-family-time-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-family-time-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-family-time-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-family-time-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-family-time-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-sports",
+      "title": "周末打球 · Nói về thể thao",
+      "title_vi": "周末打球 · Nói về thể thao",
+      "topic": "hobbies",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-篮球",
+        "cn-hsk2-word-足球",
+        "cn-hsk2-word-踢",
+        "cn-hsk2-word-得",
+        "cn-hsk2-word-慢",
+        "cn-hsk2-word-球"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-篮球",
+          "hanzi": "篮球",
+          "pinyin": "lánqiú"
+        },
+        {
+          "id": "cn-hsk2-word-足球",
+          "hanzi": "足球",
+          "pinyin": "zúqiú"
+        },
+        {
+          "id": "cn-hsk2-word-踢",
+          "hanzi": "踢",
+          "pinyin": "tī"
+        },
+        {
+          "id": "cn-hsk2-word-得",
+          "hanzi": "得",
+          "pinyin": "de"
+        },
+        {
+          "id": "cn-hsk2-word-慢",
+          "hanzi": "慢",
+          "pinyin": "màn"
+        },
+        {
+          "id": "cn-hsk2-word-球",
+          "hanzi": "球",
+          "pinyin": "qiú"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-sports-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-sports-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-sports-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-sports-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-sports-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-event",
+      "title": "活动快要开始了 · Sự kiện sắp bắt đầu",
+      "title_vi": "活动快要开始了 · Sự kiện sắp bắt đầu",
+      "topic": "social",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-快要",
+        "cn-hsk2-word-位",
+        "cn-hsk2-word-本子",
+        "cn-hsk2-word-拿",
+        "cn-hsk2-word-不好意思",
+        "cn-hsk2-word-帮忙"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-快要",
+          "hanzi": "快要",
+          "pinyin": "kuàiyào"
+        },
+        {
+          "id": "cn-hsk2-word-位",
+          "hanzi": "位",
+          "pinyin": "wèi"
+        },
+        {
+          "id": "cn-hsk2-word-本子",
+          "hanzi": "本子",
+          "pinyin": "běnzi"
+        },
+        {
+          "id": "cn-hsk2-word-拿",
+          "hanzi": "拿",
+          "pinyin": "ná"
+        },
+        {
+          "id": "cn-hsk2-word-不好意思",
+          "hanzi": "不好意思",
+          "pinyin": "bù hǎoyìsi"
+        },
+        {
+          "id": "cn-hsk2-word-帮忙",
+          "hanzi": "帮忙",
+          "pinyin": "bāngmáng"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-event-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-event-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-event-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-event-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-event-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-airport",
+      "title": "出国旅行 Đi du lịch nước ngoài",
+      "title_vi": "出国旅行 Đi du lịch nước ngoài",
+      "topic": "travel",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-出国",
+        "cn-hsk2-word-外国",
+        "cn-hsk2-word-机场",
+        "cn-hsk2-word-机票",
+        "cn-hsk2-word-飞",
+        "cn-hsk2-word-票"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-出国",
+          "hanzi": "出国",
+          "pinyin": "chūguó"
+        },
+        {
+          "id": "cn-hsk2-word-外国",
+          "hanzi": "外国",
+          "pinyin": "wàiguó"
+        },
+        {
+          "id": "cn-hsk2-word-机场",
+          "hanzi": "机场",
+          "pinyin": "jīchǎng"
+        },
+        {
+          "id": "cn-hsk2-word-机票",
+          "hanzi": "机票",
+          "pinyin": "jīpiào"
+        },
+        {
+          "id": "cn-hsk2-word-飞",
+          "hanzi": "飞",
+          "pinyin": "fēi"
+        },
+        {
+          "id": "cn-hsk2-word-票",
+          "hanzi": "票",
+          "pinyin": "piào"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-airport-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-airport-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-airport-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-airport-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-airport-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-metro",
+      "title": "坐地铁 Đi tàu điện ngầm",
+      "title_vi": "坐地铁 Đi tàu điện ngầm",
+      "topic": "directions",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-地铁",
+        "cn-hsk2-word-站",
+        "cn-hsk2-word-路上",
+        "cn-hsk2-word-近",
+        "cn-hsk2-word-远",
+        "cn-hsk2-word-离",
+        "cn-hsk2-word-走路"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-地铁",
+          "hanzi": "地铁",
+          "pinyin": "dìtiě"
+        },
+        {
+          "id": "cn-hsk2-word-站",
+          "hanzi": "站",
+          "pinyin": "zhàn"
+        },
+        {
+          "id": "cn-hsk2-word-路上",
+          "hanzi": "路上",
+          "pinyin": "lùshang"
+        },
+        {
+          "id": "cn-hsk2-word-近",
+          "hanzi": "近",
+          "pinyin": "jìn"
+        },
+        {
+          "id": "cn-hsk2-word-远",
+          "hanzi": "远",
+          "pinyin": "yuǎn"
+        },
+        {
+          "id": "cn-hsk2-word-离",
+          "hanzi": "离",
+          "pinyin": "lí"
+        },
+        {
+          "id": "cn-hsk2-word-走路",
+          "hanzi": "走路",
+          "pinyin": "zǒulù"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-metro-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-metro-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-metro-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-metro-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-metro-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-directions",
+      "title": "找路 Tìm đường",
+      "title_vi": "找路 Tìm đường",
+      "topic": "directions",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-左",
+        "cn-hsk2-word-右",
+        "cn-hsk2-word-右边",
+        "cn-hsk2-word-后面",
+        "cn-hsk2-word-过-verb",
+        "cn-hsk2-word-走"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-左",
+          "hanzi": "左",
+          "pinyin": "zuǒ"
+        },
+        {
+          "id": "cn-hsk2-word-右",
+          "hanzi": "右",
+          "pinyin": "yòu"
+        },
+        {
+          "id": "cn-hsk2-word-右边",
+          "hanzi": "右边",
+          "pinyin": "yòubian"
+        },
+        {
+          "id": "cn-hsk2-word-后面",
+          "hanzi": "后面",
+          "pinyin": "hòumiàn"
+        },
+        {
+          "id": "cn-hsk2-word-过-verb",
+          "hanzi": "过",
+          "pinyin": "guò"
+        },
+        {
+          "id": "cn-hsk2-word-走",
+          "hanzi": "走",
+          "pinyin": "zǒu"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-directions-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-directions-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-directions-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-directions-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-directions-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-building",
+      "title": "在大楼里 Trong tòa nhà",
+      "title_vi": "在大楼里 Trong tòa nhà",
+      "topic": "directions",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-楼",
+        "cn-hsk2-word-间",
+        "cn-hsk2-word-上面",
+        "cn-hsk2-word-下面",
+        "cn-hsk2-word-面",
+        "cn-hsk2-word-洗手间"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-楼",
+          "hanzi": "楼",
+          "pinyin": "lóu"
+        },
+        {
+          "id": "cn-hsk2-word-间",
+          "hanzi": "间",
+          "pinyin": "jiān"
+        },
+        {
+          "id": "cn-hsk2-word-上面",
+          "hanzi": "上面",
+          "pinyin": "shàngmiàn"
+        },
+        {
+          "id": "cn-hsk2-word-下面",
+          "hanzi": "下面",
+          "pinyin": "xiàmiàn"
+        },
+        {
+          "id": "cn-hsk2-word-面",
+          "hanzi": "面",
+          "pinyin": "miàn"
+        },
+        {
+          "id": "cn-hsk2-word-洗手间",
+          "hanzi": "洗手间",
+          "pinyin": "xǐshǒujiān"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-building-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-building-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-building-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-building-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-building-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-come-go",
+      "title": "进来还是出去 Vào hay ra",
+      "title_vi": "进来还是出去 Vào hay ra",
+      "topic": "routine",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-出来",
+        "cn-hsk2-word-出去",
+        "cn-hsk2-word-进来",
+        "cn-hsk2-word-进去",
+        "cn-hsk2-word-过来",
+        "cn-hsk2-word-过去"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-出来",
+          "hanzi": "出来",
+          "pinyin": "chūlái"
+        },
+        {
+          "id": "cn-hsk2-word-出去",
+          "hanzi": "出去",
+          "pinyin": "chūqù"
+        },
+        {
+          "id": "cn-hsk2-word-进来",
+          "hanzi": "进来",
+          "pinyin": "jìnlái"
+        },
+        {
+          "id": "cn-hsk2-word-进去",
+          "hanzi": "进去",
+          "pinyin": "jìnqù"
+        },
+        {
+          "id": "cn-hsk2-word-过来",
+          "hanzi": "过来",
+          "pinyin": "guòlái"
+        },
+        {
+          "id": "cn-hsk2-word-过去",
+          "hanzi": "过去",
+          "pinyin": "guòqù"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-come-go-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-come-go-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-come-go-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-come-go-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-come-go-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-stairs",
+      "title": "上下楼 Lên xuống tầng",
+      "title_vi": "上下楼 Lên xuống tầng",
+      "topic": "directions",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-上来",
+        "cn-hsk2-word-上去",
+        "cn-hsk2-word-下来",
+        "cn-hsk2-word-下去",
+        "cn-hsk2-word-出",
+        "cn-hsk2-word-进"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-上来",
+          "hanzi": "上来",
+          "pinyin": "shànglái"
+        },
+        {
+          "id": "cn-hsk2-word-上去",
+          "hanzi": "上去",
+          "pinyin": "shàngqù"
+        },
+        {
+          "id": "cn-hsk2-word-下来",
+          "hanzi": "下来",
+          "pinyin": "xiàlái"
+        },
+        {
+          "id": "cn-hsk2-word-下去",
+          "hanzi": "下去",
+          "pinyin": "xiàqù"
+        },
+        {
+          "id": "cn-hsk2-word-出",
+          "hanzi": "出",
+          "pinyin": "chū"
+        },
+        {
+          "id": "cn-hsk2-word-进",
+          "hanzi": "进",
+          "pinyin": "jìn"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-stairs-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-stairs-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-stairs-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-stairs-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-stairs-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-travel",
+      "title": "酒店和门票 Kế hoạch du lịch",
+      "title_vi": "酒店和门票 Kế hoạch du lịch",
+      "topic": "travel",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-旅游",
+        "cn-hsk2-word-酒店",
+        "cn-hsk2-word-门票",
+        "cn-hsk2-word-回去",
+        "cn-hsk2-word-出门",
+        "cn-hsk2-word-万"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-旅游",
+          "hanzi": "旅游",
+          "pinyin": "lǚyóu"
+        },
+        {
+          "id": "cn-hsk2-word-酒店",
+          "hanzi": "酒店",
+          "pinyin": "jiǔdiàn"
+        },
+        {
+          "id": "cn-hsk2-word-门票",
+          "hanzi": "门票",
+          "pinyin": "ménpiào"
+        },
+        {
+          "id": "cn-hsk2-word-回去",
+          "hanzi": "回去",
+          "pinyin": "huíqù"
+        },
+        {
+          "id": "cn-hsk2-word-出门",
+          "hanzi": "出门",
+          "pinyin": "chūmén"
+        },
+        {
+          "id": "cn-hsk2-word-万",
+          "hanzi": "万",
+          "pinyin": "wàn"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-travel-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-travel-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-travel-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-travel-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-travel-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-clothes",
+      "title": "买裤子 Mua quần",
+      "title_vi": "买裤子 Mua quần",
+      "topic": "shopping",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-白色",
+        "cn-hsk2-word-绿色",
+        "cn-hsk2-word-裤子",
+        "cn-hsk2-word-条",
+        "cn-hsk2-word-商场",
+        "cn-hsk2-word-花-spend"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-白色",
+          "hanzi": "白色",
+          "pinyin": "báisè"
+        },
+        {
+          "id": "cn-hsk2-word-绿色",
+          "hanzi": "绿色",
+          "pinyin": "lǜsè"
+        },
+        {
+          "id": "cn-hsk2-word-裤子",
+          "hanzi": "裤子",
+          "pinyin": "kùzi"
+        },
+        {
+          "id": "cn-hsk2-word-条",
+          "hanzi": "条",
+          "pinyin": "tiáo"
+        },
+        {
+          "id": "cn-hsk2-word-商场",
+          "hanzi": "商场",
+          "pinyin": "shāngchǎng"
+        },
+        {
+          "id": "cn-hsk2-word-花-spend",
+          "hanzi": "花",
+          "pinyin": "huā"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-clothes-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-clothes-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-clothes-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-clothes-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-clothes-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-park-picnic",
+      "title": "公园野餐 Dã ngoại ở công viên",
+      "title_vi": "公园野餐 Dã ngoại ở công viên",
+      "topic": "food",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-花-flower",
+        "cn-hsk2-word-鸟",
+        "cn-hsk2-word-鱼",
+        "cn-hsk2-word-肉",
+        "cn-hsk2-word-绿茶",
+        "cn-hsk2-word-包"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-花-flower",
+          "hanzi": "花",
+          "pinyin": "huā"
+        },
+        {
+          "id": "cn-hsk2-word-鸟",
+          "hanzi": "鸟",
+          "pinyin": "niǎo"
+        },
+        {
+          "id": "cn-hsk2-word-鱼",
+          "hanzi": "鱼",
+          "pinyin": "yú"
+        },
+        {
+          "id": "cn-hsk2-word-肉",
+          "hanzi": "肉",
+          "pinyin": "ròu"
+        },
+        {
+          "id": "cn-hsk2-word-绿茶",
+          "hanzi": "绿茶",
+          "pinyin": "lǜchá"
+        },
+        {
+          "id": "cn-hsk2-word-包",
+          "hanzi": "包",
+          "pinyin": "bāo"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-park-picnic-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-park-picnic-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-park-picnic-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-park-picnic-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-park-picnic-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-school",
+      "title": "开学准备 Chuẩn bị khai giảng",
+      "title_vi": "开学准备 Chuẩn bị khai giảng",
+      "topic": "school",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-班",
+        "cn-hsk2-word-高中",
+        "cn-hsk2-word-开学",
+        "cn-hsk2-word-考",
+        "cn-hsk2-word-笔",
+        "cn-hsk2-word-教"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-班",
+          "hanzi": "班",
+          "pinyin": "bān"
+        },
+        {
+          "id": "cn-hsk2-word-高中",
+          "hanzi": "高中",
+          "pinyin": "gāozhōng"
+        },
+        {
+          "id": "cn-hsk2-word-开学",
+          "hanzi": "开学",
+          "pinyin": "kāixué"
+        },
+        {
+          "id": "cn-hsk2-word-考",
+          "hanzi": "考",
+          "pinyin": "kǎo"
+        },
+        {
+          "id": "cn-hsk2-word-笔",
+          "hanzi": "笔",
+          "pinyin": "bǐ"
+        },
+        {
+          "id": "cn-hsk2-word-教",
+          "hanzi": "教",
+          "pinyin": "jiāo"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-school-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-school-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-school-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-school-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-school-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-introductions",
+      "title": "认识新朋友 Làm quen bạn mới",
+      "title_vi": "认识新朋友 Làm quen bạn mới",
+      "topic": "social",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-姓",
+        "cn-hsk2-word-姓名",
+        "cn-hsk2-word-名",
+        "cn-hsk2-word-介绍",
+        "cn-hsk2-word-个子",
+        "cn-hsk2-word-高"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-姓",
+          "hanzi": "姓",
+          "pinyin": "xìng"
+        },
+        {
+          "id": "cn-hsk2-word-姓名",
+          "hanzi": "姓名",
+          "pinyin": "xìngmíng"
+        },
+        {
+          "id": "cn-hsk2-word-名",
+          "hanzi": "名",
+          "pinyin": "míng"
+        },
+        {
+          "id": "cn-hsk2-word-介绍",
+          "hanzi": "介绍",
+          "pinyin": "jièshào"
+        },
+        {
+          "id": "cn-hsk2-word-个子",
+          "hanzi": "个子",
+          "pinyin": "gèzi"
+        },
+        {
+          "id": "cn-hsk2-word-高",
+          "hanzi": "高",
+          "pinyin": "gāo"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-introductions-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-introductions-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-introductions-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-introductions-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-introductions-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-family",
+      "title": "Gia đình của tôi",
+      "title_vi": "Gia đình của tôi",
+      "topic": "family",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-奶奶",
+        "cn-hsk2-word-男孩儿",
+        "cn-hsk2-word-女孩儿",
+        "cn-hsk2-word-小孩儿",
+        "cn-hsk2-word-妻子",
+        "cn-hsk2-word-丈夫"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-奶奶",
+          "hanzi": "奶奶",
+          "pinyin": "nǎinai"
+        },
+        {
+          "id": "cn-hsk2-word-男孩儿",
+          "hanzi": "男孩儿",
+          "pinyin": "nánháir"
+        },
+        {
+          "id": "cn-hsk2-word-女孩儿",
+          "hanzi": "女孩儿",
+          "pinyin": "nǚháir"
+        },
+        {
+          "id": "cn-hsk2-word-小孩儿",
+          "hanzi": "小孩儿",
+          "pinyin": "xiǎoháir"
+        },
+        {
+          "id": "cn-hsk2-word-妻子",
+          "hanzi": "妻子",
+          "pinyin": "qīzi"
+        },
+        {
+          "id": "cn-hsk2-word-丈夫",
+          "hanzi": "丈夫",
+          "pinyin": "zhàngfu"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-family-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-family-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-family-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-family-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-family-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-pharmacy",
+      "title": "Ở hiệu thuốc",
+      "title_vi": "Ở hiệu thuốc",
+      "topic": "health",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-身体",
+        "cn-hsk2-word-头",
+        "cn-hsk2-word-眼睛",
+        "cn-hsk2-word-疼",
+        "cn-hsk2-word-药店",
+        "cn-hsk2-word-坏"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-身体",
+          "hanzi": "身体",
+          "pinyin": "shēntǐ"
+        },
+        {
+          "id": "cn-hsk2-word-头",
+          "hanzi": "头",
+          "pinyin": "tóu"
+        },
+        {
+          "id": "cn-hsk2-word-眼睛",
+          "hanzi": "眼睛",
+          "pinyin": "yǎnjing"
+        },
+        {
+          "id": "cn-hsk2-word-疼",
+          "hanzi": "疼",
+          "pinyin": "téng"
+        },
+        {
+          "id": "cn-hsk2-word-药店",
+          "hanzi": "药店",
+          "pinyin": "yàodiàn"
+        },
+        {
+          "id": "cn-hsk2-word-坏",
+          "hanzi": "坏",
+          "pinyin": "huài"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-pharmacy-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-pharmacy-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-pharmacy-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-pharmacy-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-pharmacy-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-morning",
+      "title": "Thói quen buổi sáng",
+      "title_vi": "Thói quen buổi sáng",
+      "topic": "routine",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-床",
+        "cn-hsk2-word-起来",
+        "cn-hsk2-word-洗",
+        "cn-hsk2-word-每",
+        "cn-hsk2-word-周",
+        "cn-hsk2-word-有时"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-床",
+          "hanzi": "床",
+          "pinyin": "chuáng"
+        },
+        {
+          "id": "cn-hsk2-word-起来",
+          "hanzi": "起来",
+          "pinyin": "qǐlái"
+        },
+        {
+          "id": "cn-hsk2-word-洗",
+          "hanzi": "洗",
+          "pinyin": "xǐ"
+        },
+        {
+          "id": "cn-hsk2-word-每",
+          "hanzi": "每",
+          "pinyin": "měi"
+        },
+        {
+          "id": "cn-hsk2-word-周",
+          "hanzi": "周",
+          "pinyin": "zhōu"
+        },
+        {
+          "id": "cn-hsk2-word-有时",
+          "hanzi": "有时",
+          "pinyin": "yǒushí"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-morning-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-morning-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-morning-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-morning-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-morning-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-exercise",
+      "title": "Cùng nhau tập thể dục",
+      "title_vi": "Cùng nhau tập thể dục",
+      "topic": "hobbies",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-跑",
+        "cn-hsk2-word-跑步",
+        "cn-hsk2-word-游",
+        "cn-hsk2-word-游泳",
+        "cn-hsk2-word-快",
+        "cn-hsk2-word-动"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-跑",
+          "hanzi": "跑",
+          "pinyin": "pǎo"
+        },
+        {
+          "id": "cn-hsk2-word-跑步",
+          "hanzi": "跑步",
+          "pinyin": "pǎobù"
+        },
+        {
+          "id": "cn-hsk2-word-游",
+          "hanzi": "游",
+          "pinyin": "yóu"
+        },
+        {
+          "id": "cn-hsk2-word-游泳",
+          "hanzi": "游泳",
+          "pinyin": "yóuyǒng"
+        },
+        {
+          "id": "cn-hsk2-word-快",
+          "hanzi": "快",
+          "pinyin": "kuài"
+        },
+        {
+          "id": "cn-hsk2-word-动",
+          "hanzi": "动",
+          "pinyin": "dòng"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-exercise-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-exercise-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-exercise-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-exercise-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-exercise-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-online",
+      "title": "Tìm thông tin trên mạng",
+      "title_vi": "Tìm thông tin trên mạng",
+      "topic": "technology",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-上网",
+        "cn-hsk2-word-网上",
+        "cn-hsk2-word-告诉",
+        "cn-hsk2-word-让",
+        "cn-hsk2-word-自己",
+        "cn-hsk2-word-正"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-上网",
+          "hanzi": "上网",
+          "pinyin": "shàngwǎng"
+        },
+        {
+          "id": "cn-hsk2-word-网上",
+          "hanzi": "网上",
+          "pinyin": "wǎngshang"
+        },
+        {
+          "id": "cn-hsk2-word-告诉",
+          "hanzi": "告诉",
+          "pinyin": "gàosu"
+        },
+        {
+          "id": "cn-hsk2-word-让",
+          "hanzi": "让",
+          "pinyin": "ràng"
+        },
+        {
+          "id": "cn-hsk2-word-自己",
+          "hanzi": "自己",
+          "pinyin": "zìjǐ"
+        },
+        {
+          "id": "cn-hsk2-word-正",
+          "hanzi": "正",
+          "pinyin": "zhèng"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-online-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-online-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-online-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-online-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-online-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-friends",
+      "title": "Trò chuyện với bạn",
+      "title_vi": "Trò chuyện với bạn",
+      "topic": "social",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-啊",
+        "cn-hsk2-word-笑",
+        "cn-hsk2-word-快乐",
+        "cn-hsk2-word-希望",
+        "cn-hsk2-word-有意思",
+        "cn-hsk2-word-没意思"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-啊",
+          "hanzi": "啊",
+          "pinyin": "a"
+        },
+        {
+          "id": "cn-hsk2-word-笑",
+          "hanzi": "笑",
+          "pinyin": "xiào"
+        },
+        {
+          "id": "cn-hsk2-word-快乐",
+          "hanzi": "快乐",
+          "pinyin": "kuàilè"
+        },
+        {
+          "id": "cn-hsk2-word-希望",
+          "hanzi": "希望",
+          "pinyin": "xīwàng"
+        },
+        {
+          "id": "cn-hsk2-word-有意思",
+          "hanzi": "有意思",
+          "pinyin": "yǒu yìsi"
+        },
+        {
+          "id": "cn-hsk2-word-没意思",
+          "hanzi": "没意思",
+          "pinyin": "méi yìsi"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-friends-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-friends-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-friends-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-friends-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-friends-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-opinions",
+      "title": "Vì sao nói như vậy",
+      "title_vi": "Vì sao nói như vậy",
+      "topic": "social",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-意思",
+        "cn-hsk2-word-为什么",
+        "cn-hsk2-word-那么",
+        "cn-hsk2-word-那样",
+        "cn-hsk2-word-这么",
+        "cn-hsk2-word-这样"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-意思",
+          "hanzi": "意思",
+          "pinyin": "yìsi"
+        },
+        {
+          "id": "cn-hsk2-word-为什么",
+          "hanzi": "为什么",
+          "pinyin": "wèi shénme"
+        },
+        {
+          "id": "cn-hsk2-word-那么",
+          "hanzi": "那么",
+          "pinyin": "nàme"
+        },
+        {
+          "id": "cn-hsk2-word-那样",
+          "hanzi": "那样",
+          "pinyin": "nàyàng"
+        },
+        {
+          "id": "cn-hsk2-word-这么",
+          "hanzi": "这么",
+          "pinyin": "zhème"
+        },
+        {
+          "id": "cn-hsk2-word-这样",
+          "hanzi": "这样",
+          "pinyin": "zhèyàng"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-opinions-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-opinions-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-opinions-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-opinions-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-opinions-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-schedule",
+      "title": "Hẹn thời gian",
+      "title_vi": "Hẹn thời gian",
+      "topic": "routine",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-次",
+        "cn-hsk2-word-时",
+        "cn-hsk2-word-一会儿",
+        "cn-hsk2-word-等",
+        "cn-hsk2-word-点-order/point",
+        "cn-hsk2-word-就",
+        "cn-hsk2-word-手表"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-次",
+          "hanzi": "次",
+          "pinyin": "cì"
+        },
+        {
+          "id": "cn-hsk2-word-时",
+          "hanzi": "时",
+          "pinyin": "shí"
+        },
+        {
+          "id": "cn-hsk2-word-一会儿",
+          "hanzi": "一会儿",
+          "pinyin": "yíhuìr"
+        },
+        {
+          "id": "cn-hsk2-word-等",
+          "hanzi": "等",
+          "pinyin": "děng"
+        },
+        {
+          "id": "cn-hsk2-word-点-order/point",
+          "hanzi": "点",
+          "pinyin": "diǎn"
+        },
+        {
+          "id": "cn-hsk2-word-就",
+          "hanzi": "就",
+          "pinyin": "jiù"
+        },
+        {
+          "id": "cn-hsk2-word-手表",
+          "hanzi": "手表",
+          "pinyin": "shǒubiǎo"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-schedule-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-schedule-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-schedule-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-schedule-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-schedule-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-help",
+      "title": "Giúp tôi một chút",
+      "title_vi": "Giúp tôi một chút",
+      "topic": "social",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-帮",
+        "cn-hsk2-word-比",
+        "cn-hsk2-word-跟",
+        "cn-hsk2-word-从",
+        "cn-hsk2-word-但",
+        "cn-hsk2-word-别"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-帮",
+          "hanzi": "帮",
+          "pinyin": "bāng"
+        },
+        {
+          "id": "cn-hsk2-word-比",
+          "hanzi": "比",
+          "pinyin": "bǐ"
+        },
+        {
+          "id": "cn-hsk2-word-跟",
+          "hanzi": "跟",
+          "pinyin": "gēn"
+        },
+        {
+          "id": "cn-hsk2-word-从",
+          "hanzi": "从",
+          "pinyin": "cóng"
+        },
+        {
+          "id": "cn-hsk2-word-但",
+          "hanzi": "但",
+          "pinyin": "dàn"
+        },
+        {
+          "id": "cn-hsk2-word-别",
+          "hanzi": "别",
+          "pinyin": "bié"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-help-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-help-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-help-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-help-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-help-speaking",
+          "kind": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "cn-hsk2-mistakes",
+      "title": "Sửa lỗi nhỏ",
+      "title_vi": "Sửa lỗi nhỏ",
+      "topic": "school",
+      "edition": "3.0",
+      "level": 2,
+      "word_ids": [
+        "cn-hsk2-word-错",
+        "cn-hsk2-word-打-make a call",
+        "cn-hsk2-word-打开",
+        "cn-hsk2-word-地",
+        "cn-hsk2-word-经常",
+        "cn-hsk2-word-过年"
+      ],
+      "words": [
+        {
+          "id": "cn-hsk2-word-错",
+          "hanzi": "错",
+          "pinyin": "cuò"
+        },
+        {
+          "id": "cn-hsk2-word-打-make a call",
+          "hanzi": "打",
+          "pinyin": "dǎ"
+        },
+        {
+          "id": "cn-hsk2-word-打开",
+          "hanzi": "打开",
+          "pinyin": "dǎkāi"
+        },
+        {
+          "id": "cn-hsk2-word-地",
+          "hanzi": "地",
+          "pinyin": "de"
+        },
+        {
+          "id": "cn-hsk2-word-经常",
+          "hanzi": "经常",
+          "pinyin": "jīngcháng"
+        },
+        {
+          "id": "cn-hsk2-word-过年",
+          "hanzi": "过年",
+          "pinyin": "guònián"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cn-hsk2-mistakes-words",
+          "kind": "words"
+        },
+        {
+          "id": "cn-hsk2-mistakes-grammar",
+          "kind": "grammar"
+        },
+        {
+          "id": "cn-hsk2-mistakes-story",
+          "kind": "story"
+        },
+        {
+          "id": "cn-hsk2-mistakes-check",
+          "kind": "exam"
+        },
+        {
+          "id": "cn-hsk2-mistakes-speaking",
+          "kind": "speaking"
+        }
+      ]
+    }
+  ]
+}
